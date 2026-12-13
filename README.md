@@ -70,3 +70,10 @@ If you forget, the link still works (it opens the video), but the preview shows 
 
 - `_headers` adds security headers to every page (HTTPS-only, no framing by other sites, a content policy that only allows this site, YouTube and Cloudflare's visitor stats). If you ever add something that loads from another website, add that site to the `Content-Security-Policy` line or it will be blocked.
 - `.assetsignore` keeps behind-the-scenes files (this README, `tools/`) off the public website.
+
+## Search engines
+
+- `sitemap.xml` lists every page for Google and Bing; `robots.txt` points them to it. If you add a new page, add a `<url>` line for it in `sitemap.xml` and a `<link rel="canonical">` in its `<head>` (copy from another page).
+- Each page names its official address with `<link rel="canonical">` (the www.nextstepgy.org version), so the site isn't treated as duplicates at nextstepgy.org and the workers.dev address.
+- The home page carries the organisation's name, logo and social links for Google in an `application/ld+json` block.
+- To get listed faster: submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.

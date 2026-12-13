@@ -1,0 +1,7 @@
+# Search engines may visit the whole site.
+# (The small /v/ video share pages mark themselves "noindex", so they stay out of results
+#  but link previews in WhatsApp and Instagram still work.)
+User-agent: *
+Allow: /
+
+Sitemap: https://www.nextstepgy.org/sitemap.xml
