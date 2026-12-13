@@ -118,13 +118,20 @@ function career(p){
 }
 function stream(s){
   var good=P.filter(function(p){return p.streams[s.id].fit}),more=P.filter(function(p){return !p.streams[s.id].fit});
-  function item(p,add){return '<li><button type="button" class="citem" data-id="'+p.id+'"><span class="n">'+esc(p.name)+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}
-  return '<article class="view">'+
-    '<h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p>'+
-    '<section class="subjects"><h2>Usual subjects</h2><p>English A and Mathematics, plus '+esc(andList(STREAM_SUBJECTS[s.id]))+'. Exact subjects depend on what your school offers.</p></section>'+
-    '<p class="note">A stream is not a final decision. Careers in the second list are still open to you if you add the subjects shown.</p>'+
-    '<h2 class="group">Good fit <small>'+good.length+' careers</small></h2><ul class="clist">'+good.map(function(p){return item(p,false)}).join('')+'</ul>'+
-    '<h2 class="group">Possible if you add subjects <small>'+more.length+' careers</small></h2><ul class="clist">'+more.map(function(p){return item(p,true)}).join('')+'</ul>'+
+  function groups(list,add){
+    var g={};list.forEach(function(p){(g[p.field]=g[p.field]||[]).push(p)});
+    return Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b)}).map(function(k){
+      var ps=g[k].sort(function(a,b){return a.name.localeCompare(b.name)});
+      return '<section class="cgroup"><h3>'+esc(k)+' <small>'+ps.length+'</small></h3><ul class="cgrid">'+ps.map(function(p){
+        return '<li><button type="button" class="ccard" data-id="'+p.id+'"><span class="n">'+esc(p.name)+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
+  }
+  return '<article class="view sview">'+
+    '<header class="shead"><h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p></header>'+
+    '<section class="subjects"><h2>Subjects you usually take</h2><ul class="chips"><li>English A</li><li>Mathematics</li>'+STREAM_SUBJECTS[s.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="quiet">Exact subjects depend on what your school offers.</p></section>'+
+    '<h2 class="sect">Careers that fit <small>'+good.length+'</small></h2>'+groups(good,false)+
+    '<section class="also"><button type="button" class="also-btn" aria-expanded="false"><span><b>More careers you can still reach</b>'+
+      '<small>'+more.length+' careers that need one or two extra subjects</small></span><span class="chev" aria-hidden="true"></span></button>'+
+      '<div class="also-body" hidden>'+groups(more,true)+'</div></section>'+
     '<p class="quiet stream-foot">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a>. Questions about a career? <a href="mentors.html">Talk to a mentor</a>.</p></article>';
 }
 /* Welcome box (no career picked) and the search screen (#find) */
@@ -142,6 +149,7 @@ function welcome(){return ''}
 var view=document.getElementById('view');
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
+  var ab=e.target.closest('.also-btn');if(ab){var open=ab.getAttribute('aria-expanded')!=='true';ab.setAttribute('aria-expanded',open);ab.nextElementSibling.hidden=!open;return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
   var s=e.target.closest('[data-s]');if(s){go(s.getAttribute('data-s'));return}
   if(e.target.closest('[data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});

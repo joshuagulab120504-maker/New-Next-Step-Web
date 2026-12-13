@@ -115,6 +115,9 @@ for p in d['profiles']:
         stats[(s['name'],fit)]+=1
 d['streams']=STREAMS
 
+bname={b['id']:b.get('name','') for b in d['buckets']}
+# Each career keeps its first (main) field, used to group the stream pages
+for x in d['profiles']: x['field']=bname.get((x.get('buckets') or [''])[0],'Other')
 d.pop('buckets',None)
 for x in d['profiles']: x.pop('buckets',None); x.pop('key',None)
 import os
