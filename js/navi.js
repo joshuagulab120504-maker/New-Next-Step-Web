@@ -88,6 +88,8 @@ function subjParts(html){
   if(parts.length<2||parts.some(function(x){return x.split(' ').length>6||/^(the|a|an|any|other|available|relevant|most)\b|subjects?\b|\bschool\b/i.test(x)}))return null;
   return parts;
 }
+/* Short card name: the first part of a long name ("Data Scientist / Artificial-Intelligence ..." -> "Data Scientist") */
+function short(n){if(n.length<=34)return n;var ps=n.split(' / '),o=ps[0];for(var i=1;i<ps.length&&o.length<12;i++)o+=' / '+ps[i];return o}
 function streamLink(s){return '<button type="button" class="lnk" data-s="'+s.id+'">'+esc(s.name)+'</button>'}
 function career(p){
   var st=STATUS[p.status]||STATUS.varies;
@@ -110,8 +112,9 @@ function career(p){
       +ns.map(function(t){return '<p class="txt">'+cap(t)+'</p>'}).join('');
     if(G.clamp&&body.replace(/<[^>]+>/g,'').length>260)body='<div class="more clamp"><div class="more-body">'+body+'</div><button type="button" class="more-btn">Show more</button></div>';
     return '<li class="nv-step'+(G.goal?' goal':'')+'"><p class="when">'+G.when+'</p><h3>'+G.title+'</h3>'+body+'</li>'}).join('');
+  var back=from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>';
   return '<article class="view profile">'+
-    '<header class="head"><h2 class="nv-title">'+esc(p.name)+'</h2><p class="nv-summary"><span class="nv-status '+(p.status||'varies')+'">'+esc(st[0])+'.</span> '+esc(st[1])+'</p></header>'+
+    '<header class="head">'+back+'<h2 class="nv-title">'+esc(p.name)+'</h2><p class="nv-summary"><span class="nv-status '+(p.status||'varies')+'">'+esc(st[0])+'.</span> '+esc(st[1])+'</p></header>'+
     facts+
     '<section class="nv-steps"><h2>How to get there</h2><ol>'+steps+'</ol></section>'+
     '<p class="source">From the Next Step Guyana Career Pathways Guide, last checked '+esc(D.meta['Last verified']||'')+'. Entry rules change, so always confirm with the school, college or university.</p></article>';
@@ -123,7 +126,7 @@ function stream(s){
     return Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b)}).map(function(k){
       var ps=g[k].sort(function(a,b){return a.name.localeCompare(b.name)});
       return '<section class="cgroup"><h3>'+esc(k)+' <small>'+ps.length+'</small></h3><ul class="cgrid">'+ps.map(function(p){
-        return '<li><button type="button" class="ccard" data-id="'+p.id+'"><span class="n">'+esc(p.name)+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
+        return '<li><button type="button" class="ccard" data-id="'+p.id+'" title="'+esc(p.name)+'"><span class="n">'+esc(short(p.name))+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
   }
   return '<article class="view sview">'+
     '<header class="shead"><h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p></header>'+
@@ -146,15 +149,17 @@ function setMode(m){/* m: 'home' | 'find' | 'page' */
   wel.hidden=m!=='home';find.hidden=m!=='find';head.hidden=m!=='page';tools.hidden=m!=='page';streamsNav.hidden=m!=='page';
   if(m==='find'){if(combo.parentNode!==findSlot)findSlot.appendChild(combo)}else if(combo.parentNode!==toolsWrap)toolsWrap.appendChild(combo)}
 function welcome(){return ''}
-var view=document.getElementById('view');
+var view=document.getElementById('view'),from='';
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
+  var fb=e.target.closest('[data-find]');if(fb){e.preventDefault();try{history.pushState(null,'','#find')}catch(x){}go('find');return}
   var ab=e.target.closest('.also-btn');if(ab){var open=ab.getAttribute('aria-expanded')!=='true';ab.setAttribute('aria-expanded',open);ab.nextElementSibling.hidden=!open;return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
   var s=e.target.closest('[data-s]');if(s){go(s.getAttribute('data-s'));return}
   if(e.target.closest('[data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
 function go(id,first){
   if(id!=='find'&&!byId[id]&&!sById[id])id='';
+  if(sById[id]||id==='find'||!id)from=sById[id]?id:'';
   setMode(!id?'home':id==='find'?'find':'page');
   view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):'';
   if(id==='find'){try{history.replaceState(null,'','#find')}catch(e){}setTimeout(function(){q.focus()},50);window.scrollTo(0,0);return}

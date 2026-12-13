@@ -203,3 +203,13 @@ body.nv-home main.navi .nv-main{padding:0 0 40px}
 .also-btn:hover{border-color:var(--line)}
 .also-body{padding-top:4px}
 @media (max-width:640px){.cgrid{grid-template-columns:1fr;gap:8px}.ccard{padding:12px 38px 12px 14px}}
+
+/* Back link on career pages */
+.back{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;color:var(--night);background:none;border:0;padding:0;margin-bottom:14px;cursor:pointer;text-decoration:none}
+.back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:1px}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
+.view a.back{text-decoration:none}
+/* Banner on career and stream pages: the same sky as the welcome box, no students */
+#navi-head{background:#13305a url("../assets/navi-sky.jpg") 50% 0/cover no-repeat}
+#navi-head{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
+@media (max-width:800px){#navi-head{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}

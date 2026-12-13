@@ -116,8 +116,22 @@ for p in d['profiles']:
 d['streams']=STREAMS
 
 bname={b['id']:b.get('name','') for b in d['buckets']}
-# Each career keeps its first (main) field, used to group the stream pages
-for x in d['profiles']: x['field']=bname.get((x.get('buckets') or [''])[0],'Other')
+# Each career keeps its first (main) field, used to group the stream pages.
+# FIELD_FIX moves careers whose first listed field is not where a student would look for them.
+FIELD_FIX={
+ 'Technology':['Data Analyst','Data Scientist','ICT / Data-Processing'],
+ 'Business & Entrepreneurship':['Actuary','Economics and Supply Chain','Office Administration','Office Clerk','Customer-Service','Project / Operations','Real-Estate','Logistics, Port'],
+ 'Law & Humanities':['Lawyer','Magistrate','Paralegal','Librarian','Religious Vocation'],
+ 'Public Service & Government':['Customs Officer','NGO','Policy Analyst','Firefighter','Other Protective','Disaster-Risk'],
+ 'Agriculture':['Agricultural Scientist','Agroprocessor','Agroprocessing','Aquaculture','Fisheries','Forester','Crop / Livestock','Agricultural Engineer'],
+ 'Engineering':['Chemical / Process','Mining Engineer','Petroleum Engineer','Renewable-Energy','Aircraft Maintenance','Ocean-Going'],
+ 'Education':['Lecturer','Special Education','Guidance Counsellor','Early-Childhood / Childcare'],
+ 'Sports':['Coach, Official'],
+}
+for x in d['profiles']:
+    x['field']=bname.get((x.get('buckets') or [''])[0],'Other')
+    for f,names in FIELD_FIX.items():
+        if any(x['name'].startswith(n) for n in names): x['field']=f
 d.pop('buckets',None)
 for x in d['profiles']: x.pop('buckets',None); x.pop('key',None)
 import os
