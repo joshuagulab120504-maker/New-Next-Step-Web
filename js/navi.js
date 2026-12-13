@@ -79,44 +79,53 @@ var stabs=document.getElementById('stabs');
 S.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='stab';b.setAttribute('data-s',s.id);b.setAttribute('aria-pressed','false');b.textContent=s.name;b.addEventListener('click',function(){go(s.id)});stabs.appendChild(b)});
 
 /* views */
-function chips(html,core){
-  var plain=html.replace(/<[^>]+>/g,'');
-  if(plain.length>230||/[;:]|\b(if|when|for|which|depending|should|may|ordinarily|according|where)\b/i.test(plain))return '<p class="txt">'+cap(html)+'</p>';
-  var tail='',m=plain.match(/^(.*?)(,? as available\.?|,? where offered\.?)$/i);if(m){plain=m[1];tail='<p class="pill-note">Take these where your school offers them.</p>'}
-  var parts=plain.replace(/\.$/,'').split(/,\s*|\s+and\s+|\s+or\s+/).map(function(s){return s.trim()}).filter(Boolean);
-  if(parts.length<2||parts.some(function(s){return s.split(' ').length>6||/^(the|a|an|any|other|available|relevant|most)\b|subjects?\b|\bschool\b/i.test(s)}))return '<p class="txt">'+cap(html)+'</p>';
-  return '<div class="nv-chips">'+parts.map(function(s){return '<span class="subj'+(core&&/^(english( a)?|mathematics)$/i.test(s)?' core':'')+'">'+esc(s)+'</span>'}).join('')+'</div>'+tail;
+var FORM='https://forms.gle/9TUT36DHD6t8ngKa7';
+/* Split a simple subject list ("English A, Mathematics and Biology") into items; null if it is a sentence */
+function subjParts(html){
+  var plain=html.replace(/<[^>]+>/g,'').replace(/,? (as available|where offered)\.?$/i,'');
+  if(plain.length>230||/[;:]|\b(if|when|for|which|depending|should|may|ordinarily|according|where)\b/i.test(plain))return null;
+  var parts=plain.replace(/\.$/,'').split(/,\s*|\s+and\s+|\s+or\s+/).map(function(x){return x.trim()}).filter(Boolean);
+  if(parts.length<2||parts.some(function(x){return x.split(' ').length>6||/^(the|a|an|any|other|available|relevant|most)\b|subjects?\b|\bschool\b/i.test(x)}))return null;
+  return parts;
 }
+function streamLink(s){return '<button type="button" class="lnk" data-s="'+s.id+'">'+esc(s.name)+'</button>'}
 function career(p){
-  var st=STATUS[p.status]||STATUS.varies,n=0;
-  var fit='<section class="fit"><h2>Which CSEC stream fits?</h2><div class="sgrid">'+S.map(function(s){var f=p.streams[s.id];
-    return '<button type="button" class="scell'+(f.fit?' ok':'')+'" data-s="'+s.id+'"><b>'+esc(s.name)+'</b><span>'+(f.fit?'Good fit':'Add '+esc(andList(f.add)))+'</span></button>'}).join('')+'</div></section>';
-  var stages=STAGES.map(function(G){
+  var st=STATUS[p.status]||STATUS.varies;
+  var fits=S.filter(function(s){return p.streams[s.id].fit}),others=S.filter(function(s){return !p.streams[s.id].fit});
+  /* First CSEC subject line that is a simple list (the recommended line, else "Helpful subjects") */
+  var parts=null;
+  p.fields.forEach(function(f){if(!parts&&(f[0]==='Forms 4–5 — recommended CSEC'||f[0]==='Helpful subjects'))parts=subjParts(f[1])});
+  var facts='<aside class="facts" aria-label="Key facts"><h2>Key facts</h2><dl>'+
+    '<dt>Best CSEC stream</dt><dd>'+(fits.length?fits.map(streamLink).join(', '):'Any stream, with the subjects listed')+'</dd>'+
+    (others.length&&fits.length?'<dt>In another stream?</dt><dd><ul class="others">'+others.map(function(s){return '<li><b>'+esc(s.name)+'</b>: add '+esc(andList(p.streams[s.id].add))+'</li>'}).join('')+'</ul></dd>':'')+
+    (parts?'<dt>CSEC subjects to take</dt><dd><ul class="ticks">'+parts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></dd>':'')+
+    '</dl><div class="actions"><a class="nv-btn" href="mentors.html">Talk to a mentor</a>'+
+    '<p class="quiet">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a></p></div></aside>';
+  var steps=STAGES.map(function(G){
     var fs=p.fields.filter(function(f){return G.labels.indexOf(f[0])>-1}),ns=G.notes?p.notes:[];
-    if(!fs.length&&!ns.length)return '';n++;
+    if(!fs.length&&!ns.length)return '';
     var body=fs.map(function(f){
-      var subj=(G.k==='csec'||G.k==='cape')&&/recommended|Helpful/.test(f[0]);
       var lab={'Helpful subjects':'Most helpful','Current development':'Recent update','Alternative route':'Another way in','Specialisation':'Specialising','Professional route':'Professional route','Employers':'Employers'}[f[0]]||'';
-      return (lab?'<span class="label">'+esc(lab)+'</span>':'')+(subj?chips(f[1],G.k==='csec'):'<p class="txt">'+cap(f[1])+'</p>')}).join('')
+      return '<p class="txt">'+(lab?'<span class="lab">'+esc(lab)+':</span> ':'')+(lab?f[1]:cap(f[1]))+'</p>'}).join('')
       +ns.map(function(t){return '<p class="txt">'+cap(t)+'</p>'}).join('');
-    var long=G.clamp&&body.replace(/<[^>]+>/g,'').length>260;
-    if(long)body='<div class="more clamp"><div class="more-body">'+body+'</div><button type="button" class="more-btn">More detail</button></div>';
-    return '<li class="stage'+(G.goal?' goal':'')+'"><span class="node" aria-hidden="true">'+(G.goal?'★':n)+'</span><div class="sb"><p class="when">'+G.when+'</p><h3>'+G.title+'</h3>'+body+'</div></li>'}).join('');
-  return '<article class="view"><h2 class="title">'+esc(p.name)+'</h2><span class="pill '+(p.status||'varies')+'">'+st[0]+'</span><p class="pill-note">'+st[1]+'</p>'+fit+
-    '<ol class="path">'+stages+'</ol>'+
-    '<div class="mentor"><div><h3>Talk to someone who has done it</h3><p>Our mentors have been through CSEC, CAPE and university.</p></div><a class="nv-btn" href="mentors.html">Meet the mentors</a></div>'+
-    '<div class="verify"><div><b>Help us keep Navi accurate</b><p>We are always checking these pathways with students, mentors and schools. If something here is wrong or out of date, tell us and we will correct it.</p></div><a class="nv-btn-line" href="https://forms.gle/9TUT36DHD6t8ngKa7" target="_blank" rel="noopener">Send a correction</a></div>'+
+    if(G.clamp&&body.replace(/<[^>]+>/g,'').length>260)body='<div class="more clamp"><div class="more-body">'+body+'</div><button type="button" class="more-btn">Show more</button></div>';
+    return '<li class="nv-step'+(G.goal?' goal':'')+'"><p class="when">'+G.when+'</p><h3>'+G.title+'</h3>'+body+'</li>'}).join('');
+  return '<article class="view profile">'+
+    '<header class="head"><h2 class="nv-title">'+esc(p.name)+'</h2><p class="nv-summary"><span class="nv-status '+(p.status||'varies')+'">'+esc(st[0])+'.</span> '+esc(st[1])+'</p></header>'+
+    facts+
+    '<section class="nv-steps"><h2>How to get there</h2><ol>'+steps+'</ol></section>'+
     '<p class="source">From the Next Step Guyana Career Pathways Guide, last checked '+esc(D.meta['Last verified']||'')+'. Entry rules change, so always confirm with the school, college or university.</p></article>';
 }
 function stream(s){
   var good=P.filter(function(p){return p.streams[s.id].fit}),more=P.filter(function(p){return !p.streams[s.id].fit});
-  var subj='<span class="subj core">English A</span><span class="subj core">Mathematics</span>'+STREAM_SUBJECTS[s.id].map(function(x){return '<span class="subj">'+esc(x)+'</span>'}).join('');
-  function item(p,add){return '<button type="button" class="citem" data-id="'+p.id+'">'+esc(p.name)+(add?'<span>Add '+esc(andList(p.streams[s.id].add))+'</span>':'')+'</button>'}
-  return '<article class="view"><p class="eyebrow" style="color:var(--slate)">CSEC stream</p><h2 class="title" style="margin-top:4px">'+esc(s.name)+'</h2><p class="lead">'+esc(s.blurb)+'</p>'+
-    '<span class="label" style="margin-top:18px">Usual subjects</span><div class="nv-chips">'+subj+'</div><p class="pill-note">Exact subjects depend on what your school offers.</p>'+
-    '<p class="callout">A stream is not a final decision. Careers in the second list are still possible if you add the subjects shown.</p>'+
-    '<h3 class="group">Good fit<small>'+good.length+' careers</small></h3><div class="clist">'+good.map(function(p){return item(p,false)}).join('')+'</div>'+
-    '<h3 class="group">Possible if you add subjects<small>'+more.length+' careers</small></h3><div class="clist">'+more.map(function(p){return item(p,true)}).join('')+'</div>'+'<div class="verify"><div><b>Help us keep Navi accurate</b><p>We are always checking these pathways with students, mentors and schools. If something here is wrong or out of date, tell us and we will correct it.</p></div><a class="nv-btn-line" href="https://forms.gle/9TUT36DHD6t8ngKa7" target="_blank" rel="noopener">Send a correction</a></div>'+'</article>';
+  function item(p,add){return '<li><button type="button" class="citem" data-id="'+p.id+'"><span class="n">'+esc(p.name)+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}
+  return '<article class="view">'+
+    '<h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p>'+
+    '<section class="subjects"><h2>Usual subjects</h2><p>English A and Mathematics, plus '+esc(andList(STREAM_SUBJECTS[s.id]))+'. Exact subjects depend on what your school offers.</p></section>'+
+    '<p class="note">A stream is not a final decision. Careers in the second list are still open to you if you add the subjects shown.</p>'+
+    '<h2 class="group">Good fit <small>'+good.length+' careers</small></h2><ul class="clist">'+good.map(function(p){return item(p,false)}).join('')+'</ul>'+
+    '<h2 class="group">Possible if you add subjects <small>'+more.length+' careers</small></h2><ul class="clist">'+more.map(function(p){return item(p,true)}).join('')+'</ul>'+
+    '<p class="quiet stream-foot">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a>. Questions about a career? <a href="mentors.html">Talk to a mentor</a>.</p></article>';
 }
 var view=document.getElementById('view');
 view.addEventListener('click',function(e){
