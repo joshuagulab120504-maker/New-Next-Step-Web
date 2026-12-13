@@ -121,10 +121,11 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
 /* Welcome box: same rounded, starry look as the home page hero */
 .nv-welcome{background:#fff}
 .nv-welcome .wrap{padding-top:16px;padding-bottom:0}
-.nv-card{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;color:#fff;text-align:center;padding:56px 22px 48px;
-  background:#13305a url("../assets/sky.jpg") center 30%/cover no-repeat;box-shadow:0 14px 40px rgba(12,35,64,.22)}
-.nv-card{background-image:image-set(url("../assets/sky.webp") type("image/webp"),url("../assets/sky.jpg") type("image/jpeg"))}
-.nv-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 40%,rgba(7,21,41,.35),rgba(7,21,41,.8))}
+.nv-card{position:relative;isolation:isolate;border-radius:24px;color:#fff;text-align:center;padding:56px 22px 48px;
+  background:#13305a url("../assets/navi-sky.jpg") 50% 0/cover no-repeat;box-shadow:0 14px 40px rgba(12,35,64,.22)}
+.nv-card{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
+@media (max-width:800px){.nv-card{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}
+.nv-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120% 95% at 50% 45%,rgba(7,21,41,.3),rgba(7,21,41,.68))}
 .nv-card h1{font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(7,21,41,.5)}
 .nv-card h1 span{color:var(--gold)}
 .nv-tag{font-size:clamp(19px,2.2vw,25px);font-weight:500;margin:18px auto 0;max-width:26em;line-height:1.35;text-shadow:0 1px 12px rgba(7,21,41,.5)}
@@ -143,3 +144,18 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
 }
 body.nv-home .nv-tools .wrap{padding-top:24px}
 body.nv-home main.navi .nv-main{padding:0 0 40px}
+
+/* Search screen */
+.nv-welcome .wrap{padding-bottom:56px}
+.nv-find h1{font-size:clamp(38px,6vw,72px)}
+#find-slot{max-width:640px;margin:34px auto 0;text-align:left}
+#find-slot .nv-search{max-width:none}
+#find-slot .nv-search input{border-color:#fff;font-size:17px;padding:17px 20px 17px 50px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#find-slot .nv-search input:focus{border-color:var(--gold)}
+#find-slot .suggest{text-align:left}
+.fs-label{margin-top:36px;font-size:17px;font-weight:600;color:#e6edf6}
+.fs-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.fs{font:inherit;font-weight:700;font-size:16.5px;color:#fff;padding:12px 20px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fs:hover{background:rgba(255,255,255,.22)}
+.fs:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:520px){.fs-row{display:grid;grid-template-columns:1fr 1fr}.fs{padding:12px 8px;font-size:15px;white-space:nowrap}}

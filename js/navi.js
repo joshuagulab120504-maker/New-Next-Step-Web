@@ -127,9 +127,16 @@ function stream(s){
     '<h2 class="group">Possible if you add subjects <small>'+more.length+' careers</small></h2><ul class="clist">'+more.map(function(p){return item(p,true)}).join('')+'</ul>'+
     '<p class="quiet stream-foot">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a>. Questions about a career? <a href="mentors.html">Talk to a mentor</a>.</p></article>';
 }
-/* Welcome box: shown when someone opens Navi without picking a career */
-var head=document.getElementById('navi-head'),wel=document.getElementById('nv-welcome');
-function setHome(on){document.body.classList.toggle('nv-home',on);wel.hidden=!on;head.hidden=on}
+/* Welcome box (no career picked) and the search screen (#find) */
+var head=document.getElementById('navi-head'),wel=document.getElementById('nv-welcome'),find=document.getElementById('nv-find'),
+    tools=document.querySelector('.nv-tools'),toolsWrap=tools.querySelector('.wrap'),streamsNav=document.querySelector('nav.streams'),
+    findSlot=document.getElementById('find-slot'),findStreams=document.getElementById('find-streams');
+findStreams.innerHTML=S.map(function(s){return '<button type="button" class="fs" data-s="'+s.id+'">'+esc(s.name)+'</button>'}).join('');
+findStreams.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)go(b.getAttribute('data-s'))});
+function setMode(m){/* m: 'home' | 'find' | 'page' */
+  document.body.classList.toggle('nv-home',m!=='page');
+  wel.hidden=m!=='home';find.hidden=m!=='find';head.hidden=m!=='page';tools.hidden=m!=='page';streamsNav.hidden=m!=='page';
+  if(m==='find'){if(combo.parentNode!==findSlot)findSlot.appendChild(combo)}else if(combo.parentNode!==toolsWrap)toolsWrap.appendChild(combo)}
 function welcome(){return ''}
 var view=document.getElementById('view');
 view.addEventListener('click',function(e){
@@ -138,14 +145,15 @@ view.addEventListener('click',function(e){
   var s=e.target.closest('[data-s]');if(s){go(s.getAttribute('data-s'));return}
   if(e.target.closest('[data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
 function go(id,first){
-  if(!byId[id]&&!sById[id])id='';
-  setHome(!id);
-  view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):welcome();
+  if(id!=='find'&&!byId[id]&&!sById[id])id='';
+  setMode(!id?'home':id==='find'?'find':'page');
+  view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):'';
+  if(id==='find'){try{history.replaceState(null,'','#find')}catch(e){}setTimeout(function(){q.focus()},50);window.scrollTo(0,0);return}
   [].forEach.call(stabs.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===id)});
   try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}
   if(!first){var top=view.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
 }
-document.addEventListener('click',function(e){if(e.target.closest('#nv-welcome [data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
+document.addEventListener('click',function(e){if(e.target.closest('#nv-welcome [data-go-search]')){try{history.pushState(null,'','#find')}catch(x){}go('find')}});
 window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#career-"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
 
