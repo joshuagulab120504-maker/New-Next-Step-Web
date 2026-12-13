@@ -159,3 +159,12 @@ body.nv-home main.navi .nv-main{padding:0 0 40px}
 .fs:hover{background:rgba(255,255,255,.22)}
 .fs:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:520px){.fs-row{display:grid;grid-template-columns:1fr 1fr}.fs{padding:12px 8px;font-size:15px;white-space:nowrap}}
+
+/* Welcome and search screens: no footer, so the box fills the screen */
+.nv-welcome .wrap{padding-bottom:16px}
+.nv-card{min-height:calc(100vh - 72px - 32px);min-height:calc(100svh - 72px - 32px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.nv-card > *{width:100%}
+.nv-card .nv-path{width:auto;align-self:stretch}
+.nv-card .nv-cta{width:auto}
+#find-slot{width:100%}
+@media (min-width:900px){.nv-card{min-height:min(calc(100vh - 72px - 32px),760px)}}

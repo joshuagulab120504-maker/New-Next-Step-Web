@@ -135,6 +135,7 @@ findStreams.innerHTML=S.map(function(s){return '<button type="button" class="fs"
 findStreams.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)go(b.getAttribute('data-s'))});
 function setMode(m){/* m: 'home' | 'find' | 'page' */
   document.body.classList.toggle('nv-home',m!=='page');
+  var ft=document.querySelector('.site-footer');if(ft)ft.hidden=m!=='page';
   wel.hidden=m!=='home';find.hidden=m!=='find';head.hidden=m!=='page';tools.hidden=m!=='page';streamsNav.hidden=m!=='page';
   if(m==='find'){if(combo.parentNode!==findSlot)findSlot.appendChild(combo)}else if(combo.parentNode!==toolsWrap)toolsWrap.appendChild(combo)}
 function welcome(){return ''}
