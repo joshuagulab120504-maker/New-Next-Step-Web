@@ -145,3 +145,32 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
   .road h3{padding-top:0}
   .start{grid-template-columns:1fr 1fr;gap:20px}
 }
+
+/* Welcome banner: big greeting + example card (only on the welcome view) */
+.nv-cta{display:none}
+body.nv-home #navi-head .wrap{padding-top:56px;padding-bottom:56px}
+body.nv-home #navi-head h1{font-size:clamp(42px,6.4vw,68px);line-height:1.02;letter-spacing:-.02em}
+body.nv-home #navi-head .lede{font-size:clamp(17.5px,2vw,20px);max-width:27em;margin-top:16px}
+body.nv-home .nv-cta{display:inline-flex;margin-top:26px;font:inherit;font-weight:800;font-size:17px;padding:14px 26px;border-radius:999px;border:0;background:var(--gold);color:var(--night);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.nv-cta:hover{background:#ffd451}
+.nv-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.demo{margin-top:34px;background:#fff;color:var(--ink);border-radius:18px;padding:20px 20px 18px;box-shadow:0 24px 50px rgba(3,12,26,.45);max-width:460px}
+#navi-head .demo-k{font-size:14.5px;color:var(--slate);font-weight:600;margin:0}
+.demo-tabs{display:flex;gap:6px;margin-top:10px;background:var(--paper);border-radius:999px;padding:4px}
+.demo-tab{flex:1;font:inherit;font-size:15px;font-weight:700;color:var(--nv-text);background:none;border:0;border-radius:999px;padding:8px 6px;cursor:pointer}
+.demo-tab[aria-selected="true"]{background:var(--night);color:#fff}
+.demo-tab:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.demo-road{list-style:none;margin:16px 0 0;padding:0 0 0 22px;border-left:2px solid var(--nv-hair);margin-left:6px}
+.demo-road li{position:relative;padding-bottom:13px}
+.demo-road li::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--night)}
+.demo-road li.goal::before{background:var(--gold);border-color:var(--gold)}
+.demo-road span{display:block;font-size:13.5px;color:var(--slate)}
+.demo-road b{display:block;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.4;margin-top:1px}
+.demo-road li.in{animation:demoIn .42s ease-out both}
+@keyframes demoIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.demo-link{display:inline-block;margin-top:4px;font-weight:700;font-size:15.5px;color:var(--night);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+@media (min-width:960px){
+  body.nv-home .nv-head{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center}
+  .demo{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.demo-road li.in{animation:none}}
