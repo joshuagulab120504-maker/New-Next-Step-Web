@@ -127,20 +127,39 @@ function stream(s){
     '<h2 class="group">Possible if you add subjects <small>'+more.length+' careers</small></h2><ul class="clist">'+more.map(function(p){return item(p,true)}).join('')+'</ul>'+
     '<p class="quiet stream-foot">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a>. Questions about a career? <a href="mentors.html">Talk to a mentor</a>.</p></article>';
 }
+/* Welcome: shown when someone opens Navi without picking a career */
+var ROAD=[
+  ['Choose your CSEC stream','Science, Business, Arts or Technical. See which one suits the career, and what to add if you are already in another.'],
+  ['Pick your CSEC and CAPE subjects','The subjects to take in Forms 4 and 5, and in Form 6 if you go on to CAPE.'],
+  ['University and training','The degrees, colleges, programmes and licences that lead into the career, in Guyana and abroad.'],
+  ['Start your career','The first jobs and employers where people usually begin.']];
+function welcome(){
+  return '<article class="view welcome">'+
+    '<h2 class="nv-title">From Form 1 to your first job</h2>'+
+    '<p class="lead">Pick any of '+P.length+' careers and Navi lays out the route, one stage at a time.</p>'+
+    '<ol class="road">'+ROAD.map(function(r,i){return '<li><span class="road-n" aria-hidden="true">'+(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></li>'}).join('')+'</ol>'+
+    '<div class="start">'+
+      '<div><h3>Know what you want to be?</h3><p>Type it in the search bar above.</p><button type="button" class="nv-btn" id="go-search">Search careers</button></div>'+
+      '<div><h3>Not sure yet?</h3><p>Browse the careers that fit each CSEC stream.</p><div class="start-streams">'+S.map(streamLink).join('')+'</div></div>'+
+    '</div>'+
+    '<p class="quiet ex">Want to see one first? <a href="#career-medical-doctor">See the route to Medical Doctor</a>.</p>'+
+  '</article>';
+}
 var view=document.getElementById('view');
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
-  var s=e.target.closest('[data-s]');if(s)go(s.getAttribute('data-s'))});
+  var s=e.target.closest('[data-s]');if(s){go(s.getAttribute('data-s'));return}
+  if(e.target.closest('#go-search')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
 function go(id,first){
-  if(!byId[id]&&!sById[id])id='career-medical-doctor';
-  view.innerHTML=byId[id]?career(byId[id]):stream(sById[id]);
+  if(!byId[id]&&!sById[id])id='';
+  view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):welcome();
   [].forEach.call(stabs.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===id)});
-  try{history.replaceState(null,'','#'+id)}catch(e){}
+  try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}
   if(!first){var top=view.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
 }
 window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#career-"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
 
-go(location.hash.slice(1)||'career-medical-doctor',true);
+go(location.hash.slice(1),true);
 })();
