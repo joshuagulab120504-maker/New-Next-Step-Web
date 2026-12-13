@@ -125,7 +125,7 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
   background:#13305a url("../assets/navi-sky.jpg") 50% 0/cover no-repeat;box-shadow:0 14px 40px rgba(12,35,64,.22)}
 .nv-card{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
 @media (max-width:800px){.nv-card{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}
-.nv-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120% 95% at 50% 45%,rgba(7,21,41,.3),rgba(7,21,41,.68))}
+.nv-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(110% 90% at 50% 45%,rgba(7,21,41,.16),rgba(7,21,41,.5))}
 .nv-card h1{font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(7,21,41,.5)}
 .nv-card h1 span{color:var(--gold)}
 .nv-tag{font-size:clamp(19px,2.2vw,25px);font-weight:500;margin:18px auto 0;max-width:26em;line-height:1.35;text-shadow:0 1px 12px rgba(7,21,41,.5)}
