@@ -4,14 +4,17 @@
 
 /* ---------- Header + search ---------- */
 #navi-head{overflow:visible;z-index:5}
-#navi-head .wrap{padding-top:48px;padding-bottom:36px}
+#navi-head .wrap{padding-top:48px;padding-bottom:40px}
 #navi-head p{margin-top:0;font-size:inherit;max-width:none}
 #navi-head h1{font-size:clamp(40px,6vw,60px)}
 #navi-head .lede{color:#dbe3ee;font-size:clamp(17px,1.9vw,19px);margin-top:10px;max-width:32em;line-height:1.5}
-.nv-search{position:relative;margin-top:22px;max-width:620px}
-.nv-search input{width:100%;font:inherit;font-size:17px;padding:15px 18px 15px 50px;border-radius:12px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+/* Search: same look as the Mentors page search, in the white area under the header */
+.nv-tools{background:#fff}
+.nv-tools .wrap{padding-top:28px;padding-bottom:6px}
+.nv-search{position:relative;max-width:680px}
+.nv-search input{width:100%;font:inherit;font-size:16px;padding:14px 18px 14px 46px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
 .nv-search input::placeholder{color:#6b7a8e}
-.nv-search input:focus{outline:none;border-color:var(--gold)}
+.nv-search input:focus{outline:none;border-color:var(--night)}
 .nv-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--slate);pointer-events:none}
 .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(7,21,41,.28);list-style:none;margin:0;padding:6px;z-index:40;max-height:min(55vh,400px);overflow:auto}
 .suggest li{padding:11px 12px;border-radius:8px;cursor:pointer;font-weight:600}
@@ -21,6 +24,7 @@
 
 /* ---------- Stream tabs ---------- */
 .streams{background:#fff;border-bottom:1px solid var(--line)}
+.streams .wrap{padding-top:6px}
 .streams .wrap{padding-block:0;display:flex;align-items:center;gap:6px 22px}
 .streams-label{font-size:14.5px;color:var(--slate);white-space:nowrap}
 .stabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
