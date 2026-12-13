@@ -25,14 +25,26 @@
 <div id="site-header"></div>
 
 <main id="main" class="navi">
-  <section class="page-head" id="navi-head">
-    <div class="wrap nv-head">
-      <div class="nv-head-text">
-        <h1>Navi</h1>
-        <p class="lede">Your step-by-step roadmap to your dream career.</p>
-        <button type="button" class="nv-cta" data-go-search>Find my career</button>
+  <section class="nv-welcome" id="nv-welcome" aria-label="Welcome to Navi" hidden>
+    <div class="wrap">
+      <div class="nv-card">
+        <h1>Welcome to <span>Navi!</span></h1>
+        <p class="nv-tag">Your step-by-step roadmap to your dream career.</p>
+        <ol class="nv-path">
+          <li><span class="n">1</span>Choose your stream</li>
+          <li><span class="n">2</span>CSEC &amp; CAPE subjects</li>
+          <li><span class="n">3</span>University &amp; training</li>
+          <li><span class="n">4</span>Early career</li>
+        </ol>
+        <button type="button" class="nv-cta" data-go-search>Explore my dream career</button>
       </div>
-      <div class="demo" id="demo" hidden></div>
+    </div>
+  </section>
+
+  <section class="page-head" id="navi-head">
+    <div class="wrap">
+      <h1>Navi</h1>
+      <p class="lede">Your step-by-step roadmap to your dream career.</p>
     </div>
   </section>
 

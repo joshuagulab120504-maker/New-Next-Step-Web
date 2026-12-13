@@ -127,47 +127,10 @@ function stream(s){
     '<h2 class="group">Possible if you add subjects <small>'+more.length+' careers</small></h2><ul class="clist">'+more.map(function(p){return item(p,true)}).join('')+'</ul>'+
     '<p class="quiet stream-foot">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a>. Questions about a career? <a href="mentors.html">Talk to a mentor</a>.</p></article>';
 }
-/* Welcome: shown when someone opens Navi without picking a career */
-var ROAD=[
-  ['Choose your CSEC stream','Science, Business, Arts or Technical. See which one suits the career, and what to add if you are already in another.'],
-  ['Pick your CSEC and CAPE subjects','The subjects to take in Forms 4 and 5, and in Form 6 if you go on to CAPE.'],
-  ['University and training','The degrees, colleges, programmes and licences that lead into the career, in Guyana and abroad.'],
-  ['Start your career','The first jobs and employers where people usually begin.']];
-/* Short versions of three real Navi routes, for the example card in the banner */
-var DEMO=[
-  {t:'Doctor',id:'career-medical-doctor',r:['Science','English A, Maths, Biology, Chemistry, Physics. At CAPE: Biology and Chemistry.','MBBS at the University of Guyana, then registration with the Medical Council','Supervised internship in a hospital']},
-  {t:'Accountant',id:'career-accountant-auditor',r:['Business','English A, Maths, Principles of Accounts, Principles of Business, Economics. At CAPE: Accounting and Economics.','BSc Accountancy, then ACCA or another professional qualification','Audit associate or accounts assistant']},
-  {t:'Electrician',id:'career-electrician-electrical-installation-technician',r:['Technical / TVET','English A, Maths, Technical Drawing, Electrical Technology. CAPE is optional.','CVQ, a technical institute or an apprenticeship','Electrical-installation assistant or maintenance trainee']}];
-var DLAB=['CSEC stream','Subjects','After school','First job'];
-var head=document.getElementById('navi-head'),hTitle=head.querySelector('h1'),hLede=head.querySelector('.lede'),demo=document.getElementById('demo'),di=0,dTimer=null;
-var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function demoShow(i,anim){di=i;var d=DEMO[i];
-  [].forEach.call(demo.querySelectorAll('.demo-tab'),function(b,j){b.setAttribute('aria-selected',j===i)});
-  demo.querySelector('.demo-road').innerHTML=d.r.map(function(v,j){return '<li'+(anim?' style="animation-delay:'+(j*110)+'ms"':'')+' class="'+(anim?'in':'')+(j===3?' goal':'')+'"><span>'+DLAB[j]+'</span><b>'+esc(v)+'</b></li>'}).join('');
-  var a=demo.querySelector('.demo-link');a.href='#'+d.id;a.textContent='See the full route to '+(d.t==='Doctor'?'Medical Doctor':d.t)}
-function demoBuild(){
-  demo.innerHTML='<p class="demo-k">Here is what you get:</p><div class="demo-tabs" role="tablist" aria-label="Example careers">'+DEMO.map(function(d,i){return '<button type="button" role="tab" class="demo-tab" data-i="'+i+'">'+d.t+'</button>'}).join('')+'</div>'+
-    '<ol class="demo-road"></ol><a class="demo-link" href="#"></a>';
-  demo.addEventListener('click',function(e){var b=e.target.closest('.demo-tab');if(b){demoStop();demoShow(+b.getAttribute('data-i'),!still)}});
-  demo.addEventListener('mouseenter',demoStop);demo.addEventListener('focusin',demoStop);
-  demoShow(0,false)}
-function demoStop(){if(dTimer){clearInterval(dTimer);dTimer=null}}
-function demoStart(){demoStop();if(!still)dTimer=setInterval(function(){demoShow((di+1)%DEMO.length,true)},5000)}
-function setHome(on){
-  document.body.classList.toggle('nv-home',on);
-  hTitle.textContent=on?'Welcome to Navi!':'Navi';
-  hLede.innerHTML=on?'Your step-by-step roadmap to your dream career. Pick a career and Navi shows you the stream, subjects, training and first job that get you there.':'Your step-by-step roadmap to your dream career.';
-  demo.hidden=!on; if(on){if(!demo.firstChild)demoBuild();demoStart()}else demoStop()}
-function welcome(){
-  return '<article class="view welcome">'+
-    '<h2 class="nv-title">What\'s it about?</h2>'+
-    '<p class="lead">Navi covers '+P.length+' careers. For each one it lays out the route, one stage at a time.</p>'+
-    '<ol class="road">'+ROAD.map(function(r,i){return '<li><span class="road-n" aria-hidden="true">'+(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></li>'}).join('')+'</ol>'+
-    '<div class="start">'+
-      '<div><h3>Know what you want to be?</h3><p>Type it in the search bar and pick your career.</p><button type="button" class="nv-btn" data-go-search>Search careers</button></div>'+
-      '<div><h3>Not sure yet?</h3><p>Browse the careers that fit each CSEC stream.</p><div class="start-streams">'+S.map(streamLink).join('')+'</div></div>'+
-    '</div></article>';
-}
+/* Welcome box: shown when someone opens Navi without picking a career */
+var head=document.getElementById('navi-head'),wel=document.getElementById('nv-welcome');
+function setHome(on){document.body.classList.toggle('nv-home',on);wel.hidden=!on;head.hidden=on}
+function welcome(){return ''}
 var view=document.getElementById('view');
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
@@ -182,7 +145,7 @@ function go(id,first){
   try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}
   if(!first){var top=view.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
 }
-document.addEventListener('click',function(e){if(e.target.closest('#navi-head [data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
+document.addEventListener('click',function(e){if(e.target.closest('#nv-welcome [data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
 window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#career-"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
 
