@@ -86,6 +86,25 @@ window.SESSIONS = [
   },
 
   {
+    title: "CSEC & CAPE Results Guidance with Queen's College",
+    theme: "CSEC & CAPE",
+    date: "2026-08-20",
+    time: "10:00 AM to 1:00 PM",
+    where: "Queen's College + Zoom (hybrid)",
+    mentors: ["Joshua Gulab", "Aniyah Couchman", "Arthur Roberts", "Dave Chowtie", "Alisande Jaiserrisingh", "Anya Loaknauth", "Breanne Boucher", "Theresa Nacimento", "Aaron St. Hill", "Akeriah Hinds", "Joshua Singh", "Ronaldo Rodrigues", "Reginald Brown", "Trisha Heeralall", "Laurianne Lewis", "David Sugrim", "Ashwini Sarran", "Aaliyah Hassan", "Irshaad Ali", "Sir Mahadeo Deokinandan"],
+    about: "For Form 4 to 6 students: CAPE or not, bouncing back from results, choosing subjects, UG Law, Medicine, Technology and Engineering, studying abroad and getting career-ready.",
+    recording: "",
+    done: true,
+    id: "qc-results-guidance-2026",
+    photosLabel: "Event posters",
+    photos: [
+      { src: "assets/gallery/qc-results-guidance-2026/01", alt: "Next Step Guyana x Queen's College CSEC and CAPE Results Guidance poster, Thursday, August 20, 2026, 10 AM to 1 PM, at Queen's College and online, for Form 4 to 6 students" },
+      { src: "assets/gallery/qc-results-guidance-2026/02", alt: "Poster with photos of the eighteen mentors for the Queen's College results guidance session, grouped by CAPE, CSEC and studying abroad, and by Law, Medicine, Business, Technology, Engineering, scholarships and careers" },
+      { src: "assets/gallery/qc-results-guidance-2026/03", alt: "Session schedule for the Queen's College results guidance session, listing each topic, from Understanding CAPE to Study Abroad and Getting Career Ready, and its speakers" }
+    ]
+  },
+
+  {
     title: "Tech Talk #3: Will AI take our jobs?",
     theme: "AI & Tech",
     date: "2026-08-08",
@@ -105,17 +124,17 @@ window.SESSIONS = [
   {
     title: "Post-CXC Results Panel Q&A",
     theme: "CSEC & CAPE",
-    date: "2025-08-17",
+    date: "2026-08-17",
     time: "4:00 PM",
-    where: "Free",
-    mentors: ["Joshua Gulab", "Aniyah Couchman", "Rebekah Seepersaud", "Arthur Roberts", "Theresa Nascimento", "Joshua Singh", "Harvey Sharma", "Trisha Heeralall", "Breanne Boucher", "Shelby Williams", "Riley Nurse", "Korphiena Stephen"],
+    where: "Zoom · Free",
+    mentors: ["Joshua Gulab", "Aniyah Couchman", "Rebekah Seepersaud", "Arthur Roberts", "Theresa Nacimento", "Joshua Singh", "Harvey Sharma", "Trisha Heeralall", "Breanne Boucher", "Shelby Williams", "Riley Nurse", "Korphiena Stephen"],
     about: "After CXC results: CAPE or not, resits, bouncing back from disappointing grades, UG, studying overseas and getting career-ready.",
     recording: "",
     done: true,
-    id: "post-cxc-panel-2025",
+    id: "post-cxc-panel-2026",
     photosLabel: "Event poster",
     photos: [
-      { src: "assets/gallery/post-cxc-panel-2025/01", alt: "Post CXC Results Panel Q&A poster, Sunday, August 17, 2025 at 4:00 PM, free, with photos of the twelve Next Step Guyana speakers and the questions covered" }
+      { src: "assets/gallery/post-cxc-panel-2026/01", alt: "Post CXC Results Panel Q&A poster, August 17 at 4:00 PM, free, with photos of the twelve Next Step Guyana speakers and the questions covered" }
     ]
   },
 

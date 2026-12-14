@@ -217,6 +217,7 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 @media (max-width:720px){.empty-state{grid-template-columns:1fr;padding:28px}}
 .past{margin-top:56px}
 .past h2{font-size:26px;margin-bottom:18px}
+.past-more-row{display:flex;justify-content:center;margin-top:8px}
 
 /* ---------- Resources ---------- */
 .res-cats{display:grid;gap:44px}

@@ -53,11 +53,21 @@
     : '<div class="empty-state"><div><h3>No events scheduled right now</h3>' +
       "<p>We announce new events on our WhatsApp channel and Instagram first, with the topic, date and joining link.</p></div>" +
       '<a class="btn btn-navy" href="' + SITE.whatsapp + '" target="_blank" rel="noopener">Join the WhatsApp channel</a></div>';
+  /* Past events: the 3 most recent, then a button that shows the rest */
+  var SHOW = 3;
   if (s.past.length) {
+    var card = function (x) { return NS.sessionHTML(x, true); };
+    var rest = s.past.slice(SHOW);
     document.getElementById("past").innerHTML = "<h2>Past events</h2>" +
-      s.past.map(function (x) { return NS.sessionHTML(x, true); }).join("");
+      s.past.slice(0, SHOW).map(card).join("") +
+      (rest.length ? '<div id="past-more" hidden>' + rest.map(card).join("") + "</div>" +
+        '<div class="past-more-row"><button type="button" class="btn btn-line" id="past-more-btn" aria-expanded="false" aria-controls="past-more">Show ' + rest.length + " more past event" + (rest.length > 1 ? "s" : "") + "</button></div>" : "");
+    var more = document.getElementById("past-more"), moreBtn = document.getElementById("past-more-btn");
+    var showAll = function () { if (more) { more.hidden = false; moreBtn.parentNode.hidden = true; moreBtn.setAttribute("aria-expanded", "true"); } };
+    if (moreBtn) moreBtn.addEventListener("click", showAll);
   }
   var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target && more && more.contains(target)) showAll();
   if (target) setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 0);
 })();
 </script>
