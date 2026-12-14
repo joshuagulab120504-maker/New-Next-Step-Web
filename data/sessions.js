@@ -29,6 +29,8 @@
              { src: "folder/01", alt: "what's in the photo" }. The folder
              needs 01.webp (large), 01-sm.webp and 01-sm.jpg (small).
              Ask Claude to prepare new photos; it sizes them for phones.
+   photosLabel  Optional heading for the gallery (default "Photos from the day"),
+             e.g. "Event posters"
    ===================================================================== */
 
 window.SESSIONS = [
@@ -47,7 +49,13 @@ window.SESSIONS = [
     button2: "Join the Tech Talk community",
     recording: "",
     done: true,
-    id: "tech-talk-4"
+    id: "tech-talk-4",
+    photosLabel: "Event posters",
+    photos: [
+      { src: "assets/gallery/tech-talk-4/01", alt: "Tech Talk #4 poster: What can you build with AI? With moderator Joshua Gulab, Amrita Naraine of Artellica AI and Eldon Marks of V75 Inc., on Zoom on Tuesday, November 24, 2026, 6:00 to 7:30 PM" },
+      { src: "assets/gallery/tech-talk-4/02", alt: "Speaker spotlight: Amrita Naraine, Creative Director at Artellica AI, Chevening Scholar and University of the Arts London alumna" },
+      { src: "assets/gallery/tech-talk-4/03", alt: "Speaker spotlight: Eldon Marks, Founder and CEO of V75 Inc., Guyana's first AI company" }
+    ]
   },
 
   {

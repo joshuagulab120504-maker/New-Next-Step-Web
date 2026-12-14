@@ -216,7 +216,7 @@ window.NS = {
     var gal = "";
     if (s.photos && s.photos.length) {
       var gi = NS._galleries.push(s.photos) - 1, SHOWN = 6;
-      gal = '<div class="sgallery"><p class="sglabel">Photos from the day · ' + s.photos.length + "</p><div class=\"sgrid\">" +
+      gal = '<div class="sgallery"><p class="sglabel">' + NS.esc(s.photosLabel || "Photos from the day") + ' · ' + s.photos.length + "</p><div class=\"sgrid\">" +
         s.photos.slice(0, SHOWN).map(function (ph, i) {
           var more = i === SHOWN - 1 && s.photos.length > SHOWN ? s.photos.length - SHOWN : 0;
           return '<button class="sg-thumb" type="button" data-gal="' + gi + '" data-i="' + i + '" aria-label="Open photo ' + (i + 1) + " of " + s.photos.length + ": " + NS.esc(ph.alt) + '">' +
