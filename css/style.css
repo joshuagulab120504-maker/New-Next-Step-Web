@@ -442,3 +442,7 @@ details.q .a p + p{margin-top:12px}
   .hero-boxed .actions{justify-content:flex-start;margin-top:30px}
   .hero-boxed .actions .btn{flex:0 0 auto;margin:0}
 }
+
+/* Footer: Explore links in two rows of three */
+.site-footer .fexplore ul{grid-template-columns:repeat(3,max-content);column-gap:32px;row-gap:10px}
+@media (max-width:760px){.site-footer .fexplore{grid-column:1/-1}.site-footer .fexplore ul{grid-template-columns:repeat(3,1fr);column-gap:16px}}

@@ -47,7 +47,7 @@ window.SITE = {
     '<footer class="site-footer"><div class="wrap">' +
       '<div class="fcol1"><a class="brand" href="index.html">' + mark + '<span class="brand-name">Next Step <span>Guyana</span></span></a>' +
       '<p class="tag">Powered by students, for students. Free mentorship, Q&amp;A events and resources for students across Guyana.</p></div>' +
-      "<div><h4>Explore</h4><ul>" + PAGES.slice(1).map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      "<div class=\"fexplore\"><h4>Explore</h4><ul>" + PAGES.slice(1).map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Contact</h4><ul>" +
         '<li><a href="mailto:' + S.email + '">' + S.email + "</a></li>" +
         '<li><a href="' + S.whatsapp + '" target="_blank" rel="noopener">WhatsApp channel</a></li>' +
