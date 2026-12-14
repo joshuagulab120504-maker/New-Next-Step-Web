@@ -29,6 +29,8 @@
              { src: "folder/01", alt: "what's in the photo" }. The folder
              needs 01.webp (large), 01-sm.webp and 01-sm.jpg (small).
              Ask Claude to prepare new photos; it sizes them for phones.
+   showMentors  Set to true to list the mentors on the card (off by default;
+             the description and posters usually say enough)
    photosLabel  Optional heading for the gallery (default "Photos from the day"),
              e.g. "Event posters"
    ===================================================================== */
@@ -135,6 +137,40 @@ window.SESSIONS = [
     photosLabel: "Event poster",
     photos: [
       { src: "assets/gallery/post-cxc-panel-2026/01", alt: "Post CXC Results Panel Q&A poster, August 17 at 4:00 PM, free, with photos of the twelve Next Step Guyana speakers and the questions covered" }
+    ]
+  },
+
+  {
+    title: "Tech Talk #2: Unlocking AI in Academia",
+    theme: "AI & Tech",
+    date: "2026-03-07",
+    time: "4:00 PM to 5:30 PM",
+    where: "Zoom",
+    mentors: ["Joshua Gulab (moderator)", "Ima Christian (STEM Guyana)", "Eldon Marks (V75 and Impera Tech)"],
+    about: "With the U.S. Embassy Georgetown: how secondary school and university students can understand, use and responsibly apply AI in their studies. Part 1 of 2, followed by an in-person workshop on March 28.",
+    recording: "",
+    done: true,
+    id: "tech-talk-2",
+    photosLabel: "Event poster",
+    photos: [
+      { src: "assets/gallery/tech-talk-2/01", alt: "Tech Talk Unlocking AI in Academia poster: a Zoom workshop with the U.S. Embassy Georgetown on Saturday, March 7, 4:00 to 5:30 PM, with Ima Christian, Eldon Marks and Joshua Gulab" }
+    ]
+  },
+
+  {
+    title: "Tech Talk #1: Unlocking AI for Guyana",
+    theme: "AI & Tech",
+    date: "2025-10-04",
+    time: "3:00 PM to 4:30 PM",
+    where: "Zoom",
+    mentors: ["Joshua Gulab (moderator)", "Eldon Marks (V75 and Impera Tech)", "Dr. Christopher Clarke (Accenture)", "Emilano Cuevas Rodriguez (Pulpoo)", "Usman Ahmed (Amazon)", "Vansh Gadhia (Ruya AI)"],
+    about: "The first Tech Talk, with the U.S. Embassy Georgetown: local and international experts introduced Guyanese youth to the fundamentals of AI and the latest AI strategies.",
+    recording: "",
+    done: true,
+    id: "tech-talk-1",
+    photosLabel: "Event poster",
+    photos: [
+      { src: "assets/gallery/tech-talk-1/01", alt: "Tech Talk Unlocking AI for Guyana poster with the U.S. Embassy Georgetown, Saturday, October 4, 2025, 3:00 to 4:30 PM on Zoom, with moderator Joshua Gulab and speakers Eldon Marks, Dr. Christopher Clarke, Emilano Cuevas Rodriguez, Usman Ahmed and Vansh Gadhia" }
     ]
   },
 

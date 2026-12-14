@@ -229,7 +229,7 @@ window.NS = {
       '<p class="smeta">' + wk + (s.time ? ", " + NS.esc(s.time) : "") + "</p>" +
       (s.where ? '<p class="swhere">' + NS.esc(s.where) + "</p>" : "") +
       (s.about ? '<p class="sabout">' + NS.esc(s.about) + "</p>" : "") +
-      (s.mentors && s.mentors.length ? '<p class="smentors"><b>With</b> ' + s.mentors.map(NS.esc).join(", ") + "</p>" : "") +
+      (s.showMentors && s.mentors && s.mentors.length ? '<p class="smentors"><b>With</b> ' + s.mentors.map(NS.esc).join(", ") + "</p>" : "") +
       "</div>" + (act ? '<div class="sact">' + act + "</div>" : "") + gal + "</article>";
   },
 
