@@ -85,6 +85,40 @@ window.SESSIONS = [
     ]
   },
 
+  {
+    title: "Tech Talk #3: Will AI take our jobs?",
+    theme: "AI & Tech",
+    date: "2026-08-08",
+    time: "1:00 PM to 3:00 PM",
+    where: "Zoom · Free",
+    mentors: ["Joshua Gulab (moderator)", "Amrita Naraine (Artellica AI)", "Candace Nelson (Software Engineer)"],
+    about: "A conversation on AI, the future of work and the skills we need to thrive.",
+    recording: "",
+    done: true,
+    id: "tech-talk-3",
+    photosLabel: "Event poster",
+    photos: [
+      { src: "assets/gallery/tech-talk-3/01", alt: "Tech Talk #3 poster: Will AI take our jobs? With moderator Joshua Gulab, Amrita Naraine of Artellica AI and software engineer Candace Nelson, on Zoom on August 8, 2026, 1:00 to 3:00 PM" }
+    ]
+  },
+
+  {
+    title: "Post-CXC Results Panel Q&A",
+    theme: "CSEC & CAPE",
+    date: "2025-08-17",
+    time: "4:00 PM",
+    where: "Free",
+    mentors: ["Joshua Gulab", "Aniyah Couchman", "Rebekah Seepersaud", "Arthur Roberts", "Theresa Nascimento", "Joshua Singh", "Harvey Sharma", "Trisha Heeralall", "Breanne Boucher", "Shelby Williams", "Riley Nurse", "Korphiena Stephen"],
+    about: "After CXC results: CAPE or not, resits, bouncing back from disappointing grades, UG, studying overseas and getting career-ready.",
+    recording: "",
+    done: true,
+    id: "post-cxc-panel-2025",
+    photosLabel: "Event poster",
+    photos: [
+      { src: "assets/gallery/post-cxc-panel-2025/01", alt: "Post CXC Results Panel Q&A poster, Sunday, August 17, 2025 at 4:00 PM, free, with photos of the twelve Next Step Guyana speakers and the questions covered" }
+    ]
+  },
+
   // {
   //   title: "Studying abroad: applications, essays and scholarships",
   //   theme: "Study Abroad",
