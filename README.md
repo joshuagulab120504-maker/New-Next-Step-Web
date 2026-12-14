@@ -77,3 +77,9 @@ If you forget, the link still works (it opens the video), but the preview shows 
 - Each page names its official address with `<link rel="canonical">` (the www.nextstepgy.org version), so the site isn't treated as duplicates at nextstepgy.org and the workers.dev address.
 - The home page carries the organisation's name, logo and social links for Google in an `application/ld+json` block.
 - To get listed faster: submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+## Making sure visitors see updates
+
+Each page loads its style and script files with a version tag, e.g. `css/style.css?v=20261213`.
+After changing any file in `css/`, `js/` or `data/`, change that tag on every page (any new value works,
+such as today's date) so browsers fetch the new copy instead of an old saved one.
