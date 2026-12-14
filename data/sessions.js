@@ -126,17 +126,17 @@ window.SESSIONS = [
   {
     title: "Post-CXC Results Panel Q&A",
     theme: "CSEC & CAPE",
-    date: "2026-08-17",
+    date: "2025-08-17",
     time: "4:00 PM",
     where: "Zoom · Free",
     mentors: ["Joshua Gulab", "Aniyah Couchman", "Rebekah Seepersaud", "Arthur Roberts", "Theresa Nacimento", "Joshua Singh", "Harvey Sharma", "Trisha Heeralall", "Breanne Boucher", "Shelby Williams", "Riley Nurse", "Korphiena Stephen"],
     about: "After CXC results: CAPE or not, resits, bouncing back from disappointing grades, UG, studying overseas and getting career-ready.",
     recording: "",
     done: true,
-    id: "post-cxc-panel-2026",
+    id: "post-cxc-panel-2025",
     photosLabel: "Event poster",
     photos: [
-      { src: "assets/gallery/post-cxc-panel-2026/01", alt: "Post CXC Results Panel Q&A poster, August 17 at 4:00 PM, free, with photos of the twelve Next Step Guyana speakers and the questions covered" }
+      { src: "assets/gallery/post-cxc-panel-2025/01", alt: "Post CXC Results Panel Q&A poster, Sunday, August 17, 2025 at 4:00 PM, free, with photos of the twelve Next Step Guyana speakers and the questions covered" }
     ]
   },
 
