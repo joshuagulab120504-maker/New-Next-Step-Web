@@ -9,6 +9,13 @@ window.SITE = {
   /* Every mentor's "Contact" button goes here. Leave it "" to go back to
      emailing (each mentor's own email, or the team email if they have none). */
   mentorContact: "https://wa.me/message/C2S5KQM6RXLVD1",
+  /* Pre-form before the WhatsApp chat. Paste your Tally or Google Form link
+     here and every "Contact" button opens the form first, with the mentor's
+     name filled in wherever you write {mentor} in the link. The form's
+     thank-you screen should then link to the WhatsApp chat (mentorContact
+     above). Leave it "" to skip the form and go straight to WhatsApp.
+     Example (Tally):  "https://tally.so/r/YOUR-FORM-ID?mentor={mentor}" */
+  mentorForm: "",
   /* Number shown in the "Community" counter on the home page */
   community: 918
 };
@@ -153,6 +160,7 @@ window.NS = {
       ? "mailto:" + m.email + "?subject=" + encodeURIComponent("Question from a Next Step Guyana student")
       : "mailto:" + S.email + "?subject=" + encodeURIComponent("Please connect me with " + m.name) +
         "&body=" + encodeURIComponent("Hi Next Step Guyana,\n\nI'd like to connect with " + m.name + ".\n\nMy name:\nMy school and year:\nWhat I'd like advice on:\n\nThank you!");
+    var form = S.mentorForm ? S.mentorForm.replace("{mentor}", encodeURIComponent(m.name)) : "";
     var links = "";
     if (m.instagram) links += '<a class="btn btn-line" href="' + NS.esc(m.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
     if (m.linkedin) links += '<a class="btn btn-line" href="' + NS.esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>';
@@ -163,8 +171,10 @@ window.NS = {
       '<p class="pmeta">' + NS.esc(m.school) + (m.field ? "<br>" + NS.esc(m.field) : "") + "</p>" +
       '<div class="ptopics">' + (m.topics || []).map(function (t) { return "<span>" + NS.esc(NS.topicLabel[t] || t) + "</span>"; }).join("") + "</div>" +
       "<ul>" + m.highlights.map(function (h) { return "<li>" + NS.esc(h) + "</li>"; }).join("") + "</ul>" +
-      '<div class="pcontact"><a class="btn btn-gold" href="' + (S.mentorContact || mail) + '"' + (S.mentorContact ? ' target="_blank" rel="noopener"' : "") + '>Contact ' + NS.esc(first) + "</a>" + links + "</div>" +
-      (S.mentorContact
+      '<div class="pcontact"><a class="btn btn-gold" href="' + (form || S.mentorContact || mail) + '"' + (form || S.mentorContact ? ' target="_blank" rel="noopener"' : "") + '>Contact ' + NS.esc(first) + "</a>" + links + "</div>" +
+      (form
+        ? '<p class="pnote">Takes under a minute — then the Next Step Guyana team introduces you to ' + NS.esc(first) + " on WhatsApp.</p>"
+        : S.mentorContact
         ? '<p class="pnote">Your message goes to the Next Step Guyana team on WhatsApp, who will introduce you to ' + NS.esc(first) + ".</p>"
         : (m.email ? "" : '<p class="pnote">Your email goes to the Next Step Guyana team, who will introduce you to ' + NS.esc(first) + ".</p>")) +
       "</div></div>";
