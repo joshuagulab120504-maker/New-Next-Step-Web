@@ -15,7 +15,7 @@ window.SITE = {
      thank-you screen should then link to the WhatsApp chat (mentorContact
      above). Leave it "" to skip the form and go straight to WhatsApp.
      Example (Tally):  "https://tally.so/r/YOUR-FORM-ID?mentor={mentor}" */
-  mentorForm: "",
+  mentorForm: "https://tally.so/r/kbYDqd?mentor={mentor}",
   /* Number shown in the "Community" counter on the home page */
   community: 918
 };
