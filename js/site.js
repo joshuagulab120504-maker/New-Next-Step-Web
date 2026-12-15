@@ -191,7 +191,7 @@ window.NS = {
   formEmbed: function (form) {
     if (!/^https:\/\/tally\.so\/r\//.test(form || "")) return "";
     return form.replace("/r/", "/embed/") + (form.indexOf("?") > -1 ? "&" : "?") +
-      "hideTitle=1&transparentBackground=1&alignLeft=1&dynamicHeight=1";
+      "hideTitle=1&transparentBackground=1&alignLeft=1";
   },
   openMentorForm: function (m, form, embed) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
@@ -208,7 +208,7 @@ window.NS = {
     NS._formMentor = m;
     if (NS._formListening) return;
     NS._formListening = true;
-    /* Tally tells the page when the form loads, changes height, and is sent */
+    /* Tally tells the page when the form has loaded and when it is sent */
     window.addEventListener("message", function (e) {
       if (e.origin !== "https://tally.so") return;
       var msg = e.data;
@@ -218,7 +218,6 @@ window.NS = {
       if (!f || f.contentWindow !== e.source) return;
       var load = box.querySelector(".pload");
       if (load) load.remove();
-      if (msg.payload && msg.payload.height > 0) f.style.height = Math.ceil(msg.payload.height) + "px";
       if (msg.event === "Tally.FormSubmitted") NS.formDone(NS._formMentor);
     });
   },
