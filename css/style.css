@@ -184,6 +184,17 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .pcontact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pnote{color:var(--slate);font-size:14px;margin-top:12px}
 .pclose{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--night);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:2}
+/* Mentor contact form inside the profile box */
+.pform{padding:28px 32px 26px}
+.pform h2{font-size:28px;color:var(--night);margin-top:10px}
+.pback{font:inherit;font-size:15px;font-weight:600;color:var(--night);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.pframe{position:relative;margin-top:8px;min-height:120px}
+.pframe iframe{display:block;width:100%;height:540px;border:0}
+.pload{position:absolute;left:0;top:16px;color:var(--slate)}
+.pdone{padding:56px 32px 44px;text-align:center}
+.pdone p{max-width:30em;margin:14px auto 26px;color:var(--ink)}
+.pdone h2{margin:0 0 24px}
+@media (max-width:680px){.pform{padding:22px 18px 20px}.pframe iframe{height:640px}.pdone{padding:48px 22px 36px}}
 @media (max-width:680px){.pgrid{grid-template-columns:1fr}.pphoto{min-height:0;aspect-ratio:4/3}.pbody{padding:24px 22px}}
 
 /* ---------- Page heading (inner pages) ---------- */
