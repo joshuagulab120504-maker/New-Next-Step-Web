@@ -189,12 +189,12 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .pform h2{font-size:28px;color:var(--night);margin-top:10px}
 .pback{font:inherit;font-size:15px;font-weight:600;color:var(--night);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .pframe{position:relative;margin-top:8px;min-height:120px}
-.pframe iframe{display:block;width:100%;height:540px;border:0}
+.pframe iframe{display:block;width:100%;height:620px;border:0}
 .pload{position:absolute;left:0;top:16px;color:var(--slate)}
 .pdone{padding:56px 32px 44px;text-align:center}
 .pdone p{max-width:30em;margin:14px auto 26px;color:var(--ink)}
 .pdone h2{margin:0 0 24px}
-@media (max-width:680px){.pform{padding:22px 18px 20px}.pframe iframe{height:640px}.pdone{padding:48px 22px 36px}}
+@media (max-width:680px){.pform{padding:22px 18px 20px}.pframe iframe{height:700px}.pdone{padding:48px 22px 36px}}
 @media (max-width:680px){.pgrid{grid-template-columns:1fr}.pphoto{min-height:0;aspect-ratio:4/3}.pbody{padding:24px 22px}}
 
 /* ---------- Page heading (inner pages) ---------- */
