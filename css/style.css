@@ -193,7 +193,7 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .pload{position:absolute;left:0;top:16px;color:var(--slate)}
 .pdone{padding:56px 32px 44px;text-align:center}
 .pdone p{max-width:30em;margin:14px auto 26px;color:var(--ink)}
-.pdone h2{margin-top:0}
+.pdone h2{margin:0 0 24px}
 @media (max-width:680px){.pform{padding:22px 18px 20px}.pframe iframe{height:640px}.pdone{padding:48px 22px 36px}}
 @media (max-width:680px){.pgrid{grid-template-columns:1fr}.pphoto{min-height:0;aspect-ratio:4/3}.pbody{padding:24px 22px}}
 

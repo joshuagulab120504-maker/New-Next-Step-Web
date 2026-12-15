@@ -227,8 +227,7 @@ window.NS = {
       '<button class="pclose" type="button" aria-label="Close">\u00d7</button>' +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
       (S.mentorContact
-        ? "<p>Last step: say hi to the Next Step Guyana team on WhatsApp. We already have your details, and we\u2019ll introduce you to " + NS.esc(first) + ".</p>" +
-          '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Message us on WhatsApp</a>'
+        ? '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Connect with us on WhatsApp</a>'
         : "<p>Thanks! The Next Step Guyana team will be in touch to introduce you to " + NS.esc(first) + ".</p>") +
       "</div>";
     d.querySelector(".pclose").addEventListener("click", function () { d.close(); });
