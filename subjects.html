@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject Explorer | Next Step Guyana</title>
+<!-- Hidden preview: not in the menu or sitemap. Remove the robots line below at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Compare CSEC and CAPE subjects: how hard students found them, weekly study hours, CXC pass rates, student reviews and the careers each one opens.">
+<meta property="og:site_name" content="Next Step Guyana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subject Explorer | Next Step Guyana">
+<meta property="og:description" content="Pick your CSEC and CAPE subjects with real information from students who sat them.">
+<meta property="og:image" content="https://www.nextstepgy.org/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=20261215c">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Subject Explorer</h1>
+      <p>How hard each CSEC and CAPE subject really is, how much study it takes, how candidates did, and where it can lead, from students who sat it.</p>
+    </div>
+  </section>
+
+  <section class="section-tight sx-section">
+    <div class="wrap">
+      <p class="sx-preview" id="sx-preview" hidden><b>Preview.</b> This page isn't public yet. Numbers marked <span class="sx-sample">Sample</span> are placeholders while we collect real reviews and CXC results.</p>
+
+      <div class="dir-tools sx-tools">
+        <label class="search">
+          <span class="sr">Search subjects</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search a subject or career, e.g. Add Maths, POB, medicine" autocomplete="off">
+        </label>
+        <div class="sx-bar">
+          <div class="sx-seg" role="group" aria-label="Level" id="levels">
+            <button type="button" data-l="All" aria-pressed="true">All</button>
+            <button type="button" data-l="CSEC" aria-pressed="false">CSEC</button>
+            <button type="button" data-l="CAPE" aria-pressed="false">CAPE</button>
+          </div>
+          <button class="filter-btn" id="filter-btn" type="button" aria-expanded="false" aria-controls="chips">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span id="filter-label">Stream</span>
+          </button>
+          <label class="sx-sort"><span class="sr">Sort by</span>
+            <select id="sort">
+              <option value="reviews">Most reviewed</option>
+              <option value="name">A to Z</option>
+              <option value="rating">Highest rated</option>
+              <option value="easy">Easiest first</option>
+              <option value="hard">Hardest first</option>
+              <option value="hours">Least study time</option>
+              <option value="pass">Highest pass rate</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="filter-panel" id="chips" role="group" aria-label="Filter by stream" hidden></div>
+      <p class="count sx-count" id="count" aria-live="polite"></p>
+      <div class="sx-grid" id="grid"></div>
+      <p class="sx-foot">Pass rates are the share of candidates who got Grades I to III, from CXC's published results. Ratings, difficulty and study hours are averages of reviews from students who sat the subject. Every school and student is different, so <a href="mentors.html">talk to a mentor</a> before you decide.</p>
+    </div>
+  </section>
+</main>
+
+<div class="sx-tray" id="tray" hidden>
+  <div class="wrap">
+    <span class="sx-tray-names" id="tray-names" aria-live="polite"></span>
+    <button class="btn btn-gold" id="go-compare" type="button">Compare</button>
+    <button class="sx-tray-clear" id="clear-compare" type="button">Clear</button>
+  </div>
+</div>
+
+<dialog class="profile sx-dialog" id="sx" aria-labelledby="sx-title"></dialog>
+
+<div id="site-footer"></div>
+
+<script src="data/subjects.js?v=20261215c"></script>
+<script src="js/site.js?v=20261215a"></script>
+<script>
+(function () {
+  var all = window.SUBJECTS.map(function (s, i) {
+    var r = s.reviews || [], n = r.length;
+    function avg(k) { var t = 0, c = 0; r.forEach(function (x) { if (typeof x[k] === "number") { t += x[k]; c++; } }); return c ? t / c : null; }
+    s._i = i;
+    s._id = (s.name + "-" + s.level).replace(/[^A-Za-z0-9]+/g, "-");
+    s._n = n;
+    s._diff = avg("difficulty"); s._hours = avg("hours"); s._rating = avg("rating");
+    s._sample = r.some(function (x) { return x.sample; }) || !!(s.passRate && s.passRate.sample);
+    s._text = (s.name + " " + s.level + " " + (s.about || "") + " " + (s.careers || []).join(" ") + " " + (s.streams || []).join(" ")).toLowerCase();
+    return s;
+  });
+  /* Short names students type */
+  var ALIAS = { "add maths": "additional mathematics", "addmaths": "additional mathematics", "maths": "mathematics", "math": "mathematics",
+    "pob": "principles of business", "poa": "principles of accounts", "it": "information technology", "hsb": "human and social biology",
+    "lit": "literatures in english", "english lit": "english b", "comm studies": "communication studies", "cs": "communication studies",
+    "pure maths": "pure mathematics", "mob": "management of business", "fnh": "food, nutrition and health", "td": "technical drawing",
+    "pe": "physical education", "doctor": "medicine", "lawyer": "law", "engineer": "engineering", "nurse": "nursing" };
+
+  var level = "All", stream = "All", q = "", sort = "reviews", shown = [], cmp = [];
+  var grid = document.getElementById("grid"), chips = document.getElementById("chips"), dlg = document.getElementById("sx");
+  var fbtn = document.getElementById("filter-btn"), flabel = document.getElementById("filter-label");
+  var tray = document.getElementById("tray"), trayNames = document.getElementById("tray-names");
+  if (all.some(function (s) { return s._sample; })) document.getElementById("sx-preview").hidden = false;
+
+  /* ---------- helpers ---------- */
+  var esc = NS.esc;
+  function f1(x) { return x == null ? "–" : (Math.round(x * 10) / 10).toFixed(1); }
+  function stars(x) {
+    var full = Math.round(x || 0), h = "";
+    for (var i = 1; i <= 5; i++) h += '<span class="' + (i <= full ? "on" : "") + '">★</span>';
+    return '<span class="sx-stars" aria-hidden="true">' + h + "</span>";
+  }
+  function dots(x) {
+    var full = Math.round(x || 0), h = "";
+    for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= full ? "on" : "") + '"></i>';
+    return '<span class="sx-dots" aria-hidden="true">' + h + "</span>";
+  }
+  function diffWord(x) { return x == null ? "" : ["Very easy", "Easy", "Moderate", "Hard", "Very hard"][Math.min(4, Math.max(0, Math.round(x) - 1))]; }
+  var SAMPLE = '<span class="sx-sample">Sample</span>';
+  function find(name, lvl) { for (var i = 0; i < all.length; i++) if (all[i].name === name && (!lvl || all[i].level === lvl)) return all[i]; return null; }
+
+  /* ---------- filters ---------- */
+  ["All"].concat(window.STREAMS).forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = t === "All" ? "All streams" : t;
+    b.setAttribute("data-s", t); b.setAttribute("aria-pressed", t === stream ? "true" : "false");
+    b.addEventListener("click", function () {
+      stream = t;
+      [].forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-s") === t ? "true" : "false"); });
+      flabel.textContent = t === "All" ? "Stream" : t; fbtn.classList.toggle("active", t !== "All");
+      setPanel(false); fbtn.focus(); draw();
+    });
+    chips.appendChild(b);
+  });
+  function setPanel(open) { chips.hidden = !open; fbtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  fbtn.addEventListener("click", function () { setPanel(chips.hidden); });
+  document.addEventListener("click", function (e) { if (!chips.hidden && !chips.contains(e.target) && !fbtn.contains(e.target)) setPanel(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !chips.hidden) { setPanel(false); fbtn.focus(); } });
+  document.getElementById("levels").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-l]"); if (!b) return;
+    level = b.getAttribute("data-l");
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+    draw();
+  });
+  document.getElementById("q").addEventListener("input", function (e) { q = e.target.value.toLowerCase().trim(); draw(); });
+  document.getElementById("sort").addEventListener("change", function (e) { sort = e.target.value; draw(); });
+
+  function matches(s) {
+    if (level !== "All" && s.level !== level) return false;
+    if (stream !== "All" && (s.streams || []).indexOf(stream) < 0) return false;
+    if (!q) return true;
+    var t = ALIAS[q] || q;
+    return s._text.indexOf(t) > -1 || s._text.indexOf(q) > -1;
+  }
+  function cmpNum(k, dir) {
+    return function (a, b) {
+      var x = a[k], y = b[k];
+      if (x == null && y == null) return a.name.localeCompare(b.name);
+      if (x == null) return 1; if (y == null) return -1;
+      return (x - y) * dir || a.name.localeCompare(b.name);
+    };
+  }
+  var SORTS = {
+    reviews: function (a, b) { return b._n - a._n || (a.level === b.level ? 0 : a.level === "CSEC" ? -1 : 1) || a.name.localeCompare(b.name); },
+    name: function (a, b) { return a.name.localeCompare(b.name) || a.level.localeCompare(b.level); },
+    rating: cmpNum("_rating", -1), easy: cmpNum("_diff", 1), hard: cmpNum("_diff", -1), hours: cmpNum("_hours", 1),
+    pass: function (a, b) { var x = a.passRate ? a.passRate.pct : null, y = b.passRate ? b.passRate.pct : null;
+      if (x == null && y == null) return a.name.localeCompare(b.name); if (x == null) return 1; if (y == null) return -1; return y - x; }
+  };
+
+  /* ---------- cards ---------- */
+  function card(s) {
+    var on = cmp.indexOf(s) > -1, has = s._n > 0, pr = s.passRate;
+    return '<article class="sx-card">' +
+      '<div class="sx-top"><span class="sx-lvl ' + s.level + '">' + s.level + "</span>" + (s._sample ? SAMPLE : "") + "</div>" +
+      '<h3><button type="button" class="sx-open" data-i="' + s._i + '">' + esc(s.name) + "</button></h3>" +
+      '<p class="sx-about">' + esc(s.about || "") + "</p>" +
+      (has
+        ? '<div class="sx-rating">' + stars(s._rating) + " <b>" + f1(s._rating) + "</b> <span>(" + s._n + (s._n === 1 ? " review" : " reviews") + ")</span></div>" +
+          '<dl class="sx-stats"><div><dt>Difficulty</dt><dd>' + dots(s._diff) + " <b>" + f1(s._diff) + "</b>/5</dd></div>" +
+          "<div><dt>Study time</dt><dd><b>" + Math.round(s._hours) + "</b> hrs/week</dd></div></dl>"
+        : '<p class="sx-none">No reviews yet</p>') +
+      (pr ? '<div class="sx-pass"><div class="sx-passbar"><i style="width:' + pr.pct + '%"></i></div><span><b>' + pr.pct + "%</b> got Grades I–III (" + pr.year + ")</span></div>" : "") +
+      '<button type="button" class="sx-cmp" data-c="' + s._i + '" aria-pressed="' + on + '">' + (on ? "✓ Comparing" : "+ Compare") + "</button>" +
+      "</article>";
+  }
+  function draw() {
+    shown = all.filter(matches).sort(SORTS[sort]);
+    document.getElementById("count").textContent = shown.length + (shown.length === 1 ? " subject" : " subjects");
+    grid.innerHTML = shown.length ? shown.map(card).join("")
+      : '<p class="empty">No subjects match "' + esc(q) + '". Try a shorter word, or <a href="mentors.html">ask a mentor</a>.</p>';
+  }
+
+  /* ---------- compare ---------- */
+  function toggleCompare(s) {
+    var k = cmp.indexOf(s);
+    if (k > -1) cmp.splice(k, 1);
+    else { if (cmp.length >= 3) { trayNames.textContent = "You can compare up to 3 subjects. Remove one first."; setTimeout(updateTray, 2500); return; } cmp.push(s); }
+    updateTray(); draw();
+  }
+  function updateTray() {
+    tray.hidden = !cmp.length;
+    document.body.classList.toggle("sx-has-tray", cmp.length > 0);
+    trayNames.innerHTML = cmp.length ? "<b>Compare:</b> " + cmp.map(function (s) { return esc(s.name) + " <small>" + s.level + "</small>"; }).join(", ") +
+      (cmp.length < 2 ? ' <span class="sx-hint">· pick one more</span>' : "") : "";
+    document.getElementById("go-compare").disabled = cmp.length < 2;
+  }
+  document.getElementById("clear-compare").addEventListener("click", function () { cmp = []; updateTray(); draw(); });
+  document.getElementById("go-compare").addEventListener("click", function () {
+    if (cmp.length < 2) return;
+    var rows = [
+      ["Level", function (s) { return s.level; }],
+      ["Rating", function (s) { return s._n ? stars(s._rating) + " <b>" + f1(s._rating) + "</b>" : "–"; }],
+      ["Difficulty", function (s) { return s._n ? "<b>" + f1(s._diff) + "</b>/5 · " + diffWord(s._diff) : "–"; }],
+      ["Study time", function (s) { return s._n ? "<b>" + Math.round(s._hours) + "</b> hrs/week" : "–"; }],
+      ["Grades I–III", function (s) { return s.passRate ? "<b>" + s.passRate.pct + "%</b> (" + s.passRate.year + ")" : "–"; }],
+      ["Reviews", function (s) { return s._n || "None yet"; }],
+      ["Helps with", function (s) { return esc((s.careers || []).join(", ")); }],
+      ["Leads to", function (s) { return s.level === "CSEC" ? esc(s.next ? "CAPE " + s.next : "–") : "University"; }]
+    ];
+    var sample = cmp.some(function (s) { return s._sample; });
+    dlg.innerHTML = '<button class="pclose" type="button" aria-label="Close">×</button>' +
+      '<div class="sx-body"><h2 id="sx-title">Compare subjects</h2>' + (sample ? '<p class="sx-sub">' + SAMPLE + " Some figures are placeholders.</p>" : "") +
+      '<div class="sx-ctab-wrap"><table class="sx-ctab"><thead><tr><th scope="col"><span class="sr">Measure</span></th>' +
+      cmp.map(function (s) { return '<th scope="col"><button type="button" class="sx-link" data-i="' + s._i + '">' + esc(s.name) + "</button></th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + cmp.map(function (s) { return "<td>" + r[1](s) + "</td>"; }).join("") + "</tr>"; }).join("") +
+      "</tbody></table></div></div>";
+    openDlg();
+  });
+
+  /* ---------- detail ---------- */
+  function bars(title, labels, counts) {
+    var mx = Math.max.apply(null, counts.concat([1]));
+    return '<div class="sx-sec"><h3>' + title + "</h3>" + labels.map(function (l, j) {
+      return '<div class="sx-hbar"><span>' + l + '</span><span class="sx-b"><i style="width:' + (counts[j] / mx * 100) + '%"></i></span><b>' + counts[j] + "</b></div>";
+    }).join("") + "</div>";
+  }
+  function pills(list, linkLevel) {
+    return '<div class="sx-pills">' + list.map(function (p) {
+      var t = linkLevel ? find(p, linkLevel) || find(p) : null;
+      return t ? '<button type="button" class="sx-pill sx-link" data-i="' + t._i + '">' + esc(p) + "</button>" : '<span class="sx-pill">' + esc(p) + "</span>";
+    }).join("") + "</div>";
+  }
+  function detail(s) {
+    var r = s.reviews || [], pr = s.passRate, form = window.SUBJECT_REVIEW_FORM;
+    var dc = [0, 0, 0, 0, 0], hc = [0, 0, 0, 0];
+    r.forEach(function (x) {
+      if (x.difficulty) dc[Math.min(5, Math.max(1, x.difficulty)) - 1]++;
+      if (x.hours != null) hc[x.hours <= 2 ? 0 : x.hours <= 4 ? 1 : x.hours <= 6 ? 2 : 3]++;
+    });
+    var written = r.filter(function (x) { return x.text; });
+    var link = form ? form.replace("{subject}", encodeURIComponent(s.name + " (" + s.level + ")")) : "";
+    var nextS = s.level === "CSEC" && s.next ? find(s.next, "CAPE") : null;
+    var on = cmp.indexOf(s) > -1;
+    dlg.innerHTML = '<button class="pclose" type="button" aria-label="Close">×</button>' +
+      '<div class="sx-body">' +
+      '<div class="sx-top"><span class="sx-lvl ' + s.level + '">' + s.level + "</span>" + (s._sample ? SAMPLE : "") + "</div>" +
+      '<h2 id="sx-title">' + esc(s.name) + "</h2>" +
+      '<p class="sx-sub">' + esc(s.about || "") + "</p>" +
+      '<div class="sx-tiles">' +
+        '<div class="sx-tile"><b>' + (s._n ? f1(s._rating) : "–") + '</b><span>Rating out of 5</span></div>' +
+        '<div class="sx-tile"><b>' + (s._n ? f1(s._diff) : "–") + "</b><span>Difficulty" + (s._n ? " · " + diffWord(s._diff) : "") + "</span></div>" +
+        '<div class="sx-tile"><b>' + (s._n ? Math.round(s._hours) : "–") + "</b><span>Study hrs / week</span></div>" +
+        '<div class="sx-tile"><b>' + (pr ? pr.pct + "%" : "–") + "</b><span>" + (pr ? "Grades I–III, " + pr.year : "Pass rate coming soon") + "</span></div>" +
+      "</div>" +
+      (s._n
+        ? '<div class="sx-two">' + bars("How hard students found it", ["Very easy", "Easy", "Moderate", "Hard", "Very hard"], dc) +
+          bars("Study hours per week", ["1–2", "3–4", "5–6", "7+"], hc) + "</div>"
+        : '<p class="sx-none sx-none-lg">No reviews yet. If you sat ' + esc(s.name) + ", your review would help the next student.</p>") +
+      ((s.careers || []).length ? '<div class="sx-sec"><h3>Helps with</h3>' + pills(s.careers) + "</div>" : "") +
+      ((s.pairs || []).length ? '<div class="sx-sec"><h3>Often taken with</h3>' + pills(s.pairs, s.level) + "</div>" : "") +
+      (s.level === "CSEC" && s.next ? '<div class="sx-sec"><h3>Leads to at CAPE</h3>' +
+        (nextS ? '<div class="sx-pills"><button type="button" class="sx-pill sx-link" data-i="' + nextS._i + '">' + esc(s.next) + "</button></div>" : pills([s.next])) + "</div>" : "") +
+      (written.length ? '<div class="sx-sec"><h3>What students say</h3>' + written.map(function (x) {
+        return '<blockquote class="sx-review">' + (x.rating ? stars(x.rating) : "") + "<p>" + esc(x.text) + "</p>" +
+          ((x.by || x.sample) ? "<footer>" + esc(x.by || "") + (x.sample ? " " + SAMPLE : "") + "</footer>" : "") + "</blockquote>";
+      }).join("") + (s._n > written.length ? '<p class="sx-more">Plus ' + (s._n - written.length) + " rating" + (s._n - written.length === 1 ? "" : "s") + " without a written review.</p>" : "") + "</div>" : "") +
+      '<div class="sx-actions">' +
+        (link ? '<a class="btn btn-gold" href="' + esc(link) + '" target="_blank" rel="noopener">Review this subject</a>' : "") +
+        '<button type="button" class="btn btn-line sx-cmp-d" data-c="' + s._i + '">' + (on ? "✓ In compare" : "+ Add to compare") + "</button>" +
+      "</div>" +
+      (pr ? '<p class="sx-src">Pass rate: CXC ' + esc(pr.region || "") + " results, " + pr.year + (pr.sample ? " (sample figure)" : "") + ".</p>" : "") +
+      "</div>";
+    openDlg();
+    try { history.replaceState(null, "", "#" + s._id); } catch (e) {}
+  }
+  function openDlg() {
+    dlg.querySelector(".pclose").addEventListener("click", function () { dlg.close(); });
+    dlg.scrollTop = 0;
+    if (!dlg.open) dlg.showModal();
+  }
+  dlg.addEventListener("click", function (e) {
+    if (e.target === dlg) { dlg.close(); return; }
+    var l = e.target.closest(".sx-link"); if (l) { detail(all[+l.getAttribute("data-i")]); return; }
+    var c = e.target.closest(".sx-cmp-d");
+    if (c) { var s = all[+c.getAttribute("data-c")]; toggleCompare(s); var on = cmp.indexOf(s) > -1; c.textContent = on ? "✓ In compare" : "+ Add to compare"; }
+  });
+  dlg.addEventListener("close", function () { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
+  grid.addEventListener("click", function (e) {
+    var c = e.target.closest(".sx-cmp"); if (c) { toggleCompare(all[+c.getAttribute("data-c")]); return; }
+    var card = e.target.closest(".sx-card"); if (!card) return;
+    detail(all[+card.querySelector(".sx-open").getAttribute("data-i")]);
+  });
+
+  draw(); updateTray();
+  /* Link straight to a subject, e.g. subjects.html#Additional-Mathematics-CSEC */
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (h) for (var i = 0; i < all.length; i++) if (all[i]._id === h) { detail(all[i]); break; }
+})();
+</script>
+</body>
+</html>

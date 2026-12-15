@@ -16,6 +16,7 @@ A plain HTML/CSS/JavaScript site. There's no build step and no database. Open `i
 | Navi stream subject lists | `STREAM_SUBJECTS` near the top of `js/navi.js` |
 | Email, WhatsApp, Instagram, TikTok links | top of `js/site.js` |
 | Pre-form before a mentor chat (Tally/Google Form link) | `mentorForm` at the top of `js/site.js` |
+| Subject Explorer subjects, reviews, pass rates and review-form link (hidden preview page `subjects.html`, not in the menu yet) | `data/subjects.js` |
 | About / FAQ wording | `about.html`, `faq.html` |
 | Colours and fonts | top of `css/style.css` |
 
