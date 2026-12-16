@@ -60,7 +60,7 @@
 
 <div id="site-footer"></div>
 
-<script src="data/opportunities.js?v=20261216a"></script>
+<script src="data/opportunities.js?v=20261216c"></script>
 <script src="data/resources.js?v=20261215a"></script>
 <script src="data/mentors.js?v=20261215a"></script>
 <script src="js/site.js?v=20261215a"></script>
@@ -242,7 +242,7 @@
         "<p>" + NS.esc(o.what) + "</p>" +
         '<p class="opp-meta">' + NS.esc(o.type || "") +
           (soon ? ' · <span class="opp-soon">Closes this week</span>' : "") +
-          (o.tbc ? " · Date not announced yet. " + NS.esc(o.tbc) + "." : "") + "</p>" +
+          (o.tbc ? " · " + NS.esc(o.tbc) : "") + "</p>" +
         "</div></li>";
     });
     box.innerHTML = html + "</ul>" +
