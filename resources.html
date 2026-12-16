@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261215b">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
 </head>
 <body>
 <div id="site-header"></div>
@@ -32,6 +32,12 @@
 
   <section class="section-tight">
     <div class="wrap">
+      <div class="res-block" id="opportunities">
+        <h2>Opportunities</h2>
+        <p class="res-intro opp-ask">Our hope is to build a complete list of opportunities for young people in Guyana. Missed one? <a href="https://wa.me/message/C2S5KQM6RXLVD1" data-whatsapp target="_blank" rel="noopener">Let us know on WhatsApp</a>.</p>
+        <div id="opps"></div>
+      </div>
+
       <div class="res-block">
         <h2>Videos</h2>
         <div id="videos"></div>
@@ -54,9 +60,11 @@
 
 <div id="site-footer"></div>
 
+<script src="data/opportunities.js?v=20261216e"></script>
 <script src="data/resources.js?v=20261215a"></script>
 <script src="data/mentors.js?v=20261215a"></script>
-<script src="js/site.js?v=20261215a"></script>
+<script src="js/site.js?v=20261216a"></script>
+<script src="js/opportunities.js?v=20261216e"></script>
 <script>
 (function () {
   var SHOW = 5; /* how many videos show before "See all videos" */
@@ -204,6 +212,7 @@
           (r.description ? "<span>" + NS.esc(r.description) + "</span>" : "") + "<small>" + NS.esc(host(r.url)) + "</small></a>";
       }).join("") + "</div></div>";
   }).join("");
+  NS.opportunities(document.getElementById("opps"), { limit: 4, more: "opportunities.html" });
 })();
 </script>
 </body>
