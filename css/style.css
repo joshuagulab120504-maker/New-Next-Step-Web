@@ -331,6 +331,7 @@ details.q .a p + p{margin-top:12px}
 .res-block > h2{font-size:30px;margin-bottom:18px}
 .res-intro{color:var(--slate);margin:-8px 0 22px}
 .res-cat h3{font-size:19px;color:var(--night);margin-bottom:12px}
+.opp-chips{margin-bottom:26px}
 .opp-month{font-size:19px;color:var(--night);margin:32px 0 12px}
 .opp-month:first-child{margin-top:0}
 .opp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
