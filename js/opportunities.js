@@ -5,13 +5,13 @@
    NS.opportunities(box, options)
      limit    Show only this many (the soonest deadlines) and a "See all" button.
      more     Link for the "See all" button, e.g. "opportunities".
-     filters  true to show the type buttons (Scholarships, Competitions, ...).
+     filters  true to show the "Show" dropdown (Scholarships, Competitions, ...).
    ========================================================================== */
 (function () {
   "use strict";
   var FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  /* Button labels, in the order the buttons appear */
+  /* Dropdown labels, in the order they appear */
   var LABELS = { Scholarship: "Scholarships", Competition: "Competitions", Award: "Awards", Programme: "Programmes", Event: "Events", Study: "Study", Exams: "Exams" };
   var ORDER = Object.keys(LABELS);
 
@@ -83,28 +83,28 @@
       return;
     }
 
-    var types = [];
-    list.forEach(function (x) { if (x.o.type && types.indexOf(x.o.type) < 0) types.push(x.o.type); });
-    types.sort(function (a, b) { return (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99); });
-    var showFilters = opts.filters && types.length > 1;
+    /* Count each type, in the order of LABELS */
+    var counts = {};
+    list.forEach(function (x) { if (x.o.type) counts[x.o.type] = (counts[x.o.type] || 0) + 1; });
+    var types = Object.keys(counts).sort(function (a, b) {
+      return (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99);
+    });
+    var showFilter = opts.filters && types.length > 1;
 
-    box.innerHTML = (showFilters ? '<div class="chips opp-chips" role="group" aria-label="Show only"></div>' : "") +
+    box.innerHTML = (showFilter
+        ? '<div class="opp-filter"><label for="opp-type">Show</label>' +
+          '<select id="opp-type"><option value="">All (' + list.length + ")</option>" +
+          types.map(function (t) {
+            return '<option value="' + NS.esc(t) + '">' + NS.esc(LABELS[t] || t) + " (" + counts[t] + ")</option>";
+          }).join("") + "</select></div>"
+        : "") +
       '<div class="opp-results"></div>' + updated();
-    var chipBox = box.querySelector(".opp-chips"), out = box.querySelector(".opp-results");
+    var out = box.querySelector(".opp-results"), select = box.querySelector("#opp-type");
 
     function render(type) {
-      out.innerHTML = byMonth(type === "All" ? list : list.filter(function (x) { return x.o.type === type; }));
-      if (chipBox) [].forEach.call(chipBox.children, function (c) {
-        c.setAttribute("aria-pressed", c.getAttribute("data-type") === type ? "true" : "false");
-      });
+      out.innerHTML = byMonth(type ? list.filter(function (x) { return x.o.type === type; }) : list);
     }
-    if (chipBox) ["All"].concat(types).forEach(function (t) {
-      var c = document.createElement("button");
-      c.type = "button"; c.className = "chip"; c.setAttribute("data-type", t);
-      c.textContent = t === "All" ? "All" : (LABELS[t] || t);
-      c.addEventListener("click", function () { render(t); });
-      chipBox.appendChild(c);
-    });
-    render("All");
+    if (select) select.addEventListener("change", function () { render(select.value); });
+    render("");
   };
 })();
