@@ -15,34 +15,30 @@
   var LABELS = { Scholarship: "Scholarships", Competition: "Competitions", Award: "Awards", Programme: "Programmes", Event: "Events", Study: "Study", Exams: "Exams" };
   var ORDER = Object.keys(LABELS);
 
+  /* "2027-01-31" -> { y: 2027, m: 0, d: 31 } (entries without a full date are skipped) */
   function parse(d) {
-    var m = String(d || "").match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
-    return m ? { y: +m[1], m: +m[2] - 1, d: m[3] ? +m[3] : null } : null;
+    var m = String(d || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null;
   }
-  /* An entry stays until the end of its day (or its month, if only the month is known) */
-  function lastDay(p) { return p.d ? new Date(p.y, p.m, p.d) : new Date(p.y, p.m + 1, 0); }
+  /* An entry stays on the page until the end of its deadline day */
+  function lastDay(p) { return new Date(p.y, p.m, p.d); }
 
-  /* Open entries, soonest deadline first (exact dates before month-only ones) */
+  /* Open entries, soonest deadline first */
   function openList() {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     return (window.OPPORTUNITIES || [])
       .map(function (o) { return { o: o, p: parse(o.date) }; })
       .filter(function (x) { return x.p && lastDay(x.p) >= today; })
-      .sort(function (a, b) { return lastDay(a.p) - lastDay(b.p) || (a.p.d ? 0 : 1) - (b.p.d ? 0 : 1); });
+      .sort(function (a, b) { return lastDay(a.p) - lastDay(b.p); });
   }
 
   function item(x) {
     var o = x.o, p = x.p;
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var day = p.d ? "<b>" + p.d + "</b><span>" + SHORT[p.m] + "</span>" : '<b class="tbc">TBC</b><span>' + SHORT[p.m] + "</span>";
-    var soon = p.d && (lastDay(p) - today) / 864e5 <= 7;
     return '<li class="opp">' +
-      '<time class="opp-date" datetime="' + NS.esc(o.date) + '">' + day + "</time>" +
+      '<time class="opp-date" datetime="' + NS.esc(o.date) + '"><b>' + p.d + "</b><span>" + SHORT[p.m] + "</span></time>" +
       '<div class="opp-body"><a href="' + NS.esc(o.link) + '" target="_blank" rel="noopener">' + NS.esc(o.title) + "</a>" +
       "<p>" + NS.esc(o.what) + "</p>" +
-      '<p class="opp-meta">' + NS.esc(o.type || "") +
-        (soon ? ' · <span class="opp-soon">Closes this week</span>' : "") +
-        (o.tbc ? " · " + NS.esc(o.tbc) : "") + "</p>" +
+      (o.type ? '<p class="opp-meta">' + NS.esc(o.type) + "</p>" : "") +
       "</div></li>";
   }
 
@@ -63,11 +59,16 @@
       '<a class="btn btn-navy" href="' + SITE.whatsapp + '" target="_blank" rel="noopener">Get notified on WhatsApp</a></div>';
   }
 
-  var TIP = function () {
-    return '<p class="opp-tip">Know an opportunity we should add? <a href="' + SITE.whatsapp + '" target="_blank" rel="noopener">Tell us on WhatsApp</a>.</p>';
-  };
+  /* "Last updated 16 December 2026" from OPPORTUNITIES_UPDATED in the data file */
+  function updated() {
+    var p = parse(window.OPPORTUNITIES_UPDATED);
+    return '<p class="opp-updated">' + (p ? "Last updated " + p.d + " " + FULL[p.m] + " " + p.y + ". " : "") +
+      "Always check the official page before you apply.</p>";
+  }
 
   NS.opportunities = function (box, opts) {
+    /* Keep the "let us know on WhatsApp" link in step with SITE.whatsapp */
+    [].forEach.call(document.querySelectorAll("a[data-whatsapp]"), function (a) { a.href = SITE.whatsapp; });
     if (!box) return;
     opts = opts || {};
     var list = openList();
@@ -88,7 +89,7 @@
     var showFilters = opts.filters && types.length > 1;
 
     box.innerHTML = (showFilters ? '<div class="chips opp-chips" role="group" aria-label="Show only"></div>' : "") +
-      '<div class="opp-results"></div>' + TIP();
+      '<div class="opp-results"></div>' + updated();
     var chipBox = box.querySelector(".opp-chips"), out = box.querySelector(".opp-results");
 
     function render(type) {
