@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261216c">
+<link rel="stylesheet" href="css/style.css?v=20261216d">
 </head>
 <body>
 <div id="site-header"></div>
@@ -34,7 +34,7 @@
     <div class="wrap">
       <div class="res-block" id="opportunities">
         <h2>Opportunities</h2>
-        <p class="res-intro">Scholarships, programmes and awards for young people, with the next deadlines first. Always check the official page before you apply.</p>
+        <p class="res-intro">The next deadlines for scholarships, competitions and programmes. Always check the official page before you apply.</p>
         <div id="opps"></div>
       </div>
 
@@ -60,10 +60,11 @@
 
 <div id="site-footer"></div>
 
-<script src="data/opportunities.js?v=20261216c"></script>
+<script src="data/opportunities.js?v=20261216d"></script>
 <script src="data/resources.js?v=20261215a"></script>
 <script src="data/mentors.js?v=20261215a"></script>
-<script src="js/site.js?v=20261215a"></script>
+<script src="js/site.js?v=20261216a"></script>
+<script src="js/opportunities.js?v=20261216b"></script>
 <script>
 (function () {
   var SHOW = 5; /* how many videos show before "See all videos" */
@@ -211,65 +212,7 @@
           (r.description ? "<span>" + NS.esc(r.description) + "</span>" : "") + "<small>" + NS.esc(host(r.url)) + "</small></a>";
       }).join("") + "</div></div>";
   }).join("");
-  /* ---------- Opportunities: grouped by month, past dates drop off ---------- */
-  (function () {
-    var FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var parse = function (d) {
-      var m = String(d || "").match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
-      return m ? { y: +m[1], m: +m[2] - 1, d: m[3] ? +m[3] : null } : null;
-    };
-    /* An entry stays until the end of its day (or its month, if only the month is known) */
-    var lastDay = function (p) { return p.d ? new Date(p.y, p.m, p.d) : new Date(p.y, p.m + 1, 0); };
-    var list = (window.OPPORTUNITIES || [])
-      .map(function (o) { return { o: o, p: parse(o.date) }; })
-      .filter(function (x) { return x.p && lastDay(x.p) >= today; })
-      .sort(function (a, b) { return lastDay(a.p) - lastDay(b.p) || (a.p.d ? 0 : 1) - (b.p.d ? 0 : 1); });
-    var box = document.getElementById("opps");
-    if (!list.length) {
-      box.innerHTML = empty("No open deadlines right now", "New scholarships and programmes are shared on our WhatsApp channel first.");
-      return;
-    }
-    /* Type filter: one chip per type in the list, using the site's .chip style */
-    var LABELS = { Scholarship: "Scholarships", Competition: "Competitions", Award: "Awards", Programme: "Programmes", Event: "Events", Study: "Study", Exams: "Exams" };
-    var ORDER = Object.keys(LABELS), types = [];
-    list.forEach(function (x) { if (x.o.type && types.indexOf(x.o.type) < 0) types.push(x.o.type); });
-    types.sort(function (a, b) { return (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99); });
-    box.innerHTML = (types.length > 1 ? '<div class="chips opp-chips" role="group" aria-label="Show only"></div>' : "") +
-      '<div class="opp-results" aria-live="polite"></div>' +
-      '<p class="opp-tip">Know an opportunity we should add? <a href="' + SITE.whatsapp + '" target="_blank" rel="noopener">Tell us on WhatsApp</a>.</p>';
-    var chipBox = box.querySelector(".opp-chips"), out = box.querySelector(".opp-results");
-
-    function render(type) {
-      var html = "", month = "";
-      list.forEach(function (x) {
-        var o = x.o, p = x.p, key = FULL[p.m] + " " + p.y;
-        if (type !== "All" && o.type !== type) return;
-        if (key !== month) { html += (month ? "</ul>" : "") + '<h3 class="opp-month">' + key + '</h3><ul class="opp-list">'; month = key; }
-        var day = p.d ? '<b>' + p.d + "</b><span>" + MONTHS[p.m] + "</span>" : '<b class="tbc">TBC</b><span>' + MONTHS[p.m] + "</span>";
-        var soon = p.d && (lastDay(p) - today) / 864e5 <= 7;
-        html += '<li class="opp">' +
-          '<time class="opp-date" datetime="' + NS.esc(o.date) + '">' + day + "</time>" +
-          '<div class="opp-body"><a href="' + NS.esc(o.link) + '" target="_blank" rel="noopener">' + NS.esc(o.title) + "</a>" +
-          "<p>" + NS.esc(o.what) + "</p>" +
-          '<p class="opp-meta">' + NS.esc(o.type || "") +
-            (soon ? ' · <span class="opp-soon">Closes this week</span>' : "") +
-            (o.tbc ? " · " + NS.esc(o.tbc) : "") + "</p>" +
-          "</div></li>";
-      });
-      out.innerHTML = html + "</ul>";
-      if (chipBox) [].forEach.call(chipBox.children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-type") === type ? "true" : "false"); });
-    }
-
-    if (chipBox) ["All"].concat(types).forEach(function (t) {
-      var c = document.createElement("button");
-      c.type = "button"; c.className = "chip"; c.setAttribute("data-type", t);
-      c.textContent = t === "All" ? "All" : (LABELS[t] || t);
-      c.addEventListener("click", function () { render(t); });
-      chipBox.appendChild(c);
-    });
-    render("All");
-  })();
+  NS.opportunities(document.getElementById("opps"), { limit: 4, more: "opportunities.html" });
 })();
 </script>
 </body>
