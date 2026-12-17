@@ -4,9 +4,7 @@
 
 /* ---------- Header + search ---------- */
 #navi-head{overflow:visible;z-index:5}
-#navi-head .wrap{padding-top:48px;padding-bottom:40px}
 #navi-head p{margin-top:0;font-size:inherit;max-width:none}
-#navi-head h1{font-size:clamp(40px,6vw,60px)}
 #navi-head .lede{color:#dbe3ee;font-size:clamp(17px,1.9vw,19px);margin-top:10px;max-width:32em;line-height:1.5}
 /* Search: same look as the Mentors page search, in the white area under the header */
 .nv-tools{background:#fff}
@@ -193,14 +191,8 @@ body.nv-home main.navi .nv-main{padding:0 0 40px}
 @media (max-width:640px){.cgrid{grid-template-columns:1fr;gap:8px}.ccard{padding:12px 38px 12px 14px}}
 
 /* Back link on career pages */
-.back{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;color:var(--night);background:none;border:0;padding:0;margin-bottom:14px;cursor:pointer;text-decoration:none}
-.back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:1px}
-.back:hover{text-decoration:underline;text-underline-offset:3px}
 .view a.back{text-decoration:none}
 /* Banner on career and stream pages: the same sky as the welcome box, no students */
-#navi-head{background:#13305a url("../assets/navi-sky.jpg") 50% 0/cover no-repeat}
-#navi-head{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
-@media (max-width:800px){#navi-head{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}
 
 /* Welcome options: Explore careers, Subject reviews, Resources */
 .nv-options{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;max-width:420px}
@@ -219,4 +211,6 @@ button.nv-opt-main:hover{background:#ffd451;border-color:#ffd451}
 .nv-opt.is-soon b{color:#e6edf6}
 .nv-opt small{font-size:13px;font-weight:700;color:var(--gold);margin-top:2px}
 @media (min-width:760px){.nv-options{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;gap:16px}.nv-opt{padding:26px 20px}}
+.nv-card.nv-find > .back{position:absolute;top:22px;left:22px;margin:0;width:auto}
+@media (max-width:600px){.nv-card.nv-find > .back{top:16px;left:16px}.nv-card.nv-find{padding-top:60px}}
 

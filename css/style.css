@@ -198,12 +198,14 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 @media (max-width:680px){.pgrid{grid-template-columns:1fr}.pphoto{min-height:0;aspect-ratio:4/3}.pbody{padding:24px 22px}}
 
 /* ---------- Page heading (inner pages) ---------- */
-.page-head{color:#fff;position:relative;overflow:hidden;background:#13305a url("../assets/sky.jpg") center 30%/cover no-repeat}
-.page-head{background-image:image-set(url("../assets/sky.webp") type("image/webp"),url("../assets/sky.jpg") type("image/jpeg"))}
-@media (max-width:800px){.page-head{background-image:image-set(url("../assets/sky-sm.webp") type("image/webp"),url("../assets/sky.jpg") type("image/jpeg"))}}
-.page-head::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,41,.82) 0%,rgba(7,21,41,.55) 60%,rgba(7,21,41,.25) 100%)}
-.page-head .wrap{padding-top:72px;padding-bottom:64px;position:relative}
-.page-head h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.page-head{color:#fff;position:relative;overflow:hidden;background:#13305a url("../assets/navi-sky.jpg") 50% 22%/cover no-repeat}
+.page-head{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
+@media (max-width:800px){.page-head{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}
+.page-head::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,41,.6) 0%,rgba(7,21,41,.3) 70%,rgba(7,21,41,.15) 100%)}
+/* Same height on every page, whether or not there's a line under the title */
+.page-head .wrap{position:relative;min-height:240px;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px}
+@media (max-width:800px){.page-head .wrap{min-height:224px;padding-top:32px;padding-bottom:32px}}
+.page-head h1{font-size:clamp(38px,5.5vw,60px);font-weight:800;letter-spacing:-.03em;color:#fff;text-wrap:balance}
 .page-head p{color:#dbe3ee;max-width:36em;margin-top:14px;font-size:19px}
 
 /* ---------- Sessions ---------- */
@@ -489,3 +491,12 @@ details.q .a p + p{margin-top:12px}
 /* Footer: Explore links in two rows of three */
 .site-footer .fexplore ul{grid-template-columns:repeat(3,max-content);column-gap:32px;row-gap:10px}
 @media (max-width:760px){.site-footer .fexplore{grid-column:1/-1}.site-footer .fexplore ul{grid-template-columns:repeat(3,1fr);column-gap:16px}}
+
+/* ---------- Back links ("‹ Back to Navi", "‹ Back to search") ---------- */
+.back{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;color:var(--night);background:none;border:0;padding:0;margin-bottom:14px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:1px}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
+.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.back-light{color:#fff}
+.back-row{margin:0 0 8px}
+
