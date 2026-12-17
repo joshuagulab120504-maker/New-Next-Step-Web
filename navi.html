@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navi | Next Step Guyana</title>
-<meta name="description" content="Navi, the Next Step Guyana career navigator. Type a career or pick your CSEC stream to see the subjects and steps that get you there in Guyana.">
+<meta name="description" content="Navi helps students in Guyana plan their path: explore careers, read CSEC and CAPE subject reviews, and find free videos and handbooks.">
 <meta property="og:site_name" content="Next Step Guyana">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Navi: career navigator | Next Step Guyana">
-<meta property="og:description" content="Type a career and see the CSEC and CAPE subjects and steps that get you there in Guyana.">
+<meta property="og:title" content="Navi: plan your path | Next Step Guyana">
+<meta property="og:description" content="Explore careers, read CSEC and CAPE subject reviews, and find free videos and handbooks.">
 <link rel="canonical" href="https://www.nextstepgy.org/navi">
 <meta property="og:url" content="https://www.nextstepgy.org/navi">
 <meta property="og:image" content="https://www.nextstepgy.org/assets/hero.jpg">
@@ -18,68 +18,57 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261216g">
-<link rel="stylesheet" href="css/navi.css?v=20261215a">
+<link rel="stylesheet" href="css/style.css?v=20261217a">
+<script>
+  /* Old Navi links pointed at a career, e.g. /navi#doctor. Send those to Explore careers. */
+  if (location.hash.length > 1) location.replace("careers.html" + location.hash);
+</script>
 </head>
 <body>
 <div id="site-header"></div>
 
-<main id="main" class="navi">
-  <section class="nv-welcome" id="nv-welcome" aria-label="Welcome to Navi" hidden>
-    <div class="wrap">
-      <div class="nv-card">
-        <h1>Welcome to <span>Navi!</span></h1>
-        <p class="nv-tag">Your step-by-step roadmap to your dream career.</p>
-        <ol class="nv-path">
-          <li><span class="n">1</span>Choose your stream</li>
-          <li><span class="n">2</span>CSEC &amp; CAPE subjects</li>
-          <li><span class="n">3</span>University &amp; training</li>
-          <li><span class="n">4</span>Early career</li>
-        </ol>
-        <button type="button" class="nv-cta" data-go-search>Explore my dream career</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="nv-welcome" id="nv-find" aria-label="Find your career" hidden>
-    <div class="wrap">
-      <div class="nv-card nv-find">
-        <h1>What's your <span>dream career?</span></h1>
-        <div id="find-slot"></div>
-        <p class="fs-label">Not sure yet? Browse by CSEC stream</p>
-        <div class="fs-row" id="find-streams"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-head" id="navi-head">
+<main id="main">
+  <section class="page-head">
     <div class="wrap">
       <h1>Navi</h1>
-      <p class="lede">Your step-by-step roadmap to your dream career.</p>
+      <p class="lede">Plan your path from CSEC to your career.</p>
     </div>
   </section>
 
-  <section class="nv-tools" aria-label="Search careers">
+  <section class="section-tight">
     <div class="wrap">
-        <div class="nv-search search" id="combo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search a career: doctor, lawyer, pilot, electrician…" aria-label="Search for a career">
-        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
-      </div>
+      <ul class="hub">
+        <li>
+          <a class="hub-card" href="careers.html">
+            <svg class="hub-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+            <h2>Explore careers</h2>
+            <p>Search a dream career or browse by CSEC stream to see the subjects, training and first jobs that get you there.</p>
+            <span class="hub-go">Explore careers <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <div class="hub-card is-soon">
+            <svg class="hub-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+            <h2>Subject reviews</h2>
+            <p>Search a CSEC or CAPE subject to see weekly hours, a star rating and reviews from students who took it.</p>
+            <span class="hub-soon">Opens January 2027</span>
+          </div>
+        </li>
+        <li>
+          <a class="hub-card" href="resources.html">
+            <svg class="hub-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg>
+            <h2>Resources</h2>
+            <p>Free videos from our mentors, handbooks, and the official sites for exams, scholarships and university.</p>
+            <span class="hub-go">See resources <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
-
-  <nav class="streams" aria-label="Browse careers by CSEC stream">
-    <div class="wrap"><span class="streams-label">Browse by CSEC stream</span><div class="stabs" id="stabs"></div></div>
-  </nav>
-
-  <div class="wrap nv-main"><div id="view" aria-live="polite"></div></div>
 </main>
 
 <div id="site-footer"></div>
 
-<script src="data/navi.js?v=20261215a"></script>
-<script src="js/site.js?v=20261216a"></script>
-<script src="js/navi.js?v=20261215a"></script>
+<script src="js/site.js?v=20261217a"></script>
 </body>
 </html>

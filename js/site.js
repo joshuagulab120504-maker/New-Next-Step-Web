@@ -26,7 +26,7 @@ window.SITE = {
   var PAGES = [
     ["index.html", "Home"],
     ["mentors.html", "Mentors"],
-    ["resources.html", "Resources"],
+    ["opportunities.html", "Opportunities"],
     ["navi.html", "Navi"],
     ["events.html", "Q&A Events"],
     ["about.html", "About"],
@@ -35,7 +35,8 @@ window.SITE = {
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (here === "") here = "index.html";
   if (here.indexOf(".") < 0) here += ".html"; /* hosts that hide .html, e.g. /about */
-  if (here === "opportunities.html") here = "resources.html"; /* Opportunities sits under Resources */
+  /* Pages inside the Navi hub keep "Navi" highlighted in the menu */
+  if (["careers.html", "subjects.html", "resources.html"].indexOf(here) >= 0) here = "navi.html";
 
   var mark = '<img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="40">';
 
