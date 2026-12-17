@@ -217,6 +217,6 @@ a.nv-opt:hover,button.nv-opt:hover{background:rgba(255,255,255,.18);border-color
 button.nv-opt-main:hover{background:#ffd451;border-color:#ffd451}
 .nv-opt.is-soon{cursor:default;background:rgba(255,255,255,.06);border-style:dashed}
 .nv-opt.is-soon b{color:#e6edf6}
-.nv-opt.is-soon span{color:var(--gold)}
+.nv-opt small{font-size:13px;font-weight:700;color:var(--gold);margin-top:2px}
 @media (min-width:760px){.nv-options{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;gap:16px}.nv-opt{padding:26px 20px}}
 

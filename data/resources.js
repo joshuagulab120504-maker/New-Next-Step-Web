@@ -53,7 +53,9 @@ window.HANDBOOKS = [
 
 ];
 
-/* Helpful links from other websites, grouped by category. */
+/* Helpful links from other websites, grouped by category.
+   Not shown on the site right now (taken off the Resources page to keep it
+   simple). Kept here in case we bring them back. */
 window.LINK_CATEGORIES = [
   "CSEC & CAPE",
   "Scholarships",
