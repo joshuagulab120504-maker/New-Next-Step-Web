@@ -3,3 +3,5 @@ README.md
 .gitignore
 tools/
 handbooks/README.txt
+.github/
+photos/PHOTO-NAMES.txt
