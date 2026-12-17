@@ -12,21 +12,32 @@ A plain HTML/CSS/JavaScript site. There's no build step and no database. Open `i
 | Community counter on the home page | `community` at the top of `js/site.js` |
 | Videos and handbooks (PDFs go in `/handbooks`) | `data/resources.js` (after adding a video, run `node tools/build-video-pages.js`). The helpful links in that file aren't shown on the site right now. |
 | Event brochure page (images and PDF in `/brochure`) | `brochure.html` |
-| Navi careers | `data/careers-guide.md`, then rebuild (see below) |
-| Navi stream subject lists | `STREAM_SUBJECTS` near the top of `js/navi.js` |
+| Explore careers (in Navi) | `data/careers-guide.md`, then rebuild (see below) |
+| Explore careers stream subject lists | `STREAM_SUBJECTS` near the top of `js/navi.js` |
 | Email, WhatsApp, Instagram, TikTok links | top of `js/site.js` |
 | Pre-form before a mentor chat (Tally/Google Form link) | `mentorForm` at the top of `js/site.js` |
-| Opportunities (scholarships, competitions, awards and their deadlines; past ones hide themselves). The next 4 show on Resources, and the full list with filters is on `opportunities.html` | `data/opportunities.js` |
+| Opportunities page (scholarships, competitions, awards and their deadlines; past ones hide themselves) | `data/opportunities.js`: change `UPDATED` to today, then add blocks. See the steps at the top of the file. |
 | About / FAQ wording | `about.html`, `faq.html` |
+| Menu (which pages appear, in what order) | `PAGES` near the top of `js/site.js` |
 | Colours and fonts | top of `css/style.css` |
 
 Each data file has instructions at the top. Copy an existing `{ ... }` block, paste it below, and change the details. Watch the commas: every block ends with `},` except it's fine on the last one too.
 
 **Events sort themselves.** Anything dated today or later shows as Upcoming, and past events move down to "Past events" automatically. Add a `recording` link after an event and it gets a "Watch recording" button.
 
-## Navi (career navigator)
+## Navi
 
-`navi.html` lets students search a career or pick a CSEC stream and see the subjects and steps to get there. Its careers come from the Career Pathways Guide, kept in this repo at `data/careers-guide.md`. To fix or add a career:
+`navi.html` opens on the **Welcome to Navi!** card with three options:
+
+- **Explore careers** opens the career search on the same page. Students search a career or pick a CSEC stream to see the subjects and steps to get there.
+- **Subject reviews** shows "Coming January 2027" until the Subject Explorer launches.
+- **Resources** goes to `resources.html` (videos and handbooks).
+
+Resources keeps "Navi" highlighted in the menu (see `here` near the top of `js/site.js`). Career links look like `navi#career-doctor`.
+
+### Explore careers data
+
+Its careers come from the Career Pathways Guide, kept in this repo at `data/careers-guide.md`. To fix or add a career:
 
 1. Edit `data/careers-guide.md` (and update its **Last verified** date if you rechecked sources).
 2. Rebuild Navi's data:
@@ -40,21 +51,42 @@ This rewrites `data/navi.js`. Commit both files and the site updates. Don't edit
 ## Photos
 
 - **Mentor photos** go in `/photos`, named as listed in `data/mentors.js` (e.g. `photos/joshua-gulab.jpg`). Square-ish JPGs, at least 400px wide. If a photo is missing, the card shows the mentor's initials instead.
-- **The hero image** (the starry-night students artwork) goes at `assets/hero.jpg`. Until it's added, the hero shows a navy night-sky gradient.
+- **The home page hero** is the starry-night students artwork in `assets/hero.*`.
+- **Every other page header**, and the Navi welcome card, use the night-sky art in `assets/navi-sky.*`.
 
 ## Putting it online
 
-This site is hosted on **Cloudflare Pages**, connected to this GitHub repository. Any change saved here (edit a file on github.com and click **Commit changes**) goes live automatically within a minute or two.
+The site runs on **Cloudflare Workers** (static assets), connected to this GitHub repository. Any change saved to `main` (for example, edit a file on github.com and click **Commit changes**) is deployed automatically by Cloudflare's **Workers Builds** within a minute or two. You can watch it under **Workers & Pages → new-next-step-web → Deployments**.
 
-Cloudflare setup (one time): **Workers & Pages → Create application → Pages → Connect to Git**, choose this repository, leave the build command and output directory empty, then **Save and Deploy**.
+**If a deploy fails at the last step** ("unknown error" on the deployments step, even though the files uploaded): open **Deployments**, find the newest version at the top, open its **⋯** menu and choose **Promote version**. That makes it live.
+
+## Checks
+
+`tools/check-site.js` checks for the mistakes that would quietly break a page:
+
+- a missing comma in a data file
+- an opportunity with a badly written date
+- a mentor topic that isn't in `TOPICS`
+- a link to a file that doesn't exist
+- mismatched `?v=` tags
+
+GitHub runs it on every change (`.github/workflows/checks.yml`) and emails you if it fails. You'll also see a ✗ next to the commit. To run it yourself:
+
+```
+node tools/check-site.js
+```
+
+## Making bigger changes
+
+Small data edits (a new opportunity, mentor or event) can go straight to `main`. For design or code changes, work on a branch and open a pull request. The checks run on the pull request, and nothing goes live until it's merged. Merged branches are deleted automatically.
 
 ## Old links keep working
 
-The `_redirects` file sends your old Google Sites addresses (like `/home`, `/view-our-mentors/...` and `/about-us`) to the matching new pages, so links people already shared still work. Cloudflare Pages reads this file automatically.
+The `_redirects` file sends your old Google Sites addresses (like `/home`, `/view-our-mentors/...` and `/about-us`) to the matching new pages, so links people already shared still work. Cloudflare reads this file automatically.
 
 ## Using nextstepgy.org
 
-In Cloudflare, add `nextstepgy.org` as a domain and switch its nameservers (at the company where the domain was bought) to the two Cloudflare gives you. Once it is active, open the Pages project, go to **Custom domains**, and add both `nextstepgy.org` and `www.nextstepgy.org`.
+In Cloudflare, add `nextstepgy.org` as a domain and switch its nameservers (at the company where the domain was bought) to the two Cloudflare gives you. Once it is active, open the Worker (**Workers & Pages → new-next-step-web → Settings → Domains & Routes**) and add both `nextstepgy.org` and `www.nextstepgy.org`.
 
 ## Video share links
 
@@ -71,7 +103,7 @@ If you forget, the link still works (it opens the video), but the preview shows 
 ## Security settings
 
 - `_headers` adds security headers to every page (HTTPS-only, no framing by other sites, a content policy that only allows this site, YouTube, the Tally mentor form and Cloudflare's visitor stats). If you ever add something that loads from another website, add that site to the `Content-Security-Policy` line or it will be blocked.
-- `.assetsignore` keeps behind-the-scenes files (this README, `tools/`) off the public website.
+- `.assetsignore` keeps behind-the-scenes files (this README, `tools/`, `.github/`, editor notes) off the public website.
 
 ## Search engines
 
@@ -82,6 +114,6 @@ If you forget, the link still works (it opens the video), but the preview shows 
 
 ## Making sure visitors see updates
 
-Each page loads its style and script files with a version tag, e.g. `css/style.css?v=20261213`.
+Each page loads its style and script files with a version tag, e.g. `css/style.css?v=20261217b`.
 After changing any file in `css/`, `js/` or `data/`, change that tag on every page (any new value works,
 such as today's date) so browsers fetch the new copy instead of an old saved one.
