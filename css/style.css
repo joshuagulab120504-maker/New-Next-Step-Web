@@ -204,9 +204,16 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .page-head::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,41,.6) 0%,rgba(7,21,41,.3) 70%,rgba(7,21,41,.15) 100%)}
 /* Same height on every page, whether or not there's a line under the title */
 .page-head .wrap{position:relative;min-height:240px;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px}
-@media (max-width:800px){.page-head .wrap{min-height:224px;padding-top:32px;padding-bottom:32px}}
+/* The same gap between the header and the first thing on every page */
+.page-head + .section,.page-head + .section-tight{padding-top:56px}
+@media (max-width:800px){.page-head + .section,.page-head + .section-tight{padding-top:32px}}
 .page-head h1{font-size:clamp(38px,5.5vw,60px);font-weight:800;letter-spacing:-.03em;color:#fff;text-wrap:balance}
 .page-head p{color:#dbe3ee;max-width:36em;margin-top:14px;font-size:19px}
+@media (max-width:800px){
+  .page-head .wrap{min-height:176px;padding-top:28px;padding-bottom:28px}
+  .page-head h1{font-size:40px}
+  .page-head p{font-size:16px;margin-top:8px}
+}
 
 /* ---------- Sessions ---------- */
 .session{display:grid;grid-template-columns:110px 1fr auto;gap:26px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
