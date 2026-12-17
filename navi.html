@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261216g">
-<link rel="stylesheet" href="css/navi.css?v=20261215a">
+<link rel="stylesheet" href="css/style.css?v=20261217b">
+<link rel="stylesheet" href="css/navi.css?v=20261217c">
 </head>
 <body>
 <div id="site-header"></div>
@@ -29,14 +29,24 @@
     <div class="wrap">
       <div class="nv-card">
         <h1>Welcome to <span>Navi!</span></h1>
-        <p class="nv-tag">Your step-by-step roadmap to your dream career.</p>
-        <ol class="nv-path">
-          <li><span class="n">1</span>Choose your stream</li>
-          <li><span class="n">2</span>CSEC &amp; CAPE subjects</li>
-          <li><span class="n">3</span>University &amp; training</li>
-          <li><span class="n">4</span>Early career</li>
-        </ol>
-        <button type="button" class="nv-cta" data-go-search>Explore my dream career</button>
+        <p class="nv-tag">Plan your path from CSEC to your career.</p>
+        <ul class="nv-options">
+          <li>
+            <button type="button" class="nv-opt nv-opt-main" data-go-search>
+              <svg class="nv-opt-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><b>Explore careers</b><span>Let’s help you get to your dream career</span>
+            </button>
+          </li>
+          <li>
+            <div class="nv-opt is-soon">
+              <svg class="nv-opt-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><b>Subject reviews</b><span>CSEC &amp; CAPE subject reviews</span><small>Coming January 2027</small>
+            </div>
+          </li>
+          <li>
+            <a class="nv-opt" href="resources.html">
+              <svg class="nv-opt-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg><b>Resources</b><span>Videos and handbooks</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -44,6 +54,7 @@
   <section class="nv-welcome" id="nv-find" aria-label="Find your career" hidden>
     <div class="wrap">
       <div class="nv-card nv-find">
+        <button type="button" class="back back-light" data-home>Back to Navi</button>
         <h1>What's your <span>dream career?</span></h1>
         <div id="find-slot"></div>
         <p class="fs-label">Not sure yet? Browse by CSEC stream</p>
@@ -79,7 +90,7 @@
 <div id="site-footer"></div>
 
 <script src="data/navi.js?v=20261215a"></script>
-<script src="js/site.js?v=20261216a"></script>
-<script src="js/navi.js?v=20261215a"></script>
+<script src="js/site.js?v=20261217a"></script>
+<script src="js/navi.js?v=20261217a"></script>
 </body>
 </html>

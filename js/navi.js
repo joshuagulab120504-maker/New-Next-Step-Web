@@ -129,7 +129,7 @@ function stream(s){
         return '<li><button type="button" class="ccard" data-id="'+p.id+'" title="'+esc(p.name)+'"><span class="n">'+esc(short(p.name))+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
   }
   return '<article class="view sview">'+
-    '<header class="shead"><h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p></header>'+
+    '<header class="shead"><a class="back" href="#find" data-find>Back to search</a><h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p></header>'+
     '<section class="subjects"><h2>Subjects you usually take</h2><ul class="chips"><li>English A</li><li>Mathematics</li>'+STREAM_SUBJECTS[s.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="quiet">Exact subjects depend on what your school offers.</p></section>'+
     '<h2 class="sect">Careers that fit <small>'+good.length+'</small></h2>'+groups(good,false)+
     '<section class="also"><button type="button" class="also-btn" aria-expanded="false"><span><b>More careers you can still reach</b>'+
@@ -168,6 +168,8 @@ function go(id,first){
   if(!first){var top=view.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
 }
 document.addEventListener('click',function(e){if(e.target.closest('#nv-welcome [data-go-search]')){try{history.pushState(null,'','#find')}catch(x){}go('find')}});
+/* "Back to Navi" on the search screen returns to the welcome card */
+document.addEventListener('click',function(e){if(e.target.closest('[data-home]')){try{history.pushState(null,'',location.pathname+location.search)}catch(x){}go('');window.scrollTo(0,0)}});
 window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#career-"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
 

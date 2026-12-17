@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Next Step Guyana">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Resources | Next Step Guyana">
-<meta property="og:description" content="Free videos from our mentors on CSEC, CAPE, scholarships and studying abroad, plus handy links.">
+<meta property="og:description" content="Free videos and handbooks from our mentors on CSEC, CAPE, scholarships and studying abroad.">
 <link rel="canonical" href="https://www.nextstepgy.org/resources">
 <meta property="og:url" content="https://www.nextstepgy.org/resources">
 <meta property="og:image" content="https://www.nextstepgy.org/assets/hero.jpg">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261216g">
+<link rel="stylesheet" href="css/style.css?v=20261217b">
 </head>
 <body>
 <div id="site-header"></div>
@@ -32,12 +32,7 @@
 
   <section class="section-tight">
     <div class="wrap">
-      <div class="res-block" id="opportunities">
-        <h2>Opportunities</h2>
-        <p class="res-intro opp-ask">Our hope is to build a complete list of opportunities for young people in Guyana. Missed one? <a href="https://wa.me/message/C2S5KQM6RXLVD1" data-whatsapp target="_blank" rel="noopener">Let us know on WhatsApp</a>.</p>
-        <div id="opps"></div>
-      </div>
-
+      <p class="back-row"><a class="back" href="navi.html">Back to Navi</a></p>
       <div class="res-block">
         <h2>Videos</h2>
         <div id="videos"></div>
@@ -48,28 +43,19 @@
         <h2>Handbooks</h2>
         <div id="handbooks"></div>
       </div>
-
-      <div class="res-block">
-        <h2>Helpful links</h2>
-        <p class="res-intro">Official sites and tools our mentors used for exams, scholarships and applications.</p>
-        <div class="res-cats" id="links"></div>
-      </div>
     </div>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
-<script src="data/opportunities.js?v=20261216e"></script>
-<script src="data/resources.js?v=20261215a"></script>
+<script src="data/resources.js?v=20261217a"></script>
 <script src="data/mentors.js?v=20261215a"></script>
-<script src="js/site.js?v=20261216a"></script>
-<script src="js/opportunities.js?v=20261216e"></script>
+<script src="js/site.js?v=20261217a"></script>
 <script>
 (function () {
   var SHOW = 5; /* how many videos show before "See all videos" */
-  var B = window.HANDBOOKS || [], L = window.LINKS || [], M = window.MENTORS || [];
-  var host = function (u) { try { return new URL(u, location.href).host.replace(/^www\./, ""); } catch (e) { return ""; } };
+  var B = window.HANDBOOKS || [], M = window.MENTORS || [];
   /* Accepts a full YouTube link (youtu.be/…, watch?v=…, shorts/…) or just the ID */
   var ytId = function (v) {
     var m = String(v || "").match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);
@@ -201,18 +187,6 @@
           (h.description ? "<span>" + NS.esc(h.description) + "</span>" : "") + '<em>Open handbook</em></span></a>';
       }).join("") + "</div>"
     : empty("Handbooks are on the way", "Our mentors are writing handbooks on CSEC, CAPE and university applications. Each one will be free to read and download here.");
-
-  var cats = window.LINK_CATEGORIES || [];
-  document.getElementById("links").innerHTML = cats.map(function (c) {
-    var items = L.filter(function (r) { return r.category === c; });
-    if (!items.length) return "";
-    return '<div class="res-cat"><h3>' + NS.esc(c) + '</h3><div class="res-list">' +
-      items.map(function (r) {
-        return '<a class="res" href="' + NS.esc(r.url) + '" target="_blank" rel="noopener"><b>' + NS.esc(r.title) + "</b>" +
-          (r.description ? "<span>" + NS.esc(r.description) + "</span>" : "") + "<small>" + NS.esc(host(r.url)) + "</small></a>";
-      }).join("") + "</div></div>";
-  }).join("");
-  NS.opportunities(document.getElementById("opps"), { limit: 4, more: "opportunities.html" });
 })();
 </script>
 </body>
