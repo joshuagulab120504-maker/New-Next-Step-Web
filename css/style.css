@@ -489,18 +489,3 @@ details.q .a p + p{margin-top:12px}
 /* Footer: Explore links in two rows of three */
 .site-footer .fexplore ul{grid-template-columns:repeat(3,max-content);column-gap:32px;row-gap:10px}
 @media (max-width:760px){.site-footer .fexplore{grid-column:1/-1}.site-footer .fexplore ul{grid-template-columns:repeat(3,1fr);column-gap:16px}}
-
-/* ---------- Navi hub (navi.html) ---------- */
-.hub{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.hub-card{display:flex;flex-direction:column;height:100%;padding:28px 26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
-a.hub-card:hover{border-color:#b7c5d7;box-shadow:0 10px 26px rgba(12,35,64,.10)}
-a.hub-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.hub-icon{color:var(--night);margin-bottom:18px}
-.hub-card h2{font-size:22px;color:var(--night);margin:0 0 8px}
-.hub-card p{margin:0 0 22px;color:var(--slate)}
-.hub-go{margin-top:auto;font-weight:700;color:var(--night)}
-a.hub-card:hover .hub-go{text-decoration:underline;text-underline-offset:3px}
-.hub-card.is-soon{background:var(--paper)}
-.hub-soon{margin-top:auto;font-weight:700;color:var(--slate)}
-@media (max-width:900px){.hub{grid-template-columns:1fr;gap:14px}.hub-card{padding:22px 20px}}
-

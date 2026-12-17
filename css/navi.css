@@ -129,18 +129,8 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
 .nv-card h1{font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(7,21,41,.5)}
 .nv-card h1 span{color:var(--gold)}
 .nv-tag{font-size:clamp(19px,2.2vw,25px);font-weight:500;margin:18px auto 0;max-width:26em;line-height:1.35;text-shadow:0 1px 12px rgba(7,21,41,.5)}
-.nv-path{list-style:none;margin:40px auto 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px}
-.nv-path li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:700;font-size:17px;line-height:1.25}
-.nv-path .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--night);font-weight:800;font-size:17px}
-.nv-path li:last-child .n{background:var(--gold)}
-.nv-cta{margin-top:36px;font:inherit;font-weight:800;font-size:18px;padding:16px 30px;border-radius:999px;border:0;background:var(--gold);color:var(--night);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}
-.nv-cta:hover{background:#ffd451}
-.nv-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (min-width:900px){
   .nv-card{padding:88px 48px 80px}
-  .nv-path{grid-template-columns:repeat(4,1fr);max-width:920px;gap:0;position:relative}
-  .nv-path li{margin:0 10px;position:relative}
-  .nv-path li:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;width:22px;height:2px;background:rgba(255,255,255,.5)}
 }
 body.nv-home .nv-tools .wrap{padding-top:24px}
 body.nv-home main.navi .nv-main{padding:0 0 40px}
@@ -164,8 +154,6 @@ body.nv-home main.navi .nv-main{padding:0 0 40px}
 .nv-welcome .wrap{padding-bottom:16px}
 .nv-card{min-height:calc(100vh - 72px - 32px);min-height:calc(100svh - 72px - 32px);display:flex;flex-direction:column;justify-content:center;align-items:center}
 .nv-card > *{width:100%}
-.nv-card .nv-path{width:auto;align-self:stretch}
-.nv-card .nv-cta{width:auto}
 #find-slot{width:100%}
 @media (min-width:900px){.nv-card{min-height:min(calc(100vh - 72px - 32px),760px)}}
 
@@ -213,3 +201,22 @@ body.nv-home main.navi .nv-main{padding:0 0 40px}
 #navi-head{background:#13305a url("../assets/navi-sky.jpg") 50% 0/cover no-repeat}
 #navi-head{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
 @media (max-width:800px){#navi-head{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}
+
+/* Welcome options: Explore careers, Subject reviews, Resources */
+.nv-options{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;max-width:420px}
+.nv-opt{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;height:100%;padding:22px 18px;border-radius:16px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font:inherit;color:#fff;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.nv-opt b{font-size:19px;font-weight:800;line-height:1.2}
+.nv-opt span{font-size:15px;line-height:1.35;color:#e6edf6}
+.nv-opt-icon{margin-bottom:6px}
+a.nv-opt:hover,button.nv-opt:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
+.nv-opt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nv-opt-main{background:var(--gold);border-color:var(--gold);color:var(--night);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.nv-opt-main span{color:var(--night)}
+button.nv-opt-main:hover{background:#ffd451;border-color:#ffd451}
+.nv-opt.is-soon{cursor:default;background:rgba(255,255,255,.06);border-style:dashed}
+.nv-opt.is-soon b{color:#e6edf6}
+.nv-opt.is-soon span{color:var(--gold)}
+@media (min-width:760px){.nv-options{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;gap:16px}.nv-opt{padding:26px 20px}}
+

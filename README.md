@@ -13,7 +13,7 @@ A plain HTML/CSS/JavaScript site. There's no build step and no database. Open `i
 | Videos, handbooks (PDFs go in `/handbooks`) and links | `data/resources.js` (after adding a video, run `node tools/build-video-pages.js`) |
 | Event brochure page (images and PDF in `/brochure`) | `brochure.html` |
 | Navi careers | `data/careers-guide.md`, then rebuild (see below) |
-| Explore careers stream subject lists | `STREAM_SUBJECTS` near the top of `js/navi.js` |
+| Navi stream subject lists | `STREAM_SUBJECTS` near the top of `js/navi.js` |
 | Email, WhatsApp, Instagram, TikTok links | top of `js/site.js` |
 | Pre-form before a mentor chat (Tally/Google Form link) | `mentorForm` at the top of `js/site.js` |
 | Opportunities (scholarships, competitions, awards and their deadlines; past ones hide themselves). The next 4 show on Resources, and the full list with filters is on `opportunities.html` | `data/opportunities.js` |
@@ -24,13 +24,9 @@ Each data file has instructions at the top. Copy an existing `{ ... }` block, pa
 
 **Events sort themselves.** Anything dated today or later shows as Upcoming, and past events move down to "Past events" automatically. Add a `recording` link after an event and it gets a "Watch recording" button.
 
-## Navi
+## Navi (career navigator)
 
-`navi.html` is the Navi hub: three links to Explore careers, Subject reviews (opens January 2027) and Resources. Those pages keep "Navi" highlighted in the menu (see `here` near the top of `js/site.js`). Old links such as `/navi#career-doctor` are forwarded to Explore careers.
-
-### Explore careers (career navigator)
-
-`careers.html` lets students search a career or pick a CSEC stream and see the subjects and steps to get there. Its careers come from the Career Pathways Guide, kept in this repo at `data/careers-guide.md`. To fix or add a career:
+`navi.html` lets students search a career or pick a CSEC stream and see the subjects and steps to get there. Its careers come from the Career Pathways Guide, kept in this repo at `data/careers-guide.md`. To fix or add a career:
 
 1. Edit `data/careers-guide.md` (and update its **Last verified** date if you rechecked sources).
 2. Rebuild Navi's data:
