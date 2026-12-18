@@ -10,7 +10,7 @@ A plain HTML/CSS/JavaScript site. There's no build step and no database. Open `i
 | Q&A events (announce, add join or register links, add recordings) | `data/sessions.js` |
 | News articles on the About page | `data/news.js` |
 | Community counter on the home page | `community` at the top of `js/site.js` |
-| "What you can do here" links on the home page | the `feats` list in `index.html` |
+| "What’s your next step?" links on the home page | the `feats` list in `index.html` |
 | Videos and handbooks (PDFs go in `/handbooks`) | `data/resources.js` (after adding a video, run `node tools/build-video-pages.js`). The helpful links in that file aren't shown on the site right now. |
 | Event brochure page (images and PDF in `/brochure`) | `brochure.html` |
 | Explore careers (in Navi) | `data/careers-guide.md`, then rebuild (see below) |
