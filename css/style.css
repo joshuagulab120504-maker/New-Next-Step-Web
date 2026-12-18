@@ -110,13 +110,31 @@ p{margin:0}
 .section-night .section-head p{color:#c6d2e2}
 
 /* ---------- How it works ---------- */
-.h-center{text-align:center;margin-bottom:48px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;text-align:center}
-.step-n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:18px}
-.step h3{margin-top:18px;font-size:21px;color:var(--night)}
-.step p{color:var(--slate);margin:8px auto 0;max-width:22em}
-@media (max-width:980px){.steps{grid-template-columns:repeat(2,1fr);gap:40px 32px}}
-@media (max-width:560px){.steps{grid-template-columns:1fr;gap:34px}}
+/* "What you can do here" on the home page: five links in a row on laptops,
+   a divided list on phones. Thin rules, no boxes. */
+.feats-title{margin-bottom:28px}
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px}
+.feat{display:flex;flex-direction:column;gap:14px;height:100%;padding:22px 0 4px;border-top:2px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.feat-icon{color:var(--night);flex:none}
+.feat-text{display:flex;flex-direction:column;gap:6px}
+.feat-text b{font-family:var(--display);font-size:19px;line-height:1.25;color:var(--night)}
+.feat-text b::after{content:" →"}
+.feat-text span{color:var(--slate);font-size:15.5px;line-height:1.45}
+.feat-go{display:none}
+.feat:hover{border-top-color:var(--gold)}
+.feat:hover .feat-text b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.feat:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+@media (max-width:1000px){.feats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}}
+@media (max-width:680px){
+  .feats{display:block;border-top:1px solid var(--line)}
+  .feat{flex-direction:row;align-items:center;gap:16px;padding:16px 2px;border-top:0;border-bottom:1px solid var(--line);-webkit-tap-highlight-color:transparent}
+  .feat-text{flex:1;gap:2px}
+  .feat-text b{font-size:17px}
+  .feat-text b::after{content:none}
+  .feat-text span{font-size:15px}
+  .feat-go{display:block;flex:none;width:9px;height:9px;border-top:2px solid var(--slate);border-right:2px solid var(--slate);transform:rotate(45deg);margin-right:4px}
+  .feat:hover{border-top:0}
+}
 
 /* ---------- Links + large buttons ---------- */
 .link-more{font-weight:700;text-decoration:none;color:var(--night);border-bottom:2px solid var(--gold);padding-bottom:2px}
@@ -198,9 +216,10 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 @media (max-width:680px){.pgrid{grid-template-columns:1fr}.pphoto{min-height:0;aspect-ratio:4/3}.pbody{padding:24px 22px}}
 
 /* ---------- Page heading (inner pages) ---------- */
-.page-head{color:#fff;position:relative;overflow:hidden;background:#13305a url("../assets/navi-sky.jpg") 50% 22%/cover no-repeat}
-.page-head{background-image:image-set(url("../assets/navi-sky.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}
-@media (max-width:800px){.page-head{background-image:image-set(url("../assets/navi-sky-sm.webp") type("image/webp"),url("../assets/navi-sky.jpg") type("image/jpeg"))}}
+/* Page headers: a banner-sized crop of the Navi sky art (assets/page-head*), much lighter than the full image */
+.page-head{color:#fff;position:relative;overflow:hidden;background:#13305a url("../assets/page-head.jpg") 50% 35%/cover no-repeat}
+.page-head{background-image:image-set(url("../assets/page-head.webp") type("image/webp"),url("../assets/page-head.jpg") type("image/jpeg"))}
+@media (max-width:800px){.page-head{background-image:image-set(url("../assets/page-head-sm.webp") type("image/webp"),url("../assets/page-head.jpg") type("image/jpeg"))}}
 .page-head::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,41,.6) 0%,rgba(7,21,41,.3) 70%,rgba(7,21,41,.15) 100%)}
 /* Same height on every page, whether or not there's a line under the title */
 .page-head .wrap{position:relative;min-height:240px;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px}

@@ -10,6 +10,7 @@ A plain HTML/CSS/JavaScript site. There's no build step and no database. Open `i
 | Q&A events (announce, add join or register links, add recordings) | `data/sessions.js` |
 | News articles on the About page | `data/news.js` |
 | Community counter on the home page | `community` at the top of `js/site.js` |
+| "What you can do here" links on the home page | the `feats` list in `index.html` |
 | Videos and handbooks (PDFs go in `/handbooks`) | `data/resources.js` (after adding a video, run `node tools/build-video-pages.js`). The helpful links in that file aren't shown on the site right now. |
 | Event brochure page (images and PDF in `/brochure`) | `brochure.html` |
 | Explore careers (in Navi) | `data/careers-guide.md`, then rebuild (see below) |
@@ -52,7 +53,7 @@ This rewrites `data/navi.js`. Commit both files and the site updates. Don't edit
 
 - **Mentor photos** go in `/photos`, named as listed in `data/mentors.js` (e.g. `photos/joshua-gulab.jpg`). Square-ish JPGs, at least 400px wide. If a photo is missing, the card shows the mentor's initials instead.
 - **The home page hero** is the starry-night students artwork in `assets/hero.*`.
-- **Every other page header**, and the Navi welcome card, use the night-sky art in `assets/navi-sky.*`.
+- **Every other page header** uses `assets/page-head*`, a banner-sized crop of the night-sky art. The Navi welcome card uses the full image, `assets/navi-sky.*`.
 
 ## Putting it online
 
