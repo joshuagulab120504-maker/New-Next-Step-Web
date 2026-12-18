@@ -245,12 +245,14 @@ window.NS = {
     if (m.instagram) links += '<a class="btn btn-line" href="' + NS.esc(m.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
     if (m.linkedin) links += '<a class="btn btn-line" href="' + NS.esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>';
     d.innerHTML =
-      '<button class="pclose" type="button" aria-label="Close profile">×</button>' +
+      '<button class="pclose" type="button" aria-label="Close profile"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
       '<div class="pgrid"><div class="pphoto">' + NS.photo(m, "Photo of " + m.name) + "</div>" +
       '<div class="pbody"><h2 id="p-name">' + NS.esc(m.name) + "</h2>" +
-      '<p class="pmeta">' + NS.esc(m.school) + (m.field ? "<br>" + NS.esc(m.field) : "") + "</p>" +
-      ((m.topics || []).length ? '<p class="ptopics">' + NS.topicLine(m.topics) + "</p>" : "") +
-      "<ul>" + m.highlights.map(function (h) { return "<li>" + NS.esc(h) + "</li>"; }).join("") + "</ul>" +
+      '<p class="pmeta">' + NS.esc(m.school) + (m.field ? " · " + NS.esc(m.field) : "") + "</p>" +
+      ((m.topics || []).length ? '<p class="ptopics"><span>Helps with</span> ' + NS.topicLine(m.topics) + "</p>" : "") +
+      (m.highlights && m.highlights.length
+        ? '<h3 class="plabel">Highlights</h3><ul class="phl">' + m.highlights.map(function (h) { return "<li>" + NS.esc(h) + "</li>"; }).join("") + "</ul>"
+        : "") +
       '<div class="pcontact"><a class="btn btn-gold" href="' + (form || S.mentorContact || mail) + '"' + (form || S.mentorContact ? ' target="_blank" rel="noopener"' : "") + '>Contact ' + NS.esc(first) + "</a>" + links + "</div>" +
       (form
         ? '<p class="pnote">Takes under a minute — then the Next Step Guyana team introduces you to ' + NS.esc(first) + " on WhatsApp.</p>"
