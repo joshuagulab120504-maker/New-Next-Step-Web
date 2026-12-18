@@ -220,7 +220,13 @@ window.NS = {
       '<div class="mbody"><span class="mname">' + NS.esc(m.name) + "</span>" +
       '<span class="mnow">' + NS.esc(m.school) + "</span>" +
       (topics ? '<span class="mtopics">' + topics + "</span>" : "") +
+      '<span class="mgo" aria-hidden="true">Connect</span>' +
       "</div></button>";
+  },
+  /* The profile's ✕: pinned to the top corner so it stays visible while the profile scrolls */
+  closeBtn: function (label) {
+    return '<div class="pbar"><button class="pclose" type="button" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">' +
+      '<path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>';
   },
   /* Profile dialog: call once per page, then NS.openProfile(mentor) */
   setupDialog: function () {
@@ -245,7 +251,7 @@ window.NS = {
     if (m.instagram) links += '<a class="btn btn-line" href="' + NS.esc(m.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
     if (m.linkedin) links += '<a class="btn btn-line" href="' + NS.esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>';
     d.innerHTML =
-      '<button class="pclose" type="button" aria-label="Close profile"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+      NS.closeBtn("Close profile") +
       '<div class="pgrid"><div class="pphoto">' + NS.photo(m, "Photo of " + m.name) + "</div>" +
       '<div class="pbody"><h2 id="p-name">' + NS.esc(m.name) + "</h2>" +
       '<p class="pmeta">' + NS.esc(m.school) + (m.field ? " · " + NS.esc(m.field) : "") + "</p>" +
@@ -254,11 +260,6 @@ window.NS = {
         ? '<h3 class="plabel">Highlights</h3><ul class="phl">' + m.highlights.map(function (h) { return "<li>" + NS.esc(h) + "</li>"; }).join("") + "</ul>"
         : "") +
       '<div class="pcontact"><a class="btn btn-gold" href="' + (form || S.mentorContact || mail) + '"' + (form || S.mentorContact ? ' target="_blank" rel="noopener"' : "") + '>Contact ' + NS.esc(first) + "</a>" + links + "</div>" +
-      (form
-        ? '<p class="pnote">Takes under a minute — then the Next Step Guyana team introduces you to ' + NS.esc(first) + " on WhatsApp.</p>"
-        : S.mentorContact
-        ? '<p class="pnote">Your message goes to the Next Step Guyana team on WhatsApp, who will introduce you to ' + NS.esc(first) + ".</p>"
-        : (m.email ? "" : '<p class="pnote">Your email goes to the Next Step Guyana team, who will introduce you to ' + NS.esc(first) + ".</p>")) +
       "</div></div>";
     d.querySelector(".pclose").addEventListener("click", function () { d.close(); });
     /* A Tally form opens right here in the profile box instead of a new tab */
@@ -278,7 +279,7 @@ window.NS = {
   openMentorForm: function (m, form, embed) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
     d.innerHTML =
-      '<button class="pclose" type="button" aria-label="Close">\u00d7</button>' +
+      NS.closeBtn("Close") +
       '<div class="pform"><button class="pback" type="button">\u2039 Back to ' + NS.esc(first) + "\u2019s profile</button>" +
       '<h2 id="p-name">Connect with ' + NS.esc(first) + "</h2>" +
       '<div class="pframe"><p class="pload">Loading the form\u2026</p>' +
@@ -306,7 +307,7 @@ window.NS = {
   formDone: function (m) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
     d.innerHTML =
-      '<button class="pclose" type="button" aria-label="Close">\u00d7</button>' +
+      NS.closeBtn("Close") +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
       (S.mentorContact
         ? '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Connect with us on WhatsApp</a>'

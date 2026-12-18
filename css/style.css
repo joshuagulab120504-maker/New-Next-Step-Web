@@ -160,7 +160,10 @@ p{margin:0}
 .mbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
 .mname{font-family:var(--display);font-weight:700;font-size:19px;color:var(--night);line-height:1.2}
 .mschool{color:var(--slate);font-size:14.5px;line-height:1.4}
-.mtopics{margin-top:auto;padding-top:10px;color:var(--slate);font-size:13.5px;line-height:1.4}
+.mtopics{margin-top:6px;color:var(--slate);font-size:13.5px;line-height:1.4}
+.mgo{margin-top:auto;padding-top:12px;font-weight:700;font-size:14.5px;color:var(--night)}
+.mgo::after{content:" →";transition:margin .15s}
+.mcard:hover .mgo{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
 .mnow{color:var(--ink);font-size:14.5px;line-height:1.4;margin-top:2px}
 @media (max-width:560px){
   .mentor-grid{grid-template-columns:repeat(2,1fr);gap:12px}
@@ -176,7 +179,7 @@ p{margin:0}
 .empty{grid-column:1/-1;padding:46px 20px;text-align:center;color:var(--slate);border:2px dashed var(--line);border-radius:var(--r-md)}
 
 /* ---------- Profile dialog ---------- */
-dialog.profile{background:#fff;border:0;padding:0;border-radius:var(--r-md);max-width:780px;width:calc(100% - 32px);max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 24px 60px rgba(7,21,41,.35)}
+dialog.profile{overflow:auto;overscroll-behavior:contain;background:#fff;border:0;padding:0;border-radius:var(--r-md);max-width:780px;width:calc(100% - 32px);max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 24px 60px rgba(7,21,41,.35)}
 dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .pgrid{display:grid;grid-template-columns:280px 1fr}
 .pphoto{position:relative;background:var(--night);min-height:320px}
@@ -191,7 +194,8 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .phl li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.45}
 .pcontact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pnote{color:var(--slate);font-size:14px;margin-top:12px}
-.pclose{position:absolute;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--night);cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.pbar{position:sticky;top:0;height:0;z-index:3;display:flex;justify-content:flex-end}
+.pclose{margin:12px 12px 0 0;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(12,35,64,.12);background:#fff;color:var(--night);cursor:pointer;box-shadow:0 2px 8px rgba(7,21,41,.18);-webkit-tap-highlight-color:transparent}
 .pclose:hover{border-color:var(--night)}
 .pclose:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* Mentor contact form inside the profile box */
