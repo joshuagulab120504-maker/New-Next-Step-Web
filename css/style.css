@@ -233,21 +233,21 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 }
 
 /* ---------- Sessions ---------- */
-.session{display:grid;grid-template-columns:110px 1fr auto;gap:26px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
+/* Event cards: date and topic as a small line above the title (no date tile, no pill) */
+.session{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:26px 28px}
+.skicker{display:flex;flex-wrap:wrap;gap:4px 0;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--night);margin-bottom:10px}
+.skicker .stheme{color:var(--slate)}
+.skicker .stheme::before{content:"·";margin:0 .6em;color:var(--slate)}
 .session + .session{margin-top:16px}
-.sdate{background:var(--night);color:#fff;border-radius:var(--r-sm);text-align:center;padding:12px 6px}
-.sdate b{display:block;font-family:var(--display);font-size:38px;line-height:1;color:var(--gold)}
-.sdate span{font-weight:700;font-size:14px}
-.stheme{display:inline-block;background:var(--gold-soft);color:var(--deep);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
-.session h3{font-size:22px;color:var(--night)}
-.smeta{color:var(--slate);font-size:15px;margin-top:6px}
+.session h3{font-size:23px;line-height:1.2;color:var(--night);text-wrap:balance}
+.smeta{color:var(--slate);font-size:15.5px;margin-top:8px}
 .session p.sabout{margin-top:10px}
 .smentors{margin-top:10px;font-size:15px}
 .smentors b{color:var(--night)}
 .session .btn{white-space:nowrap}
 .session .sact{display:flex;flex-direction:column;gap:10px}
 @media (max-width:720px){.session .sact{flex-direction:row;flex-wrap:wrap}}
-@media (max-width:720px){.session{grid-template-columns:76px 1fr;gap:16px}.session .sact{grid-column:1/-1}.sdate b{font-size:30px}}
+@media (max-width:720px){.session{grid-template-columns:1fr;gap:18px;padding:22px 20px}.session h3{font-size:21px}}
 .empty-state{background:var(--paper);border-radius:var(--r-lg);padding:40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
 .empty-state h3{font-size:24px;color:var(--night)}
 .empty-state p{color:var(--slate);margin-top:8px;max-width:34em}
@@ -446,7 +446,6 @@ details.q .a p + p{margin-top:12px}
 @media (max-width:760px){.moments{height:auto}}
 
 /* ---------- Events ---------- */
-.swhere{color:var(--slate);font-size:15px;margin-top:2px}
 
 /* ---------- About: in the news ---------- */
 .news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
