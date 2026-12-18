@@ -129,34 +129,98 @@ window.NS = {
   initials: function (name) {
     return name.replace(/,.*$/, "").split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
   },
+  /* "Show: All types ⌄" menu used on Opportunities and Mentors.
+     NS.picker.html(id, choices) gives the markup; NS.picker.bind(el, choices, onPick, start) wires it up.
+     choices: [{ value, label, n }]. Works with mouse, touch and keyboard (arrows, Enter, Esc, Home, End). */
+  picker: {
+    html: function (id, choices) {
+      return '<div class="picker"><span class="picker-label" id="' + id + '-label">Show</span>' +
+        '<div class="picker-wrap"><button type="button" class="picker-btn" id="' + id + '" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="' + id + "-label " + id + '"></button>' +
+        '<ul class="picker-list" role="listbox" tabindex="-1" aria-labelledby="' + id + '-label" hidden>' +
+        choices.map(function (c, i) {
+          return '<li role="option" id="' + id + "-" + i + '">' + NS.esc(c.label) + ' <span class="picker-n">' + c.n + "</span></li>";
+        }).join("") + "</ul></div></div>";
+    },
+    bind: function (el, choices, onPick, start) {
+      var btn = el.querySelector(".picker-btn"), listEl = el.querySelector(".picker-list");
+      var items = [].slice.call(listEl.children), current = start || 0, active = current;
+      function highlight(i) {
+        active = (i + items.length) % items.length;
+        items.forEach(function (li, j) { li.classList.toggle("is-active", j === active); });
+        listEl.setAttribute("aria-activedescendant", items[active].id);
+        items[active].scrollIntoView({ block: "nearest" });
+      }
+      function open() {
+        listEl.hidden = false; btn.setAttribute("aria-expanded", "true");
+        highlight(current); listEl.focus();
+        document.addEventListener("pointerdown", outside);
+      }
+      function close(focusBtn) {
+        listEl.hidden = true; btn.setAttribute("aria-expanded", "false");
+        document.removeEventListener("pointerdown", outside);
+        if (focusBtn) btn.focus();
+      }
+      function outside(e) { if (!el.contains(e.target)) close(false); }
+      function mark(i) {
+        current = i;
+        items.forEach(function (li, j) { li.setAttribute("aria-selected", j === i ? "true" : "false"); });
+        btn.textContent = choices[i].label;
+      }
+      function pick(i) { mark(i); onPick(choices[i].value); close(true); }
+      mark(current);
+      items.forEach(function (li, j) {
+        li.addEventListener("click", function () { pick(j); });
+        li.addEventListener("pointermove", function () { if (active !== j) highlight(j); });
+      });
+      btn.addEventListener("click", function () { if (listEl.hidden) open(); else close(true); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); }
+      });
+      listEl.addEventListener("keydown", function (e) {
+        var k = e.key;
+        if (k === "ArrowDown") highlight(active + 1);
+        else if (k === "ArrowUp") highlight(active - 1);
+        else if (k === "Home") highlight(0);
+        else if (k === "End") highlight(items.length - 1);
+        else if (k === "Enter" || k === " ") pick(active);
+        else if (k === "Escape") close(true);
+        else if (k === "Tab") { close(false); return; }
+        else return;
+        e.preventDefault();
+      });
+    }
+  },
   /* Photo with initials fallback if the file is missing */
-  photo: function (m, alt) {
+  photo: function (m, alt, eager) {
     var ini = '<div class="initials" aria-hidden="true">' + NS.initials(m.name) + "</div>";
     if (!m.photo) return ini;
-    return ini + '<img src="' + NS.esc(m.photo) + '" alt="' + NS.esc(alt || "") + '" loading="lazy" onerror="this.remove()">';
+    return ini + '<img src="' + NS.esc(m.photo) + '" alt="' + NS.esc(alt || "") + '" ' +
+      (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" onerror="this.remove()">';
   },
   /* Short labels for the "Helps with" tags on mentor cards */
   /* How each topic shows on mentor cards and profiles */
   topicLabel: {
-    "CSEC & CAPE": "#CSEC #CAPE",
-    "Study Abroad & Scholarships": "#StudyAbroad",
-    "Business & Economics": "#Business",
-    "Engineering & Tech": "#Engineering",
-    "Medicine & Science": "#Medicine",
-    "Law & Humanities": "#Law",
-    "Careers & Skills": "#Careers",
-    "Youth Programs": "#YouthPrograms"
+    "CSEC & CAPE": "CSEC & CAPE",
+    "Study Abroad & Scholarships": "Study abroad",
+    "Business & Economics": "Business",
+    "Engineering & Tech": "Engineering",
+    "Medicine & Science": "Medicine",
+    "Law & Humanities": "Law",
+    "Careers & Skills": "Careers",
+    "Youth Programs": "Youth programs"
+  },
+  /* "Study abroad · Business" */
+  topicLine: function (topics, max) {
+    return (topics || []).slice(0, max || 9).map(function (t) { return NS.esc(NS.topicLabel[t] || t); }).join(" · ");
   },
   card: function (m, i) {
-    var tags = (m.topics || []).slice(0, 3).map(function (t) {
-      return '<span class="mtag">' + NS.esc(NS.topicLabel[t] || t) + "</span>";
-    }).join("");
-    return '<button class="mcard" type="button" data-i="' + i + '" aria-haspopup="dialog">' +
-      '<div class="mphoto">' + NS.photo(m, "") + "</div>" +
+    var topics = NS.topicLine(m.topics, 3);
+    return '<button class="mcard" type="button" data-i="' + i + '" aria-haspopup="dialog" aria-label="' + NS.esc(m.name) + ", " + NS.esc(m.school) + '. View profile">' +
+      '<div class="mphoto">' + NS.photo(m, "", i < 8) + "</div>" +
       '<div class="mbody"><span class="mname">' + NS.esc(m.name) + "</span>" +
-      (tags ? '<span class="mtags">' + tags + "</span>" : "") +
-      '<span class="mnow"><b>Currently:</b> ' + NS.esc(m.school) + "</span>" +
-      '<span class="mview">View profile</span></div></button>';
+      '<span class="mnow">' + NS.esc(m.school) + "</span>" +
+      (topics ? '<span class="mtopics">' + topics + "</span>" : "") +
+      "</div></button>";
   },
   /* Profile dialog: call once per page, then NS.openProfile(mentor) */
   setupDialog: function () {
@@ -185,7 +249,7 @@ window.NS = {
       '<div class="pgrid"><div class="pphoto">' + NS.photo(m, "Photo of " + m.name) + "</div>" +
       '<div class="pbody"><h2 id="p-name">' + NS.esc(m.name) + "</h2>" +
       '<p class="pmeta">' + NS.esc(m.school) + (m.field ? "<br>" + NS.esc(m.field) : "") + "</p>" +
-      '<div class="ptopics">' + (m.topics || []).map(function (t) { return "<span>" + NS.esc(NS.topicLabel[t] || t) + "</span>"; }).join("") + "</div>" +
+      ((m.topics || []).length ? '<p class="ptopics">' + NS.topicLine(m.topics) + "</p>" : "") +
       "<ul>" + m.highlights.map(function (h) { return "<li>" + NS.esc(h) + "</li>"; }).join("") + "</ul>" +
       '<div class="pcontact"><a class="btn btn-gold" href="' + (form || S.mentorContact || mail) + '"' + (form || S.mentorContact ? ' target="_blank" rel="noopener"' : "") + '>Contact ' + NS.esc(first) + "</a>" + links + "</div>" +
       (form
