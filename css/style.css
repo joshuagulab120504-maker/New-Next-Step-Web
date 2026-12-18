@@ -355,6 +355,12 @@ details.q .a p + p{margin-top:12px}
 }
 
 @media (max-width:560px){.section-head{align-items:center}.section-head h2{font-size:26px}}
+/* Phones: tighter spacing between sections and inside section headings */
+@media (max-width:600px){
+  .section{padding:56px 0}
+  .section-tight{padding:44px 0}
+  .section-head{margin-bottom:22px;row-gap:8px}
+}
 
 /* ---------- Resources: videos, handbooks, links ---------- */
 .res-block{margin-top:44px}
