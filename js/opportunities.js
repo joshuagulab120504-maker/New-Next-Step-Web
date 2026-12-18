@@ -67,62 +67,6 @@
       "Always check the official page before you apply.</p>";
   }
 
-  /* The "Show" menu: a button that opens a white list of types.
-     Works with mouse, touch and keyboard (arrows, Enter, Esc, Home, End). */
-  function menu(box, choices, onPick) {
-    var btn = box.querySelector(".opp-select-btn"), listEl = box.querySelector(".opp-select-list");
-    var items = [].slice.call(listEl.children), current = 0, active = 0;
-
-    function label(i) { return NS.esc(choices[i].label); }
-    function highlight(i) {
-      active = (i + items.length) % items.length;
-      items.forEach(function (li, j) { li.classList.toggle("is-active", j === active); });
-      listEl.setAttribute("aria-activedescendant", items[active].id);
-      items[active].scrollIntoView({ block: "nearest" });
-    }
-    function open() {
-      listEl.hidden = false; btn.setAttribute("aria-expanded", "true");
-      highlight(current); listEl.focus();
-      document.addEventListener("pointerdown", outside);
-    }
-    function close(focusBtn) {
-      listEl.hidden = true; btn.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", outside);
-      if (focusBtn) btn.focus();
-    }
-    function outside(e) { if (!box.querySelector(".opp-select").contains(e.target)) close(false); }
-    function pick(i) {
-      current = i;
-      items.forEach(function (li, j) { li.setAttribute("aria-selected", j === i ? "true" : "false"); });
-      btn.innerHTML = label(i);
-      onPick(choices[i].value);
-      close(true);
-    }
-
-    btn.innerHTML = label(0);
-    items.forEach(function (li, j) {
-      li.setAttribute("aria-selected", j === 0 ? "true" : "false");
-      li.addEventListener("click", function () { pick(j); });
-      li.addEventListener("pointermove", function () { if (active !== j) highlight(j); });
-    });
-    btn.addEventListener("click", function () { if (listEl.hidden) open(); else close(true); });
-    btn.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); }
-    });
-    listEl.addEventListener("keydown", function (e) {
-      var k = e.key;
-      if (k === "ArrowDown") highlight(active + 1);
-      else if (k === "ArrowUp") highlight(active - 1);
-      else if (k === "Home") highlight(0);
-      else if (k === "End") highlight(items.length - 1);
-      else if (k === "Enter" || k === " ") pick(active);
-      else if (k === "Escape") close(true);
-      else if (k === "Tab") { close(false); return; }
-      else return;
-      e.preventDefault();
-    });
-  }
-
   NS.opportunities = function (box, opts) {
     /* "Let us know on WhatsApp" goes to the team chat (same as Contact mentor) */
     [].forEach.call(document.querySelectorAll("a[data-whatsapp]"), function (a) { a.href = SITE.mentorContact || SITE.whatsapp; });
@@ -153,19 +97,10 @@
     }));
 
     box.innerHTML = (showFilter
-        ? '<div class="opp-bar"><p class="opp-count" aria-live="polite"></p>' +
-          '<div class="opp-filter"><span class="opp-filter-label" id="opp-type-label">Show</span>' +
-          '<div class="opp-select">' +
-            '<button type="button" class="opp-select-btn" id="opp-type" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="opp-type-label opp-type"></button>' +
-            '<ul class="opp-select-list" role="listbox" tabindex="-1" aria-labelledby="opp-type-label" hidden>' +
-              choices.map(function (c, i) {
-                return '<li role="option" id="opp-opt-' + i + '" data-value="' + NS.esc(c.value) + '">' +
-                  NS.esc(c.label) + ' <span class="opp-n">' + c.n + "</span></li>";
-              }).join("") +
-            "</ul></div></div></div>"
+        ? '<div class="listbar"><p class="listbar-count" aria-live="polite"></p>' + NS.picker.html("opp-type", choices) + "</div>"
         : "") +
       '<div class="opp-results"></div>' + updated();
-    var out = box.querySelector(".opp-results"), count = box.querySelector(".opp-count");
+    var out = box.querySelector(".opp-results"), count = box.querySelector(".listbar-count");
 
     function render(type) {
       var shown = type ? list.filter(function (x) { return x.o.type === type; }) : list;
@@ -173,6 +108,6 @@
       if (count) count.textContent = shown.length + (shown.length === 1 ? " open opportunity" : " open opportunities");
     }
     render("");
-    if (showFilter) menu(box, choices, render);
+    if (showFilter) NS.picker.bind(box.querySelector(".picker"), choices, render, 0);
   };
 })();
