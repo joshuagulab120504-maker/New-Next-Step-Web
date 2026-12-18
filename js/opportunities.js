@@ -73,7 +73,7 @@
     var btn = box.querySelector(".opp-select-btn"), listEl = box.querySelector(".opp-select-list");
     var items = [].slice.call(listEl.children), current = 0, active = 0;
 
-    function label(i) { return choices[i].label + ' <span class="opp-n">' + choices[i].n + "</span>"; }
+    function label(i) { return NS.esc(choices[i].label); }
     function highlight(i) {
       active = (i + items.length) % items.length;
       items.forEach(function (li, j) { li.classList.toggle("is-active", j === active); });
@@ -148,12 +148,13 @@
     });
     var showFilter = opts.filters && types.length > 1;
 
-    var choices = [{ value: "", label: "All", n: list.length }].concat(types.map(function (t) {
+    var choices = [{ value: "", label: "All types", n: list.length }].concat(types.map(function (t) {
       return { value: t, label: LABELS[t] || t, n: counts[t] };
     }));
 
     box.innerHTML = (showFilter
-        ? '<div class="opp-filter"><span class="opp-filter-label" id="opp-type-label">Show</span>' +
+        ? '<div class="opp-bar"><p class="opp-count" aria-live="polite"></p>' +
+          '<div class="opp-filter"><span class="opp-filter-label" id="opp-type-label">Show</span>' +
           '<div class="opp-select">' +
             '<button type="button" class="opp-select-btn" id="opp-type" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="opp-type-label opp-type"></button>' +
             '<ul class="opp-select-list" role="listbox" tabindex="-1" aria-labelledby="opp-type-label" hidden>' +
@@ -161,13 +162,15 @@
                 return '<li role="option" id="opp-opt-' + i + '" data-value="' + NS.esc(c.value) + '">' +
                   NS.esc(c.label) + ' <span class="opp-n">' + c.n + "</span></li>";
               }).join("") +
-            "</ul></div></div>"
+            "</ul></div></div></div>"
         : "") +
       '<div class="opp-results"></div>' + updated();
-    var out = box.querySelector(".opp-results");
+    var out = box.querySelector(".opp-results"), count = box.querySelector(".opp-count");
 
     function render(type) {
-      out.innerHTML = byMonth(type ? list.filter(function (x) { return x.o.type === type; }) : list);
+      var shown = type ? list.filter(function (x) { return x.o.type === type; }) : list;
+      out.innerHTML = byMonth(shown);
+      if (count) count.textContent = shown.length + (shown.length === 1 ? " open opportunity" : " open opportunities");
     }
     render("");
     if (showFilter) menu(box, choices, render);
