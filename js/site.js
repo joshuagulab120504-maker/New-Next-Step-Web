@@ -72,7 +72,7 @@ window.SITE = {
       '<p class="tag">Powered by students, for students. Free mentorship, Q&amp;A events and resources for students across Guyana.</p></div>' +
       "<div class=\"fexplore\"><h4>Explore</h4><ul>" + PAGES.slice(1).map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div class=\"fcontact\"><h4>Contact</h4><ul class=\"socials\">" +
-        social(S.whatsapp, "WhatsApp channel", ICONS.whatsapp) +
+        social(S.mentorContact || S.whatsapp, "Chat with us on WhatsApp", ICONS.whatsapp) +
         social(S.instagram, "Instagram", ICONS.instagram) +
         social(S.tiktok, "TikTok", ICONS.tiktok) +
         social("mailto:" + S.email, "Email " + S.email, ICONS.email) +
