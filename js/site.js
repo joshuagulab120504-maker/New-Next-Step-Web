@@ -301,11 +301,14 @@ window.NS = {
             NS.pic(ph, "(min-width:720px) 190px, 31vw") + (more ? '<span class="sg-more">+' + more + "</span>" : "") + "</button>";
         }).join("") + "</div></div>";
     }
-    return '<article class="session"' + (s.id ? ' id="' + NS.esc(s.id) + '"' : "") + '><div class="sdate"><b>' + dt.getDate() + "</b><span>" + mon + " " + dt.getFullYear() + "</span></div>" +
-      "<div>" + (s.theme ? '<span class="stheme">' + NS.esc(s.theme) + "</span>" : "") +
+    /* Date and topic sit on one small line above the title; time and place share one line below it */
+    var iso = dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2);
+    var place = [s.time ? NS.esc(s.time) : "", s.where ? NS.esc(s.where) : ""].filter(Boolean).join(" · ");
+    return '<article class="session"' + (s.id ? ' id="' + NS.esc(s.id) + '"' : "") + ">" +
+      '<div class="sbody"><p class="skicker"><time datetime="' + iso + '">' + wk + " " + dt.getDate() + " " + mon + " " + dt.getFullYear() + "</time>" +
+        (s.theme ? '<span class="stheme">' + NS.esc(s.theme) + "</span>" : "") + "</p>" +
       "<h3>" + NS.esc(s.title) + "</h3>" +
-      '<p class="smeta">' + wk + (s.time ? ", " + NS.esc(s.time) : "") + "</p>" +
-      (s.where ? '<p class="swhere">' + NS.esc(s.where) + "</p>" : "") +
+      (place ? '<p class="smeta">' + place + "</p>" : "") +
       (s.about ? '<p class="sabout">' + NS.esc(s.about) + "</p>" : "") +
       (s.showMentors && s.mentors && s.mentors.length ? '<p class="smentors"><b>With</b> ' + s.mentors.map(NS.esc).join(", ") + "</p>" : "") +
       "</div>" + (act ? '<div class="sact">' + act + "</div>" : "") + gal + "</article>";
