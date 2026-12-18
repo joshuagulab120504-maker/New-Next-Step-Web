@@ -4,7 +4,8 @@
 
    NS.opportunities(box, options)
      limit    Show only this many (the soonest deadlines) and a "See all" button.
-     more     Link for the "See all" button, e.g. "opportunities".
+     more     Link for the "See all" button, e.g. "opportunities.html",
+              or false for no button (the home page has its own link).
      filters  true to show the "Show" menu (Scholarships, Competitions, ...).
    ========================================================================== */
 (function () {
@@ -133,7 +134,7 @@
     /* Short version: the soonest few, then a button to the full list */
     if (opts.limit) {
       box.innerHTML = '<ul class="opp-list">' + list.slice(0, opts.limit).map(item).join("") + "</ul>" +
-        (list.length > opts.limit
+        (opts.more !== false && list.length > opts.limit
           ? '<div class="opp-more"><a class="btn btn-line" href="' + NS.esc(opts.more || "opportunities.html") + '">See all ' + list.length + " opportunities</a></div>"
           : "");
       return;
