@@ -10,7 +10,7 @@ var STATUS={ok:['Confirmed route','A current official route was confirmed. Still
 var STAGES=[
   {k:'explore',when:'Forms 1 to 3',title:'Explore and build the base',labels:['Forms 1–3']},
   {k:'csec',when:'Forms 4 and 5',title:'CSEC subjects',labels:['Forms 4–5 — recommended CSEC','Forms 4–5','Forms 4–5/6','Helpful subjects']},
-  {k:'cape',when:'Form 6',title:'CAPE subjects',labels:['Form 6 — recommended CAPE','Form 6 or post-CSEC']},
+  {k:'cape',when:'Form 6, if you stay on',title:'Useful CAPE subjects',labels:['Form 6 — recommended CAPE','Form 6 or post-CSEC'],optional:true},
   {k:'after',when:'After secondary school',title:'Programmes and routes',labels:['Current routes','Current route','Routes','Route','Guyana pathway','Post-CSEC','Post-CSEC routes','Professional route','Alternative route','Specialisation','Current development'],notes:true,clamp:true},
   {k:'gate',when:'Before you can practise',title:'Licensing and registration',labels:['Professional gate'],clamp:true},
   {k:'jobs',when:'Your first job',title:'Where you start',labels:['First jobs','First roles','Employers'],goal:true}
@@ -128,7 +128,13 @@ function career(p){
       return '<p class="txt">'+(lab?'<span class="lab">'+esc(lab)+':</span> ':'')+(lab?f[1]:cap(f[1]))+'</p>'}).join('')
       +ns.map(function(t){return '<p class="txt">'+cap(t)+'</p>'}).join('');
     if(G.clamp&&body.replace(/<[^>]+>/g,'').length>260)body='<div class="more clamp"><div class="more-body">'+body+'</div><button type="button" class="more-btn">Show more</button></div>';
-    return '<li class="nv-step'+(G.goal?' goal':'')+'"><p class="when">'+G.when+'</p><h3>'+G.title+'</h3>'+body+'</li>'}).join('');
+    /* Form 6 is a choice, not a requirement: say so, and say it plainly when the guide calls CAPE optional */
+    var title=G.title;
+    if(G.optional&&/CAPE is optional/i.test(fs.map(function(f){return f[1]}).join(' '))){
+      title='CAPE is optional';
+      body=body.replace(/>CAPE is optional (for )/i,'>For ');
+    }
+    return '<li class="nv-step'+(G.goal?' goal':'')+(G.optional?' optional':'')+'"><p class="when">'+G.when+'</p><h3>'+title+'</h3>'+body+'</li>'}).join('');
   var back=from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>';
   return '<article class="view profile">'+
     '<header class="head">'+back+'<h2 class="nv-title">'+esc(p.name)+'</h2><p class="nv-summary"><span class="nv-status '+(p.status||'varies')+'">'+esc(st[0])+'.</span> '+esc(st[1])+'</p></header>'+

@@ -79,6 +79,7 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
 .nv-step:last-child{padding-bottom:4px}
 .nv-step::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--night)}
 .nv-step.goal::before{background:var(--gold);border-color:var(--gold)}
+.nv-step.optional::before{border-style:dashed;border-color:var(--slate)}
 .when{font-size:14.5px;color:var(--slate)}
 .nv-step h3{font-size:18.5px;font-weight:700;color:var(--night);margin-top:1px}
 .txt{margin-top:6px;color:var(--ink);max-width:40em}
