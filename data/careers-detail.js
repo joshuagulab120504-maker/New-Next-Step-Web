@@ -7,18 +7,14 @@ window.NAVI_DETAIL = {
   meta: { edition: "2.0 pilot", checked: "19 December 2026",
     whatCredit: "Job descriptions are adapted from O*NET 30.3 by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. Changes: shortened, and US-specific wording removed.",
     correctionForm: "https://forms.gle/9TUT36DHD6t8ngKa7" },
-  general: [
-    "UG tuition is free for Guyanese students from 1 January 2025, and free tuition also covers the government technical institutes. Source: <a href=\"https://uog.edu.gy/node/2194\" target=\"_blank\" rel=\"noopener\">University of Guyana</a>, <a href=\"https://guyanatimesgy.com/?p=372988\" target=\"_blank\" rel=\"noopener\">Guyana Times</a>.",
-    "Most UG degrees start from five CSEC passes (Grades I–III) including English, plus the subjects the programme needs. Students still waiting on results are told to apply anyway. Source: <a href=\"https://registry.uog.edu.gy/node/24\" target=\"_blank\" rel=\"noopener\">UG general entry requirements</a>.",
-    "If your school doesn't offer a CSEC subject you need, the Guyana Digital School takes Form 4 and Form 5 students online. Source: <a href=\"https://digitalschool.moe.edu.gy/\" target=\"_blank\" rel=\"noopener\">Guyana Digital School</a>."
-  ],
   careers: {
 
     "career-nurse-midwife": {
       what: "Assess patient health problems and needs, develop and implement nursing care plans, and maintain medical records. Give nursing care to ill, injured, recovering or disabled patients. May advise patients on keeping healthy and preventing disease.",
       whatSrc: { onet: "29-1141.00", title: "Registered Nurses" },
       where: "Public hospitals and health centres across all regions (Ministry of Health and regional health authorities), private hospitals, and later teaching, public-health or specialist roles.",
-      pay: "The government raised staff nurses' minimum salary to $169,438 a month in 2023, before the public-service raises of 2024–2026. Source: <a href=\"https://guyanachronicle.com/?p=547268\" target=\"_blank\" rel=\"noopener\">Guyana Chronicle</a>.",
+      pay: { v: "From $169,438 a month (staff nurse minimum, 2023; raised since)", src: "https://guyanachronicle.com/?p=547268" },
+      years: { v: "3 years (Ministry of Health nursing programme)", src: "https://guyanachronicle.com/2026/08/30/applications-open-for-hybrid-professional-nursing-training-programme/" },
       stops: {
         f13: { short: "Science, English, Maths and caring for people",
           detail: "Strengthen Mathematics, English and laboratory science. First aid, volunteering and helping with younger children or older relatives are good ways to find out whether you enjoy caring for people." },
@@ -39,6 +35,8 @@ window.NAVI_DETAIL = {
       what: "Install, maintain, and repair electrical wiring, equipment, and fixtures. Ensure that work is in accordance with relevant codes.",
       whatSrc: { onet: "47-2111.00", title: "Electricians" },
       where: "Electrical contractors, construction firms, GPL, hotels, factories, mining and oil-and-gas suppliers, or your own licensed business.",
+      pay: null,
+      years: { v: "4 months (BIT course) to 2 years (apprenticeship)", src: "https://guyanachronicle.com/?p=694352" },
       stops: {
         f13: { short: "Maths, drawing and tool safety",
           detail: "Develop numeracy, measurement, drawing, tool safety and supervised practical problem-solving. Keep photos of projects you finish; they help when you apply for training." },
@@ -47,7 +45,7 @@ window.NAVI_DETAIL = {
         cape: { short: "CAPE is optional for most trade routes", optional: true,
           detail: "CAPE is optional for many direct trade routes. Physics and Mathematics help only if you're aiming at an engineering degree later." },
         train: { short: "BIT, a technical institute or an apprenticeship",
-          detail: "The Board of Industrial Training runs free Electrical Installation courses in many regions, and trainees have received stipends and safety gear. Source: <a href=\"https://guyanachronicle.com/2026/09/24/bit-mahdia-trainees-receive-safety-gear-stipends/\" target=\"_blank\" rel=\"noopener\">Guyana Chronicle</a>. The technical institutes offer Level I and II Electrical Installation and electrical engineering technician courses. Source: <a href=\"https://tvet.gov.gy/programs?institution=74\" target=\"_blank\" rel=\"noopener\">TVET programmes</a>. A GTI technician certificate in Electrical Engineering is also an accepted route into UG engineering (see University)." },
+          detail: "The Board of Industrial Training runs free four-month Electrical Installation courses in many regions, and trainees have received stipends and safety gear. Source: <a href=\"https://guyanachronicle.com/2026/09/24/bit-mahdia-trainees-receive-safety-gear-stipends/\" target=\"_blank\" rel=\"noopener\">Guyana Chronicle</a>. The technical institutes offer Level I and II Electrical Installation and electrical engineering technician courses. Source: <a href=\"https://tvet.gov.gy/programs?institution=74\" target=\"_blank\" rel=\"noopener\">TVET programmes</a>. A GTI technician certificate in Electrical Engineering is also an accepted route into UG engineering (see University)." },
         uni: { need: "stepup", short: "Associate or BSc Electrical Engineering at UG",
           detail: "A degree isn't needed to work as an electrician, but it's the route to electrical technologist or engineer. UG's Faculty of Engineering offers an Associate of Science and a Bachelor of Science in Electrical Engineering. Source: <a href=\"https://www.fot.uog.edu.gy/node/57\" target=\"_blank\" rel=\"noopener\">UG Electrical Engineering</a>. GTI's Diploma in Electrical Engineering, with a GPA of 2.0 or above and a year of industrial attachment, can admit you straight into Year 3 of the degree. Source: <a href=\"https://uog.edu.gy/undergraduate-and-postgraduate-prospectus\" target=\"_blank\" rel=\"noopener\">UG prospectus 2026/27</a>. <b>If you're at GTI or UG now:</b> the industrial attachment counts toward entry to the degree, so take it seriously and keep your supervisor's report." },
         job: { short: "Electrical-installation assistant, then a licensed electrician",
@@ -59,6 +57,8 @@ window.NAVI_DETAIL = {
       what: "Research, design, and develop computer and network software or specialized utility programs. Analyze user needs and develop software solutions, applying principles and techniques of computer science, engineering, and mathematical analysis. Update software or enhance existing software capabilities.",
       whatSrc: { onet: "15-1252.00", title: "Software Developers" },
       where: "Banks, telecoms, government agencies, local tech companies and startups, or remotely for companies overseas.",
+      pay: null,
+      years: { v: "Short courses of a few months, up to 2 years or more at UG", src: "https://uog.edu.gy/undergraduate-and-postgraduate-prospectus" },
       stops: {
         f13: { short: "Maths, logic and your first small coding projects",
           detail: "Build Mathematics, English, typing and logic, and start simple coding projects. The Office of the Prime Minister's Industry and Innovation Unit runs free tech camps for ages 12 to 19. Source: <a href=\"https://guyanachronicle.com/2026/08/21/opm-iiu-concludes-innovation-camp-in-linden/\" target=\"_blank\" rel=\"noopener\">Guyana Chronicle</a>. Girls aged 12 to 16 can also join the Guyanese Girls Code programme. Source: <a href=\"https://kaieteurnewsonline.com/2022/11/28/guyanese-girls-code-programme-concluded/\" target=\"_blank\" rel=\"noopener\">Kaieteur News</a>." },
@@ -79,6 +79,8 @@ window.NAVI_DETAIL = {
       what: "Maintain order and protect life and property by enforcing laws. Duties include patrolling an area, directing traffic, investigating accidents, and arresting suspects.",
       whatSrc: { onet: "33-3051.00", title: "Police and Sheriff's Patrol Officers" },
       where: "The Guyana Police Force, in divisions across all regions, with later moves into areas such as criminal investigation, traffic or specialist units.",
+      pay: { v: "From $130,000 a month (constable minimum, 2025)", src: "https://kaieteurnewsonline.com/2025/01/09/joint-services-minimum-wage-set-at-130000/" },
+      years: { v: "About 6 to 9 months of recruit training", src: "https://kaieteurnewsonline.com/2026/04/10/police-add-101-new-recruits-to-ranks/" },
       stops: {
         f13: { short: "Communication, fitness and service",
           detail: "Build communication, fitness, civic knowledge, teamwork and service through school, cadet or community activities." },
@@ -99,7 +101,8 @@ window.NAVI_DETAIL = {
       what: "Teach academic and social skills to students at primary level, or teach one or more subjects to students at secondary level.",
       whatSrc: { onet: "25-2021.00 / 25-2031.00", title: "Elementary and Secondary School Teachers" },
       where: "Nursery, primary and secondary schools across all regions, and later roles as a head of department, head teacher, education officer or lecturer.",
-      pay: "The government gives these 2026 monthly salaries: untrained graduate teacher $248,574; trained graduate teacher $277,882. Source: <a href=\"https://dpi.gov.gy/by-2026-teachers-will-see-57-salary-increase-from-ppp-government\" target=\"_blank\" rel=\"noopener\">Department of Public Information</a>.",
+      pay: { v: "$248,574 a month untrained graduate; $277,882 trained graduate (2026)", src: "https://dpi.gov.gy/by-2026-teachers-will-see-57-salary-increase-from-ppp-government" },
+      years: { v: "2 years (CPCE Associate Degree), more for a UG degree", src: "https://cpce.edu.gy/programmes-and-departments/" },
       stops: {
         f13: { short: "Reading, explaining and helping others learn",
           detail: "Read widely, practise explaining ideas, tutor classmates and volunteer with younger children to test whether you enjoy teaching." },
@@ -120,6 +123,8 @@ window.NAVI_DETAIL = {
       what: "Direct and may participate in the preparation, seasoning, and cooking of salads, soups, fish, meats, vegetables, desserts, or other foods. May plan and price menu items, order supplies, and keep records and accounts.",
       whatSrc: { onet: "35-1011.00", title: "Chefs and Head Cooks" },
       where: "Restaurants, hotels and resorts, catering companies, tourism businesses, or your own food business.",
+      pay: null,
+      years: { v: "4 months (BIT) to 2 years (Carnegie diploma)", src: "https://carnegieguyana.com/programme/catering-and-hospitality/" },
       stops: {
         f13: { short: "Food safety, measuring and cooking at home",
           detail: "Practise food safety, measuring, costing and supervised cooking. Write down recipes you've tried and how they went." },
