@@ -1,10 +1,39 @@
-"""Rebuild data/navi.js from the Career Pathways Guide (markdown).
-Usage: python3 tools/build-navi.py
-(reads data/careers-guide.md; pass another path to use a different copy)
+"""Rebuild data/navi.js from the Career Pathways Guide.
+The guide lives in data/careers/: README.md holds the intro, rules and
+checklist, and each career has its own file (data/careers/<career>.md).
+Usage:  python3 tools/build-navi.py
+        python3 tools/build-navi.py --guide out.md   (also write the whole guide as one file)
 """
-import re, json, sys, html, os
-_guide=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','careers-guide.md')
-src=open(_guide,encoding='utf-8').read().split('\n')
+import re, json, sys, html, os, glob
+HERE=os.path.dirname(os.path.abspath(__file__))
+DIR=os.path.join(HERE,'..','data','careers')
+
+def read_career(path):
+    t=open(path,encoding='utf-8').read()
+    m=re.match(r'---\n(.*?)\n---\n',t,re.S)
+    if not m: sys.exit('No front matter in '+path)
+    meta=dict(re.findall(r'^(\w+):\s*(.*)$',m.group(1),re.M))
+    if 'id' not in meta: sys.exit('No id in '+path)
+    body=t[m.end():].strip('\n').split('\n')
+    name=next((l[3:] for l in body if l.startswith('## ')),'')
+    return meta['id'],name,body
+
+def assemble():
+    readme=open(os.path.join(DIR,'README.md'),encoding='utf-8').read().split('\n')
+    mark=[i for i,l in enumerate(readme) if l.startswith('<!-- CAREER PROFILES')][0]
+    careers=[read_career(f) for f in glob.glob(os.path.join(DIR,'*.md')) if not f.endswith('README.md')]
+    ids=[c[0] for c in careers]
+    dup={i for i in ids if ids.count(i)>1}
+    if dup: sys.exit('Duplicate career ids: '+', '.join(sorted(dup)))
+    careers.sort(key=lambda c:re.sub('[\u2705\U0001F7E1\u26a0\ufe0f]','',c[1]).strip().casefold())  # A to Z by career name
+    out=readme[:mark]
+    for cid,name,body in careers:
+        out+=['<a id="%s"></a>'%cid,'']+body+['','---','']
+    return out+readme[mark+1:]
+
+src=assemble()
+if '--guide' in sys.argv:
+    open(sys.argv[sys.argv.index('--guide')+1],'w',encoding='utf-8').write('\n'.join(src))
 
 def inline(t):
     t=html.escape(t.strip(), quote=False)
@@ -134,13 +163,11 @@ for x in d['profiles']:
         if any(x['name'].startswith(n) for n in names): x['field']=f
 d.pop('buckets',None)
 for x in d['profiles']: x.pop('buckets',None); x.pop('key',None)
-import os
-here=os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(here,'..','data','navi.js'),'w',encoding='utf-8') as f:
+with open(os.path.join(HERE,'..','data','navi.js'),'w',encoding='utf-8') as f:
     f.write("""/* =====================================================================
    NAVI DATA: generated from the Next Step Guyana Career Pathways Guide.
-   Don't edit this file by hand. To update careers, edit the guide
-   (data/careers-guide.md) and rebuild this file:
+   Don't edit this file by hand. To update a career, edit its file in
+   data/careers/ and rebuild this file:
      python3 tools/build-navi.py
    ===================================================================== */
 window.NAVI = """+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
