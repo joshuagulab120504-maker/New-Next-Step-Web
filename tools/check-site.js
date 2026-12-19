@@ -12,6 +12,9 @@
    - a page that points at a file that doesn't exist
    - the same file loaded with different ?v= tags on different pages
    - a sitemap entry for a page that doesn't exist
+   - a career file (data/careers/) with a wrong id, a broken link to
+     another career, a non-https link or a missing part, or career data
+     that wasn't rebuilt after an edit
    No packages needed: plain Node 18 or newer.
    ===================================================================== */
 "use strict";
@@ -114,6 +117,54 @@ for (const [file, tags] of Object.entries(versions)) {
   }
 }
 
+/* 7. Careers: one file per career in data/careers/, built into data/navi.js
+   and data/career-pages/ by tools/build-navi.py */
+const warnings = [];
+const careerFiles = list("data/careers", ".md").filter((f) => !f.endsWith("README.md"));
+const careerIds = new Map();
+const STOPS = ["Forms 1–3", "Forms 4–5", "Form 6", "After school", "University", "First job"];
+for (const file of careerFiles) {
+  const text = read(file);
+  const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!fm) { fail(file, "is missing the --- id: ... --- block at the top"); continue; }
+  const meta = Object.fromEntries([...fm[1].matchAll(/^(\w+):\s*(.*)$/gm)].map((m) => [m[1], m[2].trim()]));
+  const want = "career-" + path.basename(file, ".md");
+  if (meta.id !== want) fail(file, `id should be "${want}" to match the file name (it says "${meta.id || "nothing"}")`);
+  if (careerIds.has(meta.id)) fail(file, `has the same id as ${careerIds.get(meta.id)}`);
+  careerIds.set(meta.id, file);
+  if (!/^## .+/m.test(text)) fail(file, "needs a \"## Career name\" heading");
+  for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+    const url = m[1];
+    if (!/^(https:\/\/|#career-|#bucket-)/.test(url)) fail(file, `link "${url}" should start with https://`);
+  }
+  if (meta.format === "2") {
+    for (const label of ["What they do", "Where you'd work", "Expected pay", "Years of study"])
+      if (!new RegExp(`^\\*\\*${label}:\\*\\*`, "m").test(text)) fail(file, `is missing the "**${label}:**" line`);
+    for (const stop of STOPS)
+      if (!new RegExp(`^### ${stop}`, "m").test(text)) fail(file, `is missing the "### ${stop}" stop`);
+    for (const label of ["Expected pay", "Years of study"]) {
+      const line = (new RegExp(`^\\*\\*${label}:\\*\\*(.*)$`, "m").exec(text) || [])[1] || "";
+      if (line && !/not confirmed/i.test(line) && !/Source:\s*\[[^\]]+\]\(https:\/\/[^)]+\)\s*$/.test(line))
+        fail(file, `"${label}" needs "Source: [label](https://...)" at the end, or "Not confirmed yet."`);
+    }
+    const checked = Date.parse(meta.checked || "");
+    if (!checked) fail(file, `needs a "checked:" date at the top, like "checked: 19 December 2026"`);
+    else if (Date.now() - checked > 365 * 864e5) warnings.push(`${file}: last checked ${meta.checked}, over a year ago. Time to recheck its sources.`);
+  }
+}
+for (const file of careerFiles)
+  for (const m of read(file).matchAll(/\]\(#(career-[^)]+)\)/g))
+    if (!careerIds.has(m[1])) fail(file, `links to #${m[1]}, but there's no career with that id`);
+if (W.NAVI && W.NAVI.profiles) {
+  const built = new Set(W.NAVI.profiles.map((p) => p.id));
+  const missing = [...careerIds.keys()].filter((id) => !built.has(id));
+  const extra = [...built].filter((id) => !careerIds.has(id));
+  if (missing.length || extra.length)
+    fail("data/navi.js", `is out of date with data/careers/ (run: python3 tools/build-navi.py)`);
+  for (const id of built)
+    if (!exists(`data/career-pages/${id.slice(7)}.json`)) fail("data/career-pages", `has no file for ${id} (run: python3 tools/build-navi.py)`);
+}
+
 /* 6. Sitemap */
 if (exists("sitemap.xml")) {
   for (const m of read("sitemap.xml").matchAll(/<loc>https:\/\/www\.nextstepgy\.org\/([^<]*)<\/loc>/g)) {
@@ -122,10 +173,11 @@ if (exists("sitemap.xml")) {
   }
 }
 
+warnings.forEach((w) => console.log("! " + w));
 if (errors.length) {
   console.error(`✗ ${errors.length} problem${errors.length > 1 ? "s" : ""} found:\n`);
   errors.forEach((e) => console.error("  - " + e));
   process.exit(1);
 }
 console.log(`✓ All checks passed (${scripts.length} scripts, ${pages.length} pages, ` +
-  `${(W.OPPORTUNITIES || []).length} opportunities, ${(W.MENTORS || []).length} mentors).`);
+  `${(W.OPPORTUNITIES || []).length} opportunities, ${(W.MENTORS || []).length} mentors, ${careerFiles.length} careers).`);
