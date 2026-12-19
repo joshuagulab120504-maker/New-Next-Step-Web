@@ -4,7 +4,9 @@
      detail = full paragraph with links shown when it is open
    Only facts with a source go in. Checked dates are per career. */
 window.NAVI_DETAIL = {
-  meta: { edition: "2.0 pilot", checked: "19 December 2026" },
+  meta: { edition: "2.0 pilot", checked: "19 December 2026",
+    whatCredit: "Job descriptions are adapted from O*NET 30.3 by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. Changes: shortened, and US-specific wording removed.",
+    correctionForm: "https://forms.gle/9TUT36DHD6t8ngKa7" },
   general: [
     "UG tuition is free for Guyanese students from 1 January 2025, and free tuition also covers the government technical institutes. Source: <a href=\"https://uog.edu.gy/node/2194\" target=\"_blank\" rel=\"noopener\">University of Guyana</a>, <a href=\"https://guyanatimesgy.com/?p=372988\" target=\"_blank\" rel=\"noopener\">Guyana Times</a>.",
     "Most UG degrees start from five CSEC passes (Grades I–III) including English, plus the subjects the programme needs. Students still waiting on results are told to apply anyway. Source: <a href=\"https://registry.uog.edu.gy/node/24\" target=\"_blank\" rel=\"noopener\">UG general entry requirements</a>.",
@@ -13,7 +15,8 @@ window.NAVI_DETAIL = {
   careers: {
 
     "career-nurse-midwife": {
-      what: "Care for patients in hospitals, health centres and communities: checking on them, giving treatment and medicine, and helping families understand their health.",
+      what: "Assess patient health problems and needs, develop and implement nursing care plans, and maintain medical records. Give nursing care to ill, injured, recovering or disabled patients. May advise patients on keeping healthy and preventing disease.",
+      whatSrc: { onet: "29-1141.00", title: "Registered Nurses" },
       where: "Public hospitals and health centres across all regions (Ministry of Health and regional health authorities), private hospitals, and later teaching, public-health or specialist roles.",
       pay: "The government raised staff nurses' minimum salary to $169,438 a month in 2023, before the public-service raises of 2024–2026. Source: <a href=\"https://guyanachronicle.com/?p=547268\" target=\"_blank\" rel=\"noopener\">Guyana Chronicle</a>.",
       stops: {
@@ -33,7 +36,8 @@ window.NAVI_DETAIL = {
     },
 
     "career-electrician-electrical-installation-technician": {
-      what: "Install, test and repair the wiring, lights, sockets and panels in homes, businesses and industry, safely and to code.",
+      what: "Install, maintain, and repair electrical wiring, equipment, and fixtures. Ensure that work is in accordance with relevant codes.",
+      whatSrc: { onet: "47-2111.00", title: "Electricians" },
       where: "Electrical contractors, construction firms, GPL, hotels, factories, mining and oil-and-gas suppliers, or your own licensed business.",
       stops: {
         f13: { short: "Maths, drawing and tool safety",
@@ -52,7 +56,8 @@ window.NAVI_DETAIL = {
     },
 
     "career-software-web-mobile-developer": {
-      what: "Design, build and fix the websites, apps and software people use every day.",
+      what: "Research, design, and develop computer and network software or specialized utility programs. Analyze user needs and develop software solutions, applying principles and techniques of computer science, engineering, and mathematical analysis. Update software or enhance existing software capabilities.",
+      whatSrc: { onet: "15-1252.00", title: "Software Developers" },
       where: "Banks, telecoms, government agencies, local tech companies and startups, or remotely for companies overseas.",
       stops: {
         f13: { short: "Maths, logic and your first small coding projects",
@@ -71,7 +76,8 @@ window.NAVI_DETAIL = {
     },
 
     "career-police-officer": {
-      what: "Keep communities safe: respond to calls, investigate crime, manage traffic and work with the public.",
+      what: "Maintain order and protect life and property by enforcing laws. Duties include patrolling an area, directing traffic, investigating accidents, and arresting suspects.",
+      whatSrc: { onet: "33-3051.00", title: "Police and Sheriff's Patrol Officers" },
       where: "The Guyana Police Force, in divisions across all regions, with later moves into areas such as criminal investigation, traffic or specialist units.",
       stops: {
         f13: { short: "Communication, fitness and service",
@@ -90,7 +96,8 @@ window.NAVI_DETAIL = {
     },
 
     "career-teacher": {
-      what: "Help children and teenagers learn, plan lessons, mark work and support students as they grow.",
+      what: "Teach academic and social skills to students at primary level, or teach one or more subjects to students at secondary level.",
+      whatSrc: { onet: "25-2021.00 / 25-2031.00", title: "Elementary and Secondary School Teachers" },
       where: "Nursery, primary and secondary schools across all regions, and later roles as a head of department, head teacher, education officer or lecturer.",
       pay: "The government gives these 2026 monthly salaries: untrained graduate teacher $248,574; trained graduate teacher $277,882. Source: <a href=\"https://dpi.gov.gy/by-2026-teachers-will-see-57-salary-increase-from-ppp-government\" target=\"_blank\" rel=\"noopener\">Department of Public Information</a>.",
       stops: {
@@ -110,7 +117,8 @@ window.NAVI_DETAIL = {
     },
 
     "career-chef-culinary-professional": {
-      what: "Plan menus and cook in restaurants, hotels, catering companies and kitchens, from line cook up to head chef.",
+      what: "Direct and may participate in the preparation, seasoning, and cooking of salads, soups, fish, meats, vegetables, desserts, or other foods. May plan and price menu items, order supplies, and keep records and accounts.",
+      whatSrc: { onet: "35-1011.00", title: "Chefs and Head Cooks" },
       where: "Restaurants, hotels and resorts, catering companies, tourism businesses, or your own food business.",
       stops: {
         f13: { short: "Food safety, measuring and cooking at home",
