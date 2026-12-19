@@ -163,12 +163,30 @@ for x in d['profiles']:
         if any(x['name'].startswith(n) for n in names): x['field']=f
 d.pop('buckets',None)
 for x in d['profiles']: x.pop('buckets',None); x.pop('key',None)
+# ---- write: a small index for lists and search, plus one detail file per career ----
+import hashlib
+OUT=os.path.join(HERE,'..','data','career-pages')
+os.makedirs(OUT,exist_ok=True)
+DETAIL=('fields','notes')
+pages={}
+for x in d['profiles']:
+    pages[x['id']]={k:x.pop(k) for k in DETAIL if k in x}
+d['meta']['v']=hashlib.sha1(json.dumps(pages,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:10]
+keep=set()
+for cid,body in pages.items():
+    name=cid[len('career-'):]+'.json'; keep.add(name)
+    with open(os.path.join(OUT,name),'w',encoding='utf-8') as f:
+        f.write(json.dumps(body,ensure_ascii=False,separators=(',',':')))
+for old in os.listdir(OUT):
+    if old.endswith('.json') and old not in keep: os.remove(os.path.join(OUT,old))
 with open(os.path.join(HERE,'..','data','navi.js'),'w',encoding='utf-8') as f:
     f.write("""/* =====================================================================
    NAVI DATA: generated from the Next Step Guyana Career Pathways Guide.
-   Don't edit this file by hand. To update a career, edit its file in
-   data/careers/ and rebuild this file:
+   Don't edit this file (or data/career-pages/) by hand. To update a career,
+   edit its file in data/careers/ and rebuild:
      python3 tools/build-navi.py
+   This file is the small index (names, groups, streams). Each career's
+   details are in data/career-pages/<career>.json, loaded when opened.
    ===================================================================== */
 window.NAVI = """+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
-print(len(d['profiles']),'careers written to data/navi.js')
+print(len(d['profiles']),'careers: index in data/navi.js, details in data/career-pages/')

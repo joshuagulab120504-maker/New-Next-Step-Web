@@ -220,3 +220,4 @@ button.nv-opt-main:hover{background:#ffd451;border-color:#ffd451}
 .nv-card.nv-find > .back{position:absolute;top:22px;left:22px;margin:0;width:auto}
 @media (max-width:600px){.nv-card.nv-find > .back{top:16px;left:16px}.nv-card.nv-find{padding-top:60px}}
 
+.nv-wait{color:var(--slate);font-size:17px;padding:28px 0 8px;margin:0}

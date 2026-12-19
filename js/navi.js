@@ -1,4 +1,6 @@
-/* Navi: search, stream browsing and career pathways. Data comes from data/navi.js. */
+/* Navi: search, stream browsing and career pathways.
+   data/navi.js is the index (names, groups, streams); each career's details
+   load from data/career-pages/<career>.json when it is opened. */
 (function(){
 var D=window.NAVI;
 var P=D.profiles, S=D.streams, byId={}, sById={};
@@ -178,16 +180,35 @@ function welcome(){return ''}
 var view=document.getElementById('view'),from='';
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
+  var rt=e.target.closest('[data-retry]');if(rt){go(rt.getAttribute('data-retry'));return}
   var fb=e.target.closest('[data-find]');if(fb){e.preventDefault();try{history.pushState(null,'','#find')}catch(x){}go('find');return}
   var ab=e.target.closest('.also-btn');if(ab){var open=ab.getAttribute('aria-expanded')!=='true';ab.setAttribute('aria-expanded',open);ab.nextElementSibling.hidden=!open;return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
   var s=e.target.closest('[data-s]');if(s){go(s.getAttribute('data-s'));return}
   if(e.target.closest('[data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
+/* Career details load on demand. Once loaded they stay in memory. */
+function load(p,cb){
+  if(p._ok){cb();return}
+  var x=new XMLHttpRequest();
+  x.open('GET','data/career-pages/'+p.id.slice(7)+'.json?v='+(D.meta.v||''));
+  x.onload=function(){
+    if(x.status>=200&&x.status<300){try{var d=JSON.parse(x.responseText);for(var k in d)p[k]=d[k];p._ok=true;cb();return}catch(e){}}
+    cb(true)};
+  x.onerror=function(){cb(true)};
+  x.send();
+}
+function loading(){return '<article class="view profile"><p class="nv-wait" role="status">Loading the career guide…</p></article>'}
+function failed(id){return '<article class="view profile"><p class="nv-wait" role="alert">We couldn\'t load this career. Check your connection and try again.</p><p><button type="button" class="nv-btn" data-retry="'+id+'">Try again</button></p></article>'}
+var want='';
 function go(id,first){
   if(id!=='find'&&!byId[id]&&!sById[id])id='';
   if(sById[id]||id==='find'||!id)from=sById[id]?id:'';
   setMode(!id?'home':id==='find'?'find':'page');
-  view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):'';
+  want=id;
+  if(byId[id]&&!byId[id]._ok){
+    view.innerHTML=loading();
+    load(byId[id],function(err){if(want!==id)return;view.innerHTML=err?failed(id):career(byId[id])});
+  } else view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):'';
   if(id==='find'){try{history.replaceState(null,'','#find')}catch(e){}setTimeout(function(){q.focus()},50);window.scrollTo(0,0);return}
   [].forEach.call(stabs.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===id)});
   try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}
