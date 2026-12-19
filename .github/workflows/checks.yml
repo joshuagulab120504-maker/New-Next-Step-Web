@@ -22,3 +22,14 @@ jobs:
           node-version: 20
       - name: Check scripts, data files, pages and sitemap
         run: node tools/check-site.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Career data was rebuilt after editing data/careers/
+        run: |
+          python3 tools/build-navi.py
+          if ! git diff --quiet -- data/navi.js data/career-pages || [ -n "$(git status --porcelain -- data/career-pages)" ]; then
+            echo "::error::Career data is out of date. Run: python3 tools/build-navi.py, then commit data/navi.js and data/career-pages/."
+            git status --short -- data/navi.js data/career-pages
+            exit 1
+          fi

@@ -13,7 +13,7 @@ A plain HTML/CSS/JavaScript site. There's no build step and no database. Open `i
 | "What’s your next step?" links on the home page | the `feats` list in `index.html` |
 | Videos and handbooks (PDFs go in `/handbooks`) | `data/resources.js` (after adding a video, run `node tools/build-video-pages.js`). The helpful links in that file aren't shown on the site right now. |
 | Event brochure page (images and PDF in `/brochure`) | `brochure.html` |
-| Explore careers (in Navi) | `data/careers-guide.md`, then rebuild (see below) |
+| Explore careers (in Navi) | the career's own file in `data/careers/`, then rebuild (see below) |
 | Explore careers stream subject lists | `STREAM_SUBJECTS` near the top of `js/navi.js` |
 | Email, WhatsApp, Instagram, TikTok links | top of `js/site.js` |
 | Pre-form before a mentor chat (Tally/Google Form link) | `mentorForm` at the top of `js/site.js` |
@@ -38,16 +38,26 @@ Resources keeps "Navi" highlighted in the menu (see `here` near the top of `js/s
 
 ### Explore careers data
 
-Its careers come from the Career Pathways Guide, kept in this repo at `data/careers-guide.md`. To fix or add a career:
+The Career Pathways Guide lives in `data/careers/`, one file per career (for example `data/careers/teacher.md`). `data/careers/README.md` holds the guide's introduction, subject rules and checklist.
 
-1. Edit `data/careers-guide.md` (and update its **Last verified** date if you rechecked sources).
+To fix or add a career:
+
+1. Edit its file in `data/careers/` (or copy one to add a new career; the `id:` at the top must be `career-` plus the file name).
 2. Rebuild Navi's data:
 
 ```
 python3 tools/build-navi.py
 ```
 
-This rewrites `data/navi.js`. Commit both files and the site updates. Don't edit `data/navi.js` by hand; the next rebuild would overwrite it. Which careers fit each stream is worked out from the CSEC subjects the guide recommends for each career.
+This rewrites `data/navi.js` (a small index of names, groups and streams) and `data/career-pages/` (one small file per career, loaded only when a student opens it). Commit everything and the site updates. Don't edit those generated files by hand; the next rebuild would overwrite them. GitHub checks every change and tells you if you forgot to rebuild.
+
+Which careers fit each stream is worked out from the CSEC subjects each career recommends.
+
+**Two career formats.** Most careers still use the original format (labelled lines such as `**Forms 1–3:**`). Careers being rewritten use the new format, marked `format: 2` at the top: key facts (`**What they do:**`, `**Where you'd work:**`, `**Expected pay:**`, `**Years of study:**`), then six stops (`### Forms 1–3`, `### Forms 4–5 · CSEC`, `### Form 6 · CAPE (optional)`, `### After school · Training`, `### University (step up)`, `### First job`). Under each stop, the first **bold** line is the short summary and the paragraph after it is the full detail. Copy `data/careers/teacher.md` as a template. Pay and years end with `Source: [label](https://...)`, or say `Not confirmed yet.` and the page asks students to help.
+
+**The whole guide as one file** (to print or share): `python3 tools/build-navi.py --guide guide.md`
+
+**Link checks.** Every Monday GitHub opens every link in the careers and opportunities and emails you if any break (Actions → Weekly link check; you can also run it by hand there).
 
 ## Photos
 
