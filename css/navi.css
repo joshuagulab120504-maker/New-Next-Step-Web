@@ -9,11 +9,9 @@
 /* Search: same look as the Mentors page search, in the white area under the header */
 .nv-tools{background:#fff}
 .nv-tools .wrap{padding-top:28px;padding-bottom:6px}
-.nv-search{position:relative;max-width:680px}
-.nv-search input{width:100%;font:inherit;font-size:16px;padding:14px 18px 14px 46px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
-.nv-search input::placeholder{color:#6b7a8e}
-.nv-search input:focus{outline:none;border-color:var(--night)}
-.nv-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--slate);pointer-events:none}
+.nv-search{position:relative}
+/* Same look as the search box on Mentors (.search in style.css) */
+.nv-search svg{pointer-events:none}
 .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(7,21,41,.28);list-style:none;margin:0;padding:6px;z-index:40;max-height:min(55vh,400px);overflow:auto}
 .suggest li{padding:11px 12px;border-radius:8px;cursor:pointer;font-weight:600}
 .suggest li[aria-selected="true"],.suggest li:hover{background:var(--paper)}
@@ -143,15 +141,15 @@ body.nv-home main.navi .nv-main{padding:0 0 40px}
 .nv-find h1{font-size:clamp(38px,6vw,72px)}
 #find-slot{max-width:640px;margin:34px auto 0;text-align:left}
 #find-slot .nv-search{max-width:none}
-#find-slot .nv-search input{border-color:#fff;font-size:17px;padding:17px 20px 17px 50px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-#find-slot .nv-search input:focus{border-color:var(--gold)}
+#find-slot .nv-search{margin-bottom:0}
 #find-slot .suggest{text-align:left}
 .fs-label{margin-top:36px;font-size:17px;font-weight:600;color:#e6edf6}
 .fs-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .fs{font:inherit;font-weight:700;font-size:16.5px;color:#fff;padding:12px 20px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .fs:hover{background:rgba(255,255,255,.22)}
 .fs:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (max-width:520px){.fs-row{display:grid;grid-template-columns:1fr 1fr}.fs{padding:12px 8px;font-size:15px;white-space:nowrap}}
+@media (max-width:520px){.fs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fs{padding:12px 8px;font-size:15px;min-width:0;line-height:1.25;text-wrap:balance}}
+@media (max-width:360px){.fs{font-size:14px;padding:11px 6px}}
 
 /* Welcome and search screens: no footer, so the box fills the screen */
 .nv-welcome .wrap{padding-bottom:16px}
@@ -233,12 +231,10 @@ button.nv-opt-main:hover{background:#ffd451;border-color:#ffd451}
 .cp-facts .lnk{font-size:inherit}
 .cp-src{font-size:13px;color:var(--slate);margin-left:6px;white-space:nowrap}
 .cp-ask{color:var(--slate)}.cp-ask a{font-weight:600}
-.cp-now{border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.cp-now{border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .cp-now span{font-size:14px;color:var(--slate);margin-right:4px}
 .cp-now button{font:inherit;font-size:15px;background:none;border:0;padding:4px 0;color:var(--slate);cursor:pointer;border-bottom:2px solid transparent}
 .cp-now button[aria-pressed="true"]{color:var(--night);font-weight:700;border-bottom-color:var(--gold)}
-.cp-tools{text-align:right;margin:0 0 10px;font-size:14px}
-.cp-tools button{font:inherit;background:none;border:0;color:var(--night);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
 .cp-route{list-style:none;margin:0;padding:0;position:relative}
 .cp-route:before{content:"";position:absolute;left:8px;top:14px;bottom:30px;width:3px;background:var(--night)}
 .cp-stop{position:relative;padding:0 0 4px 38px}
@@ -264,3 +260,10 @@ button.nv-opt-main:hover{background:#ffd451;border-color:#ffd451}
 .cp-cta{display:flex;gap:22px;flex-wrap:wrap}
 .cp-cta a{color:var(--night);text-decoration:none;border-bottom:2px solid var(--gold)}
 @media (max-width:600px){.cp-facts div{grid-template-columns:minmax(0,1fr);gap:2px}.cp-facts dd.lead{font-size:17px}.cp-short{font-size:17px}}
+
+/* Neat line breaks on every screen: balanced headings and short lines,
+   no single words stranded on the last line of a paragraph */
+.nv-title,.cp-short,.cp-lab,#navi-head h1,.fs-label,.find h2,#find-slot h2{text-wrap:balance}
+.cp-ask a{white-space:nowrap}
+.view p,.view li,.cp-facts dd,.cp-d,.cp-alt,.cp-end p{text-wrap:pretty}
+.cp-facts dd,.cp-d,.view p{overflow-wrap:break-word}

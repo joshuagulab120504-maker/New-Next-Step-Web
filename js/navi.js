@@ -110,7 +110,7 @@ var here='csec';try{here=localStorage.getItem('ns-now')||'csec'}catch(e){}
 function backLink(){return from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>'}
 function career2(p){
   var fits=S.filter(function(s){return p.streams[s.id].fit}),all=fits.length===S.length;
-  var ask='<span class="cp-ask">Not confirmed yet. Know the answer? <a href="'+FORM+'" target="_blank" rel="noopener">Help us keep this updated</a></span>';
+  var ask='<span class="cp-ask">Know the answer? <a href="'+FORM+'" target="_blank" rel="noopener">Help us keep this updated</a></span>';
   function fact(x){return x?esc(x.v)+' <a class="cp-src" href="'+esc(x.src)+'" target="_blank" rel="noopener">Source</a>':ask}
   var other={};S.forEach(function(s){if(!p.streams[s.id].fit){var a=andList(p.streams[s.id].add);(other[a]=other[a]||[]).push(s.name)}});
   var keys=Object.keys(other);
@@ -129,11 +129,10 @@ function career2(p){
     '<dl class="cp-facts">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="'+r[2]+'"':'')+'>'+r[1]+'</dd></div>'}).join('')+'</dl>'+
     '<div class="cp-now" role="group" aria-label="Where are you now?"><span>Where are you now?</span>'+
       NOW.map(function(n){return '<button type="button" data-now="'+n[0]+'" aria-pressed="'+(n[0]===here)+'">'+n[1]+'</button>'}).join('')+'</div>'+
-    '<p class="cp-tools"><button type="button" data-all>Open all</button></p>'+
     '<ol class="cp-route">'+route+'</ol>'+
     '<section class="cp-end"><h2>Next steps</h2><p class="cp-cta"><a href="mentors.html">Talk to a mentor &rarr;</a><a href="opportunities.html">See open opportunities &rarr;</a></p></section>'+
     '<section class="cp-end"><h2>Spot a mistake or something missing?</h2><p>Requirements change, and you may know something we don\'t. <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction or suggestion &rarr;</a></p></section>'+
-    '<p class="source">Checked '+esc(p.checked||'')+'. Entry rules change each intake, so always confirm with the school, college or employer. Job descriptions are adapted from O*NET 30.3 by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence.</p></article>';
+    '<p class="source">Last updated '+esc(p.checked||'')+'. Entry rules change each intake, so always confirm with the school, college or employer.</p></article>';
 }
 function career(p){
   if(p.v===2)return career2(p);
@@ -217,8 +216,12 @@ view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
   var rt=e.target.closest('[data-retry]');if(rt){go(rt.getAttribute('data-retry'));return}
   var nb=e.target.closest('[data-now]');if(nb){here=nb.getAttribute('data-now');try{localStorage.setItem('ns-now',here)}catch(x){}var y=window.scrollY;view.innerHTML=career(byId[want]);window.scrollTo(0,y);return}
-  var hb=e.target.closest('.cp-h');if(hb){var li=hb.parentNode,o=!li.classList.contains('open');li.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);return}
-  var ob=e.target.closest('[data-all]');if(ob){var open=ob.textContent==='Open all';[].forEach.call(view.querySelectorAll('.cp-stop'),function(l){l.classList.toggle('open',open);l.querySelector('.cp-h').setAttribute('aria-expanded',open)});ob.textContent=open?'Close all':'Open all';return}
+  var hb=e.target.closest('.cp-h');if(hb){var li=hb.parentNode,o=!li.classList.contains('open');
+    /* one stop open at a time */
+    [].forEach.call(view.querySelectorAll('.cp-stop.open'),function(l){l.classList.remove('open');l.querySelector('.cp-h').setAttribute('aria-expanded','false')});
+    li.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);
+    if(o){var r=li.getBoundingClientRect();if(r.top<70)window.scrollTo(0,window.scrollY+r.top-90)}
+    return}
   var fb=e.target.closest('[data-find]');if(fb){e.preventDefault();try{history.pushState(null,'','#find')}catch(x){}go('find');return}
   var ab=e.target.closest('.also-btn');if(ab){var open=ab.getAttribute('aria-expanded')!=='true';ab.setAttribute('aria-expanded',open);ab.nextElementSibling.hidden=!open;return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
