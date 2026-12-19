@@ -101,7 +101,42 @@ function short(n){
   if(o.indexOf(' ')<0&&!/(ist|er|or|ian|person)$/i.test(o)&&o!==job)o=o.replace(/-/g,' ')+' '+job;
   return o}
 function streamLink(s){return '<button type="button" class="lnk" data-s="'+s.id+'">'+esc(s.name)+'</button>'}
+/* Careers in the new format (v2): key facts, "Where are you now?", then a route of six stops.
+   Each stop has a short line (shown closed) and the full paragraph (shown open). */
+var NOW=[['f13','Forms 1–3'],['csec','Forms 4–5'],['cape','Form 6'],['train','After school'],['uni','At college or UG']];
+var STOP2=[['f13','Forms 1–3'],['csec','Forms 4–5 · CSEC'],['cape','Form 6 · CAPE'],['train','After school · Training'],['uni','University'],['job','First job']];
+var NEED={required:'needed for this career',stepup:'a step up, not needed to start',common:'common, not required',rare:'not the usual route'};
+var here='csec';try{here=localStorage.getItem('ns-now')||'csec'}catch(e){}
+function backLink(){return from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>'}
+function career2(p){
+  var fits=S.filter(function(s){return p.streams[s.id].fit}),all=fits.length===S.length;
+  var ask='<span class="cp-ask">Not confirmed yet. Know the answer? <a href="'+FORM+'" target="_blank" rel="noopener">Help us keep this updated</a></span>';
+  function fact(x){return x?esc(x.v)+' <a class="cp-src" href="'+esc(x.src)+'" target="_blank" rel="noopener">Source</a>':ask}
+  var other={};S.forEach(function(s){if(!p.streams[s.id].fit){var a=andList(p.streams[s.id].add);(other[a]=other[a]||[]).push(s.name)}});
+  var keys=Object.keys(other);
+  var alt=all?'Any stream works for this career, so choose the one with the subjects you enjoy most.':
+    '<b>Best stream to choose in Form 3: '+esc(fits.map(function(s){return s.name}).join(' or '))+'.</b> '+
+    (keys.length===1?'In any other stream? Add '+esc(keys[0])+'.':keys.map(function(a){var n=other[a];return 'In the '+esc(n.length>1?n.slice(0,-1).join(', ')+' or '+n[n.length-1]:n[0])+' stream? Add '+esc(a)+'.'}).join(' '));
+  var rows=[['What they do',esc(p.what),'lead'],["Where you'd work",p.where],['Expected pay',fact(p.pay)],['Estimated years of study',fact(p.years)],
+    ['Best CSEC stream',all?'Any stream works':fits.map(streamLink).join(' or ')]];
+  var route=STOP2.map(function(t,i){var st=p.stops[t[0]],me=t[0]===here,opt=st.optional||st.need==='rare';
+    return '<li class="cp-stop'+(opt?' opt':'')+(i===STOP2.length-1?' end':'')+(me?' here open':'')+'">'+
+      '<button type="button" class="cp-h" aria-expanded="'+me+'"><span class="cp-lab">'+t[1]+(st.optional?' <em>· optional</em>':'')+(st.need?' <em>· '+NEED[st.need]+'</em>':'')+(me?' <span class="cp-you">You are here</span>':'')+'</span>'+
+      '<span class="cp-short">'+st.short+'</span></button>'+
+      '<div class="cp-d"><p>'+st.detail+'</p>'+(t[0]==='f13'?'<p class="cp-alt">'+alt+'</p>':'')+'</div></li>'}).join('');
+  return '<article class="view cpage">'+
+    '<header>'+backLink()+'<p class="cp-kick">'+esc(p.field)+'</p><h2 class="nv-title">'+esc(p.name)+'</h2></header>'+
+    '<dl class="cp-facts">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="'+r[2]+'"':'')+'>'+r[1]+'</dd></div>'}).join('')+'</dl>'+
+    '<div class="cp-now" role="group" aria-label="Where are you now?"><span>Where are you now?</span>'+
+      NOW.map(function(n){return '<button type="button" data-now="'+n[0]+'" aria-pressed="'+(n[0]===here)+'">'+n[1]+'</button>'}).join('')+'</div>'+
+    '<p class="cp-tools"><button type="button" data-all>Open all</button></p>'+
+    '<ol class="cp-route">'+route+'</ol>'+
+    '<section class="cp-end"><h2>Next steps</h2><p class="cp-cta"><a href="mentors.html">Talk to a mentor &rarr;</a><a href="opportunities.html">See open opportunities &rarr;</a></p></section>'+
+    '<section class="cp-end"><h2>Spot a mistake or something missing?</h2><p>Requirements change, and you may know something we don\'t. <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction or suggestion &rarr;</a></p></section>'+
+    '<p class="source">Checked '+esc(p.checked||'')+'. Entry rules change each intake, so always confirm with the school, college or employer. Job descriptions are adapted from O*NET 30.3 by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence.</p></article>';
+}
 function career(p){
+  if(p.v===2)return career2(p);
   var st=STATUS[p.status]||STATUS.varies;
   var fits=S.filter(function(s){return p.streams[s.id].fit}),others=S.filter(function(s){return !p.streams[s.id].fit});
   /* First CSEC subject line that is a simple list (the recommended line, else "Helpful subjects") */
@@ -181,6 +216,9 @@ var view=document.getElementById('view'),from='';
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
   var rt=e.target.closest('[data-retry]');if(rt){go(rt.getAttribute('data-retry'));return}
+  var nb=e.target.closest('[data-now]');if(nb){here=nb.getAttribute('data-now');try{localStorage.setItem('ns-now',here)}catch(x){}var y=window.scrollY;view.innerHTML=career(byId[want]);window.scrollTo(0,y);return}
+  var hb=e.target.closest('.cp-h');if(hb){var li=hb.parentNode,o=!li.classList.contains('open');li.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);return}
+  var ob=e.target.closest('[data-all]');if(ob){var open=ob.textContent==='Open all';[].forEach.call(view.querySelectorAll('.cp-stop'),function(l){l.classList.toggle('open',open);l.querySelector('.cp-h').setAttribute('aria-expanded',open)});ob.textContent=open?'Close all':'Open all';return}
   var fb=e.target.closest('[data-find]');if(fb){e.preventDefault();try{history.pushState(null,'','#find')}catch(x){}go('find');return}
   var ab=e.target.closest('.also-btn');if(ab){var open=ab.getAttribute('aria-expanded')!=='true';ab.setAttribute('aria-expanded',open);ab.nextElementSibling.hidden=!open;return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
