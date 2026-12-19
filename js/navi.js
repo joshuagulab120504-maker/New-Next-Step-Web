@@ -1,4 +1,6 @@
-/* Navi: search, stream browsing and career pathways. Data comes from data/navi.js. */
+/* Navi: search, stream browsing and career pathways.
+   data/navi.js is the index (names, groups, streams); each career's details
+   load from data/career-pages/<career>.json when it is opened. */
 (function(){
 var D=window.NAVI;
 var P=D.profiles, S=D.streams, byId={}, sById={};
@@ -10,7 +12,7 @@ var STATUS={ok:['Confirmed route','A current official route was confirmed. Still
 var STAGES=[
   {k:'explore',when:'Forms 1 to 3',title:'Explore and build the base',labels:['Forms 1–3']},
   {k:'csec',when:'Forms 4 and 5',title:'CSEC subjects',labels:['Forms 4–5 — recommended CSEC','Forms 4–5','Forms 4–5/6','Helpful subjects']},
-  {k:'cape',when:'Form 6',title:'CAPE subjects',labels:['Form 6 — recommended CAPE','Form 6 or post-CSEC']},
+  {k:'cape',when:'Form 6, if you stay on',title:'Useful CAPE subjects',labels:['Form 6 — recommended CAPE','Form 6 or post-CSEC'],optional:true},
   {k:'after',when:'After secondary school',title:'Programmes and routes',labels:['Current routes','Current route','Routes','Route','Guyana pathway','Post-CSEC','Post-CSEC routes','Professional route','Alternative route','Specialisation','Current development'],notes:true,clamp:true},
   {k:'gate',when:'Before you can practise',title:'Licensing and registration',labels:['Professional gate'],clamp:true},
   {k:'jobs',when:'Your first job',title:'Where you start',labels:['First jobs','First roles','Employers'],goal:true}
@@ -89,34 +91,91 @@ function subjParts(html){
   return parts;
 }
 /* Short card name: the first part of a long name ("Data Scientist / Artificial-Intelligence ..." -> "Data Scientist") */
-function short(n){if(n.length<=34)return n;var ps=n.split(' / '),o=ps[0];for(var i=1;i<ps.length&&o.length<12;i++)o+=' / '+ps[i];return o}
+/* Short card name for long titles. When the first part is a field ("Biomedical-Equipment / ... Technician"),
+   add the job word from the end so it still reads as a job: "Biomedical Equipment Technician". */
+function short(n){
+  if(n.length<=34)return n;
+  var ps=n.split(' / '),o=ps[0];
+  for(var i=1;i<ps.length&&o.length<12;i++)o+=' / '+ps[i];
+  var job=n.split(' ').pop();
+  if(o.indexOf(' ')<0&&!/(ist|er|or|ian|person)$/i.test(o)&&o!==job)o=o.replace(/-/g,' ')+' '+job;
+  return o}
 function streamLink(s){return '<button type="button" class="lnk" data-s="'+s.id+'">'+esc(s.name)+'</button>'}
+/* Careers in the new format (v2): key facts, "Where are you now?", then a route of six stops.
+   Each stop has a short line (shown closed) and the full paragraph (shown open). */
+var NOW=[['f13','Forms 1–3'],['csec','Forms 4–5'],['cape','Form 6'],['train','After school'],['uni','At college or UG']];
+var STOP2=[['f13','Forms 1–3'],['csec','Forms 4–5 · CSEC'],['cape','Form 6 · CAPE'],['train','After school · Training'],['uni','University'],['job','First job']];
+var NEED={required:'needed for this career',stepup:'a step up, not needed to start',common:'common, not required',rare:'not the usual route'};
+var here='csec';try{here=localStorage.getItem('ns-now')||'csec'}catch(e){}
+function backLink(){return from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>'}
+function career2(p){
+  var fits=S.filter(function(s){return p.streams[s.id].fit}),all=fits.length===S.length;
+  var ask='<span class="cp-ask">Know the answer? <a href="'+FORM+'" target="_blank" rel="noopener">Help us keep this updated</a></span>';
+  function fact(x){return x?esc(x.v)+' <a class="cp-src" href="'+esc(x.src)+'" target="_blank" rel="noopener">Source</a>':ask}
+  var other={};S.forEach(function(s){if(!p.streams[s.id].fit){var a=andList(p.streams[s.id].add);(other[a]=other[a]||[]).push(s.name)}});
+  var keys=Object.keys(other);
+  var alt=all?'Any stream works for this career, so choose the one with the subjects you enjoy most.':
+    '<b>Best stream to choose in Form 3: '+esc(fits.map(function(s){return s.name}).join(' or '))+'.</b> '+
+    (keys.length===1?'In any other stream? Add '+esc(keys[0])+'.':keys.map(function(a){var n=other[a];return 'In the '+esc(n.length>1?n.slice(0,-1).join(', ')+' or '+n[n.length-1]:n[0])+' stream? Add '+esc(a)+'.'}).join(' '));
+  var rows=[['What they do',esc(p.what),'lead'],["Where you'd work",p.where],['Expected pay',fact(p.pay)],['Estimated years of study',fact(p.years)],
+    ['Best CSEC stream',all?'Any stream works':fits.map(streamLink).join(' or ')]];
+  var route=STOP2.map(function(t,i){var st=p.stops[t[0]],me=t[0]===here,opt=st.optional||st.need==='rare';
+    return '<li class="cp-stop'+(opt?' opt':'')+(i===STOP2.length-1?' end':'')+(me?' here open':'')+'">'+
+      '<button type="button" class="cp-h" aria-expanded="'+me+'"><span class="cp-lab">'+t[1]+(st.optional?' <em>· optional</em>':'')+(st.need?' <em>· '+NEED[st.need]+'</em>':'')+(me?' <span class="cp-you">You are here</span>':'')+'</span>'+
+      '<span class="cp-short">'+st.short+'</span></button>'+
+      '<div class="cp-d"><p>'+st.detail+'</p>'+(t[0]==='f13'?'<p class="cp-alt">'+alt+'</p>':'')+'</div></li>'}).join('');
+  return '<article class="view cpage">'+
+    '<header>'+backLink()+'<p class="cp-kick">'+esc(p.field)+'</p><h2 class="nv-title">'+esc(p.name)+'</h2></header>'+
+    '<dl class="cp-facts">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="'+r[2]+'"':'')+'>'+r[1]+'</dd></div>'}).join('')+'</dl>'+
+    '<div class="cp-now" role="group" aria-label="Where are you now?"><span>Where are you now?</span>'+
+      NOW.map(function(n){return '<button type="button" data-now="'+n[0]+'" aria-pressed="'+(n[0]===here)+'">'+n[1]+'</button>'}).join('')+'</div>'+
+    '<ol class="cp-route">'+route+'</ol>'+
+    '<section class="cp-end"><h2>Next steps</h2><p class="cp-cta"><a href="mentors.html">Talk to a mentor &rarr;</a><a href="opportunities.html">See open opportunities &rarr;</a></p></section>'+
+    '<section class="cp-end"><h2>Spot a mistake or something missing?</h2><p>Requirements change, and you may know something we don\'t. <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction or suggestion &rarr;</a></p></section>'+
+    '<p class="source">Last updated '+esc(p.checked||'')+'. Entry rules change each intake, so always confirm with the school, college or employer.</p></article>';
+}
 function career(p){
+  if(p.v===2)return career2(p);
   var st=STATUS[p.status]||STATUS.varies;
   var fits=S.filter(function(s){return p.streams[s.id].fit}),others=S.filter(function(s){return !p.streams[s.id].fit});
   /* First CSEC subject line that is a simple list (the recommended line, else "Helpful subjects") */
-  var parts=null;
-  p.fields.forEach(function(f){if(!parts&&(f[0]==='Forms 4–5 — recommended CSEC'||f[0]==='Helpful subjects'))parts=subjParts(f[1])});
+  var parts=null,partsFrom='';
+  p.fields.forEach(function(f){if(!parts&&(f[0]==='Forms 4–5 — recommended CSEC'||f[0]==='Helpful subjects')){parts=subjParts(f[1]);if(parts)partsFrom=f[0]}});
   var facts='<aside class="facts" aria-label="Key facts"><h2>Key facts</h2><dl>'+
-    '<dt>Best CSEC stream</dt><dd>'+(fits.length?fits.map(streamLink).join(', '):'Any stream, with the subjects listed')+'</dd>'+
-    (others.length&&fits.length?'<dt>In another stream?</dt><dd><ul class="others">'+others.map(function(s){return '<li><b>'+esc(s.name)+'</b>: add '+esc(andList(p.streams[s.id].add))+'</li>'}).join('')+'</ul></dd>':'')+
-    (parts?'<dt>CSEC subjects to take</dt><dd><ul class="ticks">'+parts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></dd>':'')+
-    '</dl><div class="actions"><a class="nv-btn" href="mentors.html">Talk to a mentor</a>'+
+    '<dt>Best CSEC stream</dt><dd>'+(fits.length?fits.map(streamLink).join(', '):'Any stream, with the subjects listed')+'</dd></dl>'+
+    (others.length&&fits.length?'<details class="others"><summary>Taking a different stream?</summary><ul>'+others.map(function(s){return '<li><b>'+esc(s.name)+'</b>: add '+esc(andList(p.streams[s.id].add))+'</li>'}).join('')+'</ul></details>':'')+
+    '<div class="actions"><a class="nv-btn" href="mentors.html">Talk to a mentor</a>'+
     '<p class="quiet">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a></p></div></aside>';
   var steps=STAGES.map(function(G){
     var fs=p.fields.filter(function(f){return G.labels.indexOf(f[0])>-1}),ns=G.notes?p.notes:[];
     if(!fs.length&&!ns.length)return '';
-    var body=fs.map(function(f){
+    /* CSEC step: the subjects as a tick list, once (the "Most helpful" line repeats them) */
+    var ticks='';
+    if(G.k==='csec'&&parts){
+      var rest=fs.filter(function(f){return f[0]!==partsFrom&&!(partsFrom==='Forms 4–5 — recommended CSEC'&&f[0]==='Helpful subjects')});
+      /* Use the tick list when it is the main subject list; if a fuller sentence is also there, keep the text instead */
+      if(partsFrom==='Forms 4–5 — recommended CSEC'||!rest.length){
+        ticks='<ul class="ticks">'+parts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+        fs=rest;
+      }
+    }
+    var body=ticks+fs.map(function(f){
       var lab={'Helpful subjects':'Most helpful','Current development':'Recent update','Alternative route':'Another way in','Specialisation':'Specialising','Professional route':'Professional route','Employers':'Employers'}[f[0]]||'';
       return '<p class="txt">'+(lab?'<span class="lab">'+esc(lab)+':</span> ':'')+(lab?f[1]:cap(f[1]))+'</p>'}).join('')
       +ns.map(function(t){return '<p class="txt">'+cap(t)+'</p>'}).join('');
     if(G.clamp&&body.replace(/<[^>]+>/g,'').length>260)body='<div class="more clamp"><div class="more-body">'+body+'</div><button type="button" class="more-btn">Show more</button></div>';
-    return '<li class="nv-step'+(G.goal?' goal':'')+'"><p class="when">'+G.when+'</p><h3>'+G.title+'</h3>'+body+'</li>'}).join('');
+    /* Form 6 is a choice, not a requirement: say so, and say it plainly when the guide calls CAPE optional */
+    var title=G.title;
+    if(G.optional&&/CAPE is optional/i.test(fs.map(function(f){return f[1]}).join(' '))){
+      title='CAPE is optional';
+      body=body.replace(/>CAPE is optional (for )/i,'>For ');
+    }
+    return '<li class="nv-step'+(G.goal?' goal':'')+(G.optional?' optional':'')+'"><p class="when">'+G.when+'</p><h3>'+title+'</h3>'+body+'</li>'}).join('');
   var back=from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>';
   return '<article class="view profile">'+
     '<header class="head">'+back+'<h2 class="nv-title">'+esc(p.name)+'</h2><p class="nv-summary"><span class="nv-status '+(p.status||'varies')+'">'+esc(st[0])+'.</span> '+esc(st[1])+'</p></header>'+
-    facts+
     '<section class="nv-steps"><h2>How to get there</h2><ol>'+steps+'</ol></section>'+
+    facts+
     '<p class="source">From the Next Step Guyana Career Pathways Guide, last checked '+esc(D.meta['Last verified']||'')+'. Entry rules change, so always confirm with the school, college or university.</p></article>';
 }
 function stream(s){
@@ -125,12 +184,15 @@ function stream(s){
     var g={};list.forEach(function(p){(g[p.field]=g[p.field]||[]).push(p)});
     return Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b)}).map(function(k){
       var ps=g[k].sort(function(a,b){return a.name.localeCompare(b.name)});
+      /* Two careers can shorten to the same name (e.g. two "Cosmetologist" roles): show those in full */
+      var seen={};ps.forEach(function(p){var k2=short(p.name);seen[k2]=(seen[k2]||0)+1});
       return '<section class="cgroup"><h3>'+esc(k)+' <small>'+ps.length+'</small></h3><ul class="cgrid">'+ps.map(function(p){
-        return '<li><button type="button" class="ccard" data-id="'+p.id+'" title="'+esc(p.name)+'"><span class="n">'+esc(short(p.name))+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
+        var nm=seen[short(p.name)]>1?p.name:short(p.name);
+        return '<li><button type="button" class="ccard" data-id="'+p.id+'" title="'+esc(p.name)+'"><span class="n">'+esc(nm)+'</span>'+(add?'<small>Add '+esc(andList(p.streams[s.id].add))+'</small>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
   }
   return '<article class="view sview">'+
     '<header class="shead"><a class="back" href="#find" data-find>Back to search</a><h2 class="nv-title">'+esc(s.name)+' stream</h2><p class="lead">'+esc(s.blurb)+'</p></header>'+
-    '<section class="subjects"><h2>Subjects you usually take</h2><ul class="chips"><li>English A</li><li>Mathematics</li>'+STREAM_SUBJECTS[s.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="quiet">Exact subjects depend on what your school offers.</p></section>'+
+    '<section class="subjects"><h2>Subjects you usually take</h2><p class="subj-line">'+['English A','Mathematics'].concat(STREAM_SUBJECTS[s.id]).map(esc).join(', ')+'.</p><p class="quiet">Exact subjects depend on what your school offers.</p></section>'+
     '<h2 class="sect">Careers that fit <small>'+good.length+'</small></h2>'+groups(good,false)+
     '<section class="also"><button type="button" class="also-btn" aria-expanded="false"><span><b>More careers you can still reach</b>'+
       '<small>'+more.length+' careers that need one or two extra subjects</small></span><span class="chev" aria-hidden="true"></span></button>'+
@@ -152,16 +214,42 @@ function welcome(){return ''}
 var view=document.getElementById('view'),from='';
 view.addEventListener('click',function(e){
   var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
+  var rt=e.target.closest('[data-retry]');if(rt){go(rt.getAttribute('data-retry'));return}
+  var nb=e.target.closest('[data-now]');if(nb){here=nb.getAttribute('data-now');try{localStorage.setItem('ns-now',here)}catch(x){}var y=window.scrollY;view.innerHTML=career(byId[want]);window.scrollTo(0,y);return}
+  var hb=e.target.closest('.cp-h');if(hb){var li=hb.parentNode,o=!li.classList.contains('open');
+    /* one stop open at a time */
+    [].forEach.call(view.querySelectorAll('.cp-stop.open'),function(l){l.classList.remove('open');l.querySelector('.cp-h').setAttribute('aria-expanded','false')});
+    li.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);
+    if(o){var r=li.getBoundingClientRect();if(r.top<70)window.scrollTo(0,window.scrollY+r.top-90)}
+    return}
   var fb=e.target.closest('[data-find]');if(fb){e.preventDefault();try{history.pushState(null,'','#find')}catch(x){}go('find');return}
   var ab=e.target.closest('.also-btn');if(ab){var open=ab.getAttribute('aria-expanded')!=='true';ab.setAttribute('aria-expanded',open);ab.nextElementSibling.hidden=!open;return}
   var c=e.target.closest('[data-id]');if(c){go(c.getAttribute('data-id'));return}
   var s=e.target.closest('[data-s]');if(s){go(s.getAttribute('data-s'));return}
   if(e.target.closest('[data-go-search]')){q.focus();var t=combo.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})}});
+/* Career details load on demand. Once loaded they stay in memory. */
+function load(p,cb){
+  if(p._ok){cb();return}
+  var x=new XMLHttpRequest();
+  x.open('GET','data/career-pages/'+p.id.slice(7)+'.json?v='+(D.meta.v||''));
+  x.onload=function(){
+    if(x.status>=200&&x.status<300){try{var d=JSON.parse(x.responseText);for(var k in d)p[k]=d[k];p._ok=true;cb();return}catch(e){}}
+    cb(true)};
+  x.onerror=function(){cb(true)};
+  x.send();
+}
+function loading(){return '<article class="view profile"><p class="nv-wait" role="status">Loading the career guide…</p></article>'}
+function failed(id){return '<article class="view profile"><p class="nv-wait" role="alert">We couldn\'t load this career. Check your connection and try again.</p><p><button type="button" class="nv-btn" data-retry="'+id+'">Try again</button></p></article>'}
+var want='';
 function go(id,first){
   if(id!=='find'&&!byId[id]&&!sById[id])id='';
   if(sById[id]||id==='find'||!id)from=sById[id]?id:'';
   setMode(!id?'home':id==='find'?'find':'page');
-  view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):'';
+  want=id;
+  if(byId[id]&&!byId[id]._ok){
+    view.innerHTML=loading();
+    load(byId[id],function(err){if(want!==id)return;view.innerHTML=err?failed(id):career(byId[id])});
+  } else view.innerHTML=byId[id]?career(byId[id]):sById[id]?stream(sById[id]):'';
   if(id==='find'){try{history.replaceState(null,'','#find')}catch(e){}setTimeout(function(){q.focus()},50);window.scrollTo(0,0);return}
   [].forEach.call(stabs.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===id)});
   try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}
