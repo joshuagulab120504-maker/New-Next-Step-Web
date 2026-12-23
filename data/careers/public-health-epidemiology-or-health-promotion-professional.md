@@ -1,14 +1,39 @@
 ---
 id: career-public-health-epidemiology-or-health-promotion-professional
+format: 2
+checked: 23 December 2026
+onet: 21-1091.00 / 19-1041.00
+csec: English A, Mathematics, Biology, Chemistry and Physics or Integrated Science; Human and Social Biology is useful where accepted.
 ---
 
 ## Public-Health / Epidemiology or Health-Promotion Professional ✅
 
 **Buckets:** [Science & Medicine](#bucket-science-medicine) · [Public Service & Government](#bucket-public-service-government)  
-**Forms 1–3:** Strengthen Mathematics, English and laboratory science; practise first aid, ethical service and careful observation through supervised activities.  
-**Forms 4–5 — recommended CSEC:** English A, Mathematics, Biology, Chemistry and Physics or Integrated Science; Human and Social Biology is useful where accepted.  
-**Form 6 — recommended CAPE:** Biology and Chemistry are the safest science pair for many health routes; add Physics or Mathematics according to the target programme.  
+**What they do:** Plan and run health education programmes to help communities stay healthy, or investigate the causes and spread of disease and how to prevent it.  
+**Where you'd work:** The Ministry of Health and regional health services, PAHO and other international agencies, NGOs and research units.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-**Guyana pathway:** school leavers normally begin with nursing, medicine, environmental health, nutrition, biology, social science or another relevant undergraduate route. UG's Master of Public Health is a postgraduate programme requiring a bachelor's degree, so it must not be presented as direct CSEC entry. Source: [UG Master of Public Health](https://registry.uog.edu.gy/srms/departments/305/programmes/1030/details).
+### Forms 1–3
+**Science, data and helping communities**
+Build strong science and Mathematics, and help with health campaigns at school.
 
-**First roles:** public-health assistant, environmental-health assistant, community-health worker, surveillance/data assistant and health-promotion assistant, depending on the qualification and vacancy.
+### Forms 4–5 · CSEC
+**English A, Maths, Biology, Social Studies**
+English A and Mathematics, plus Biology or Human and Social Biology and Social Studies.
+
+### Form 6 · CAPE (common)
+**Biology, Sociology, Statistics**
+Helpful: Biology, Sociology and Applied Mathematics (Statistics).
+
+### After school · Training
+**Start in a health or science role**
+Many start as community health workers, nurses or environmental health officers. See the [nurse route](#career-nurse-midwife).
+
+### University (needed)
+**A first degree, then a Master of Public Health**
+Start with a degree in health, science or social science. UG's Master of Public Health follows a bachelor's degree. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Health promotion or surveillance assistant**
+First roles include health-promotion assistant and surveillance or data assistant.

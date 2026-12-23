@@ -1,12 +1,39 @@
 ---
 id: career-agricultural-scientist-agronomist
+format: 2
+checked: 23 December 2026
+onet: 19-1013.00
+csec: English A, Mathematics, Agricultural Science, Biology, Chemistry or Integrated Science, Geography and Principles of Business.
 ---
 
 ## Agricultural Scientist / Agronomist ✅
 
 **Buckets:** [Science & Medicine](#bucket-science-medicine) · [Agriculture](#bucket-agriculture)  
-**Forms 1–3:** Use a supervised crop, livestock, fisheries or environmental project to practise measurement, record-keeping, science and business thinking.  
-**Forms 4–5 — recommended CSEC:** English A, Mathematics, Agricultural Science, Biology, Chemistry or Integrated Science, Geography and Principles of Business.  
-**Form 6 — recommended CAPE:** Agricultural Science, Biology, Chemistry, Environmental Science, Geography, Food and Nutrition or Entrepreneurship.  
+**What they do:** Research and improve how crops and plants are bred, grown and protected, and study soils and pests to raise yields and manage land well.  
+**Where you'd work:** The Ministry of Agriculture and NAREI, rice and sugar research, agribusinesses, NGOs and farms.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-UG's BSc Agriculture accepts five CSEC subjects including English and Mathematics plus the published science combination. Guyana School of Agriculture offers certificate/diploma routes with different entry requirements and may provide an articulation route. Source: [UG BSc Agriculture](https://registry.uog.edu.gy/srms/departments/60/programmes/772/details). First jobs include extension, crop/livestock production, research assistance, quality assurance and agribusiness.
+### Forms 1–3
+**Grow, observe and record**
+Grow something at home or school, keep records of what works, and build Mathematics and science.
+
+### Forms 4–5 · CSEC
+**English A, Maths, Agricultural Science, Chemistry, Biology**
+English A and Mathematics, plus Agricultural Science, Chemistry and Biology.
+
+### Form 6 · CAPE (common)
+**Agricultural Science, Biology, Chemistry**
+Helpful: Agricultural Science, Biology and Chemistry.
+
+### After school · Training
+**Guyana School of Agriculture diploma**
+The Guyana School of Agriculture at Mon Repos and Essequibo offers diploma and certificate programmes in Agriculture, Forestry, Animal Health, Veterinary Public Health, Fisheries and Agro-Processing. Source: [Kaieteur News](https://kaieteurnewsonline.com/2025/10/24/gsa-marks-60-years-of-agricultural-excellence/). Scholarships have been offered for GSA programmes. Source: [Department of Public Information](https://dpi.gov.gy/scholarships-for-several-programmes-available-at-guyana-school-of-agriculture).
+
+### University (needed)
+**UG BSc Agriculture**
+UG's BSc Agriculture accepts CSEC students and GSA diploma holders. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Extension officer or research assistant**
+First jobs include extension officer, research assistant and farm or quality supervisor.
