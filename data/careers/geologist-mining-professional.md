@@ -1,12 +1,39 @@
 ---
 id: career-geologist-mining-professional
+format: 2
+checked: 23 December 2026
+onet: 19-2042.00
+csec: English A, Mathematics, Physics, Chemistry or Integrated Science, Technical Drawing, Information Technology and Additional Mathematics where available.
 ---
 
 ## Geologist / Mining Professional ✅
 
 **Buckets:** [Science & Medicine](#bucket-science-medicine) · [Engineering](#bucket-engineering)  
-**Forms 1–3:** Strengthen algebra, measurement, drawing and science through supervised design, CAD, model-building or problem-solving projects.  
-**Forms 4–5 — recommended CSEC:** English A, Mathematics, Physics, Chemistry or Integrated Science, Technical Drawing, Information Technology and Additional Mathematics where available.  
-**Form 6 — recommended CAPE:** Pure or Applied Mathematics, Physics, Chemistry and the most relevant engineering/technology subjects.  
+**What they do:** Study the composition, structure, and other physical aspects of the Earth, often to explore for oil, gas, minerals, or water.  
+**Where you'd work:** The Guyana Geology and Mines Commission, mining and oil-and-gas companies, and environmental consultancies.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-UG currently offers BSc Applied and Exploration Geology. Technical and safety training may also be available through mining-sector institutions, but an unsourced claim that “over 90% of trainees secure jobs” has been removed. Source: [UG Applied and Exploration Geology](https://registry.uog.edu.gy/srms/departments/254/programmes/1165/details). First jobs include field/laboratory assistant, junior geologist, mine technician and regulatory roles, subject to vacancy requirements.
+### Forms 1–3
+**Science, maps and the outdoors**
+Build strong algebra and science, and try hands-on science or engineering projects.
+
+### Forms 4–5 · CSEC
+**English A, Maths, Chemistry, Physics, Geography**
+UG's geology degree asks for five CSEC subjects including Mathematics, English, Physics and Chemistry.
+
+### Form 6 · CAPE (common)
+**Chemistry, Physics, Geography**
+Helpful: Chemistry, Physics, Geography and Environmental Science.
+
+### After school · Training
+**UG associate in geology first**
+UG's Associate of Science in Applied and Exploration Geology is the usual first step. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### University (needed)
+**UG BSc Applied and Exploration Geology**
+UG offers a bachelor's in applied and exploration geology. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Field or laboratory assistant**
+First jobs include field assistant, laboratory assistant and junior geologist.
