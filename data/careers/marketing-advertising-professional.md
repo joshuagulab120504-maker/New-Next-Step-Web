@@ -1,14 +1,39 @@
 ---
 id: career-marketing-advertising-professional
+format: 2
+checked: 23 December 2026
+onet: 13-1161.00
+csec: English A plus the relevant creative subjects: Visual Arts, Music, Theatre Arts, Information Technology, EDPM and Principles of Business.
 ---
 
 ## Marketing / Advertising Professional ✅
 
 **Buckets:** [Creative Industry](#bucket-creative-industry) · [Business & Entrepreneurship](#bucket-business-entrepreneurship)  
-**Forms 1–3:** Create original work, keep dated drafts, learn consent and copyright, and build a portfolio while maintaining core academics.  
-**Forms 4–5 — recommended CSEC:** English A plus the relevant creative subjects: Visual Arts, Music, Theatre Arts, Information Technology, EDPM and Principles of Business.  
-**Form 6 — recommended CAPE:** Art and Design, Digital Media, Animation and Game Design, Performing Arts, Literatures in English, Communication Studies or Entrepreneurship.  
+**What they do:** Research local, national or online markets and plan marketing or advertising campaigns. May gather information on competitors, prices, sales and ways of marketing.  
+**Where you'd work:** Advertising and marketing agencies, banks, telecoms, retailers and manufacturers, media houses and NGOs.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-**Helpful subjects:** English, business subjects, visual arts and information technology.  
-**Route:** UG's BSc Marketing, Communication Studies, portfolio-based digital work or recognised short courses. Source: [UG BSc Marketing](https://www.sebi.uog.edu.gy/srms/departments/248/programmes/869/details).  
-**First jobs:** marketing assistant, sales-development representative, communications assistant, social-media coordinator and junior designer.
+### Forms 1–3
+**Create, persuade and track results**
+Design posters, run a club's social media, and notice which ideas get the best response.
+
+### Forms 4–5 · CSEC
+**English A, Maths, Principles of Business, Visual Arts**
+English A and Mathematics, plus Principles of Business, Visual Arts, Information Technology and EDPM.
+
+### Form 6 · CAPE (common)
+**Management of Business, Digital Media, Communication Studies**
+Helpful: Management of Business, Digital Media, Communication Studies and Entrepreneurship.
+
+### After school · Training
+**Short digital marketing courses**
+Free media training at the Guyana Media and Communication Academy and short digital marketing courses help you build a portfolio. Source: [Guyana Chronicle](https://guyanachronicle.com/?p=713874).
+
+### University (common)
+**UG BSc Marketing or Communication Studies**
+UG offers a BSc in Marketing in its business school, and communication degrees. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Marketing or social media assistant**
+First jobs include marketing assistant, social media coordinator, sales representative and junior account executive.
