@@ -21,9 +21,9 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          # 403/429 mean a site blocked the robot, not that the page is gone.
+          # 307/403/429 usually mean a site blocked or redirected the robot, not that the page is gone.
           args: >-
             --no-progress --max-retries 3 --timeout 30
-            --accept 200..=299,403,429
+            --accept 200..=299,307,403,429
             'data/careers/*.md' 'data/opportunities.js' 'data/resources.js'
           fail: true
