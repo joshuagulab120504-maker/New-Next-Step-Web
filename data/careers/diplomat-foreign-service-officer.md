@@ -1,12 +1,39 @@
 ---
 id: career-diplomat-foreign-service-officer
+format: 2
+checked: 23 December 2026
+onet: 19-3094.00
+csec: English A, English B, Social Studies, Caribbean History, Geography, Economics and a modern language; Mathematics remains useful.
 ---
 
 ## Diplomat / Foreign Service Officer ✅
 
 **Buckets:** [Public Service & Government](#bucket-public-service-government) · [Law & Humanities](#bucket-law-humanities)  
-**Forms 1–3:** Read widely, write evidence-based arguments, debate respectfully and join supervised civic, service or communication activities.  
-**Forms 4–5 — recommended CSEC:** English A, English B, Social Studies, Caribbean History, Geography, Economics and a modern language; Mathematics remains useful.  
-**Form 6 — recommended CAPE:** Law, Communication Studies, Caribbean Studies, History, Sociology, Literatures in English, Economics or a modern language.  
+**What they do:** Represent Guyana abroad and at international organisations, study political and economic issues, and help build relations with other countries.  
+**Where you'd work:** The Ministry of Foreign Affairs and International Cooperation, Guyana's embassies and missions, and international organisations.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-UG's BSocSc International Relations is a relevant route and its current entry requirements do not make Mathematics compulsory. Languages, History, Economics, Political Science and Communication Studies are useful. Recruitment occurs when the Ministry of Foreign Affairs and International Cooperation advertises roles; no permanent school-to-diplomat guarantee exists. Source: [UG International Relations](https://registry.uog.edu.gy/srms/departments/66/programmes/96/details).
+### Forms 1–3
+**Languages, news and debating**
+Learn Spanish or Portuguese, follow world news, and join debating or Model UN.
+
+### Forms 4–5 · CSEC
+**English A, a modern language, History, Geography**
+English A, Spanish or Portuguese, Caribbean History, Geography and Social Studies.
+
+### Form 6 · CAPE (common)
+**Modern languages, History, Caribbean Studies**
+Helpful: Spanish or another language, History, Caribbean Studies and Economics.
+
+### After school · Training
+**Language and international programmes**
+Language study and international youth programmes build useful experience.
+
+### University (needed)
+**UG International Relations**
+A degree is usual. UG offers International Relations. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Apply when the Ministry recruits**
+The Ministry of Foreign Affairs recruits when it advertises posts. First jobs include foreign service officer or research roles.

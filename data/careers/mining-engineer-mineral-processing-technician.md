@@ -1,14 +1,39 @@
 ---
 id: career-mining-engineer-mineral-processing-technician
+format: 2
+checked: 23 December 2026
+onet: 17-2151.00
+csec: English A, Mathematics, Physics, Chemistry or Integrated Science, Technical Drawing, Information Technology and Additional Mathematics where available.
 ---
 
 ## Mining Engineer / Mineral-Processing Technician ✅
 
 **Buckets:** [Science & Medicine](#bucket-science-medicine) · [Trade & TVET](#bucket-trade-tvet) · [Engineering](#bucket-engineering) · [Technology](#bucket-technology)  
-**Forms 1–3:** Strengthen algebra, measurement, drawing and science through supervised design, CAD, model-building or problem-solving projects.  
-**Forms 4–5 — recommended CSEC:** English A, Mathematics, Physics, Chemistry or Integrated Science, Technical Drawing, Information Technology and Additional Mathematics where available.  
-**Form 6 — recommended CAPE:** Pure or Applied Mathematics, Physics, Chemistry and the most relevant engineering/technology subjects.  
+**What they do:** Survey and plan sites for mining, and specify the systems, processes and equipment for safe, economical and environmentally sound extraction.  
+**Where you'd work:** Gold and bauxite mining companies, the Guyana Geology and Mines Commission, and engineering firms.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-**Guyana pathway:** UG's current offered-programme list includes an Associate of Science in Mining Engineering and routes in applied/exploration geology. Technical, laboratory and equipment pathways can lead to technician work; engineering responsibilities require the appropriate higher qualification and experience. Source: [UG current offered programmes](https://www.turkeyenonline.uog.edu.gy/srms/student/prospective/about_applying/offeredprogs.php).
+### Forms 1–3
+**Maths, science and safety**
+Build strong algebra and science, and try hands-on science or engineering projects.
 
-**First roles:** mine technician trainee, sampling assistant, plant/process assistant, survey assistant and health-and-safety trainee. Students should learn environmental responsibility as well as extraction technology.
+### Forms 4–5 · CSEC
+**English A, Maths, Physics, Chemistry**
+English A, Mathematics, Physics and Chemistry, plus Geography or Technical Drawing.
+
+### Form 6 · CAPE (common)
+**Pure Maths, Physics, Chemistry**
+Helpful: Pure Mathematics, Physics and Chemistry.
+
+### After school · Training
+**UG Associate in Mining Engineering**
+UG offers an Associate of Science in Mining Engineering. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### University (step up)
+**Bachelor's in mining or geology**
+Professional engineering roles need a bachelor's degree and experience; some study abroad.
+
+### First job
+**Mine technician trainee**
+First jobs include mine technician trainee, sampling assistant and plant assistant.
