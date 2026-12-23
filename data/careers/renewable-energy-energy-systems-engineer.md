@@ -1,14 +1,39 @@
 ---
 id: career-renewable-energy-energy-systems-engineer
+format: 2
+checked: 23 December 2026
+onet: 17-2199.03
+csec: English A, Mathematics, Physics, Chemistry or Integrated Science, Technical Drawing, Information Technology and Additional Mathematics where available.
 ---
 
 ## Renewable-Energy / Energy-Systems Engineer 🟡
 
 **Buckets:** [Science & Medicine](#bucket-science-medicine) · [Engineering](#bucket-engineering) · [Technology](#bucket-technology)  
-**Forms 1–3:** Strengthen algebra, measurement, drawing and science through supervised design, CAD, model-building or problem-solving projects.  
-**Forms 4–5 — recommended CSEC:** English A, Mathematics, Physics, Chemistry or Integrated Science, Technical Drawing, Information Technology and Additional Mathematics where available.  
-**Form 6 — recommended CAPE:** Pure or Applied Mathematics, Physics, Chemistry and the most relevant engineering/technology subjects.  
+**What they do:** Design, develop, or evaluate energy-related projects to reduce energy costs or improve energy efficiency, including solar, hydro and other power systems.  
+**Where you'd work:** Energy agencies and Guyana Power and Light, solar and hydro projects, engineering firms and industry.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-**Guyana pathway:** begin with Electrical, Mechanical, Industrial or Civil Engineering, Physics or a solar/energy technician route, then specialise through energy coursework or postgraduate study. UG's industrial-engineering curriculum includes renewable-energy technology, while solar technician routes exist in TVET. Sources: [UG Industrial Engineering](https://fot.uog.edu.gy/srms/departments/72/programmes/861/details), [TVET Hub](https://tvet.gov.gy/programs).
+### Forms 1–3
+**Maths, science and energy projects**
+Build strong algebra and science, and try simple solar or energy projects.
 
-**First roles:** solar installation trainee, energy technician, engineering assistant, energy-audit assistant and maintenance trainee.
+### Forms 4–5 · CSEC
+**English A, Maths, Physics, Chemistry, Add Maths**
+English A, Mathematics and Physics, plus Chemistry, Technical Drawing and Additional Mathematics where available.
+
+### Form 6 · CAPE (common)
+**Pure Maths and Physics**
+Helpful: Pure Mathematics and Physics, plus Chemistry.
+
+### After school · Training
+**Solar technician training (optional)**
+Some start with technical training in solar installation. See the [solar technician route](#career-solar-photovoltaic-technician).
+
+### University (needed)
+**UG engineering degree, then specialise**
+Start with electrical, mechanical or industrial engineering at UG, then specialise through energy courses or a master's. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Engineering assistant or energy technician**
+First roles include graduate engineer, energy technician and energy-audit assistant.
