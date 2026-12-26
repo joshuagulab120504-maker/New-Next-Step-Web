@@ -204,6 +204,13 @@ dialog.profile::backdrop{background:rgba(7,21,41,.62)}
 .pdone h2{margin:0 0 24px}
 @media (max-width:680px){.pform{padding:22px 18px 20px}.pframe iframe{height:700px}.pdone{padding:48px 22px 36px}}
 @media (max-width:680px){.pgrid{grid-template-columns:1fr}.pphoto{min-height:0;aspect-ratio:4/3}.pbody{padding:24px 22px}}
+dialog.profile{max-height:calc(100dvh - 40px)}
+/* Phones: the profile fills the screen, with a solid bar on top so the close button is always easy to reach */
+@media (max-width:680px){
+  dialog.profile{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;inset:0;border-radius:0;box-shadow:none}
+  .pbar{height:60px;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
+  .pclose{margin:0 10px 0 0;width:46px;height:46px;box-shadow:none}
+}
 
 /* ---------- Page heading (inner pages) ---------- */
 /* Page headers: a banner-sized crop of the Navi sky art (assets/page-head*), much lighter than the full image */
@@ -523,7 +530,7 @@ details.q .a p + p{margin-top:12px}
 .back-row{margin:0 0 8px}
 
 
-/* Home: "What we offer" starts on the first screen, and the hero button scrolls to it */
+/* Home: "What’s your next step?" starts on the first screen, and the hero button scrolls to it */
 .section-offer{padding-top:48px;margin-top:28px;scroll-margin-top:84px}
 .section-offer + .section-tight-top{padding-top:80px}
 @media (max-width:640px){.section-offer{padding-top:28px}.section-offer + .section-tight-top{padding-top:56px}}
