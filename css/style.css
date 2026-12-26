@@ -538,11 +538,35 @@ details.q .a p + p{margin-top:12px}
   .hero-card{height:clamp(440px,60vh,600px)}
 }
 
-/* Get involved: four cards, each with a short note and its buttons */
-.involve{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.inv{display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:30px 30px 28px;box-shadow:0 1px 2px rgba(12,35,64,.06),0 4px 16px rgba(12,35,64,.07)}
-.inv h2{font-size:clamp(23px,2.2vw,27px);color:var(--night)}
-.inv p{margin-top:12px;color:var(--ink);line-height:1.6;max-width:36em}
-.inv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
-.inv-foot{margin-top:32px;color:var(--slate)}
-@media (max-width:760px){.involve{grid-template-columns:1fr;gap:14px}.inv{padding:24px 22px 22px}.inv-actions .btn{flex:1 1 auto;justify-content:center}}
+/* Get involved: photo and text rows that alternate sides, a navy band, then the FAQ */
+.gi{padding:72px 0}
+.gi + .gi,.gi-band + .gi{padding-top:0}
+.gi-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.gi-flip .gi-text{order:2}
+.gi-kicker{font:700 13px var(--body);letter-spacing:.09em;text-transform:uppercase;color:#a07800}
+.gi-text h2{font-size:clamp(30px,3.4vw,42px);color:var(--night);margin-top:8px;text-wrap:balance}
+.gi-text p:not(.gi-kicker){margin-top:14px;font-size:18px;line-height:1.6;color:var(--ink);max-width:32em}
+.gi-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.gi-photo{margin:0;border-radius:24px;overflow:hidden;background:var(--paper);aspect-ratio:1/1;max-height:460px;box-shadow:0 14px 40px rgba(12,35,64,.16)}
+.gi-photo picture,.gi-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.gi-band{padding:0 0 80px}
+.gi-band-in{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;background:var(--night);color:#fff;border-radius:24px;padding:44px 48px}
+.gi-band-in h2{font-size:clamp(28px,3vw,38px);color:#fff;margin-top:8px}
+.gi-band-in p:not(.gi-kicker){margin-top:12px;font-size:18px;line-height:1.6;color:#d6deea;max-width:34em}
+.gi-band .gi-kicker{color:var(--gold)}
+.gi-band .gi-actions{margin-top:0}
+.gi-faq-title{font-size:clamp(30px,3.4vw,40px)}
+.gi-faq-lede{color:var(--slate);font-size:18px;margin:8px 0 34px}
+#faq .faq-group h3{font-size:24px;margin-bottom:12px;color:var(--night)}
+.gi-faq-foot{margin-top:40px;color:var(--slate);font-size:17px}
+.gi-faq-foot a{color:var(--night);font-weight:600}
+#mentor,#partner,#ideas,#share,#faq{scroll-margin-top:84px}
+@media (max-width:860px){
+  .gi{padding:56px 0}
+  .gi-row{grid-template-columns:1fr;gap:28px}
+  .gi-flip .gi-text{order:0}
+  .gi-photo{aspect-ratio:4/3;max-height:none}
+  .gi-band{padding-bottom:56px}
+  .gi-band-in{padding:32px 26px}
+}
+@media (max-width:600px){.gi-actions .btn{flex:1 1 auto;justify-content:center}.gi-text p:not(.gi-kicker),.gi-band-in p:not(.gi-kicker){font-size:17px}}

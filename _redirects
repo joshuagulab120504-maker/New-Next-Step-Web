@@ -3,7 +3,9 @@
 /sign-up                 /mentors.html     301
 /view-our-mentors        /mentors.html     301
 /view-our-mentors/*      /mentors.html     301
-/questions               /faq.html         301
+/questions               /get-involved#faq 301
+/faq                     /get-involved#faq 301
+/faq.html                /get-involved#faq 301
 /about-us                /about.html       301
 /feedback                /                 301
 /stories                 /                 301
