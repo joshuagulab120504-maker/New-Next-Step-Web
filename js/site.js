@@ -30,7 +30,7 @@ window.SITE = {
     ["navi.html", "Navi"],
     ["events.html", "Q&A Events"],
     ["about.html", "About"],
-    ["faq.html", "FAQ"]
+    ["get-involved.html", "Get involved"]
   ];
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (here === "") here = "index.html";
@@ -70,7 +70,7 @@ window.SITE = {
     '<footer class="site-footer"><div class="wrap">' +
       '<div class="fcol1"><a class="brand" href="index.html">' + mark + '<span class="brand-name">Next Step <span>Guyana</span></span></a>' +
       '<p class="tag">Powered by students, for students. Free mentorship, Q&amp;A events and resources for students across Guyana.</p></div>' +
-      "<div class=\"fexplore\"><h4>Explore</h4><ul>" + PAGES.slice(1).map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      "<div class=\"fexplore\"><h4>Explore</h4><ul>" + PAGES.slice(1).concat([["get-involved.html#faq", "FAQ"]]).map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div class=\"fcontact\"><h4>Contact</h4><ul class=\"socials\">" +
         social(S.mentorContact || S.whatsapp, "Chat with us on WhatsApp", ICONS.whatsapp) +
         social(S.instagram, "Instagram", ICONS.instagram) +
@@ -104,7 +104,7 @@ window.SITE = {
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth > 900) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 980) setMenu(false); });
   }
 
   /* Home: header turns solid once you scroll past the top of the artwork */
