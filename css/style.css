@@ -528,3 +528,11 @@ details.q .a p + p{margin-top:12px}
 .back-light{color:#fff}
 .back-row{margin:0 0 8px}
 
+
+/* Home: "What we offer" starts on the first screen, and the hero button scrolls to it */
+.section-offer{padding-top:40px;scroll-margin-top:84px}
+.feat-desc{font-size:16px;line-height:1.45;color:var(--slate);font-weight:400}
+@media (max-width:640px){.section-offer{padding-top:28px}.feat-desc{font-size:15px}}
+@media (min-width:900px){
+  .hero-card{height:clamp(440px,60vh,600px)}
+}
