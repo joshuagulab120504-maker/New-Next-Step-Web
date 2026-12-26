@@ -5,7 +5,6 @@
 /* ---------- Header + search ---------- */
 #navi-head{overflow:visible;z-index:5}
 #navi-head p{margin-top:0;font-size:inherit;max-width:none}
-#navi-head .lede{color:#dbe3ee;font-size:clamp(17px,1.9vw,19px);margin-top:10px;max-width:32em;line-height:1.5}
 /* Search: same look as the Mentors page search, in the white area under the header */
 .nv-tools{background:#fff}
 .nv-tools .wrap{padding-top:28px;padding-bottom:6px}
@@ -41,63 +40,21 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
 .view{min-width:0}
 .view a:not(.nv-btn){color:var(--night)}
 .nv-title{font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--night);letter-spacing:-.015em}
-.nv-summary{margin-top:10px;color:var(--nv-text);max-width:40em}
-.nv-status{display:inline-flex;align-items:baseline;gap:8px;font-weight:700;color:var(--night)}
-.nv-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sc,#1f7a4d);transform:translateY(-1px)}
-.nv-status.varies{--sc:#c58a00}.nv-status.talent{--sc:#7a3e9d}
 
-/* Career: profile + key facts */
+/* Career page frame and buttons */
 .profile{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-.facts{background:var(--paper);border:1px solid var(--nv-hair);border-radius:12px;padding:20px 22px}
-.facts h2{font-size:17px;font-weight:700;color:var(--night)}
-.facts dl{margin:14px 0 0}
-.facts dt{font-size:14px;color:var(--slate);margin-top:16px}
-.facts dt:first-child{margin-top:0}
-.facts dd{margin:3px 0 0;font-weight:600;color:var(--ink);line-height:1.45}
-.facts .others{margin-top:14px;font-size:15px}
-.facts .others summary{cursor:pointer;font-weight:600;color:var(--night);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;list-style:none}
-.facts .others summary::-webkit-details-marker{display:none}
-.facts .others ul{list-style:none;margin:8px 0 0;padding:0}
-.facts .others li{padding:3px 0;color:var(--nv-text)}
-.facts .others b{font-weight:600;color:var(--ink)}
-.ticks{list-style:none;margin:8px 0 0;padding:0}
-.ticks li{position:relative;padding:3px 0 3px 24px;font-weight:600}
-.ticks li::before{content:"";position:absolute;left:3px;top:.62em;width:10px;height:6px;border-left:2px solid var(--night);border-bottom:2px solid var(--night);transform:rotate(-45deg)}
-.facts .actions{margin-top:20px;padding-top:18px;border-top:1px solid var(--nv-hair);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .nv-btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:16px;padding:12px 20px;border-radius:10px;text-decoration:none;background:var(--night);color:#fff}
 .nv-btn:hover{background:#163866;color:#fff}
-.facts .actions .nv-btn{align-self:stretch}
 .quiet{font-size:15px;color:var(--slate)}
 .quiet a{color:var(--night);font-weight:600}
 
-/* How to get there: the stages in order */
-.nv-steps h2{font-size:22px;font-weight:800;color:var(--night)}
-.nv-steps ol{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--nv-hair)}
-.nv-step{position:relative;padding:0 0 26px 22px}
-.nv-step:last-child{padding-bottom:4px}
-.nv-step::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--night)}
-.nv-step.goal::before{background:var(--gold);border-color:var(--gold)}
-.nv-step.optional::before{border-style:dashed;border-color:var(--slate)}
-.when{font-size:14.5px;color:var(--slate)}
-.nv-step h3{font-size:18.5px;font-weight:700;color:var(--night);margin-top:1px}
-.txt{margin-top:6px;color:var(--ink);max-width:40em}
-.txt a{font-weight:600}
-.txt + .txt{margin-top:10px}
-.txt .lab{font-weight:600}
-.more{position:relative}
-.more.clamp .more-body{max-height:7.2em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.more-btn{font:inherit;font-size:15px;font-weight:600;color:var(--night);background:none;border:0;padding:0;margin-top:6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.more:not(.clamp) .more-btn{display:none}
+/* Last-updated note under a career */
 .source{margin-top:30px;padding-top:14px;border-top:1px solid var(--nv-hair);font-size:14px;color:var(--slate);max-width:44em}
 
 @media (min-width:960px){
   .profile{grid-template-columns:minmax(0,1fr) 320px;gap:20px 56px;align-items:start}
   .profile .head{grid-column:1}
-  .profile .facts{grid-column:2;grid-row:1 / span 3;position:sticky;top:96px}
-  .profile .nv-steps,.profile .source{grid-column:1}
-  .nv-step{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:22px;padding-left:24px}
-  .nv-step .when{grid-column:1;grid-row:1 / span 9;padding-top:2px}
-  .nv-step > :not(.when){grid-column:2}
+  .profile .source{grid-column:1}
 }
 
 /* Stream view */
@@ -106,14 +63,8 @@ main.navi .nv-main{padding-top:36px;padding-bottom:64px}
 .subjects h2,.group{font-size:18px;font-weight:700;color:var(--night)}
 .subjects p{margin-top:6px}
 .subj-line{color:var(--ink);font-weight:600;line-height:1.55;max-width:46em}
-.note{margin-top:22px;color:var(--slate);font-size:15.5px;max-width:44em}
 .group{margin-top:34px;display:flex;align-items:baseline;gap:10px}
 .group small{font-size:14.5px;font-weight:400;color:var(--slate)}
-.clist{list-style:none;margin:10px 0 0;padding:0;columns:2 280px;column-gap:40px}
-.clist li{break-inside:avoid;border-top:1px solid var(--nv-hair)}
-.citem{display:block;width:100%;text-align:left;font:inherit;font-size:16px;font-weight:600;color:var(--night);background:none;border:0;padding:11px 0;cursor:pointer}
-.citem:hover span.n{text-decoration:underline;text-underline-offset:3px}
-.citem small{display:block;font-size:14px;font-weight:400;color:var(--slate);margin-top:1px}
 .stream-foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--nv-hair)}
 
 .lnk{font:inherit;font-weight:600;color:var(--night);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
