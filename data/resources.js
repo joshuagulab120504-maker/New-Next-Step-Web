@@ -35,7 +35,7 @@ window.VIDEOS = [
 
   // {
   //   title: "How to choose your CAPE subjects",
-  //   youtube: "https://youtu.be/VIDEO_ID_HERE",
+  //   youtube: "(paste the YouTube link here)",
   //   date: "2026-11-15",
   //   length: "8:42",
   //   mentor: "Full Name"

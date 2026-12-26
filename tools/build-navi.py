@@ -54,7 +54,7 @@ def inline(t):
     return t
 
 # ---- buckets (Part 2 matrix) ----
-start=src.index('## Eleven-bucket subject-planning matrix'); end=[i for i,l in enumerate(src) if l.startswith('# PART 3')][0]
+start=src.index('## Eleven-bucket subject-planning matrix'); end=src.index('# CAREERS')
 buckets=[]; cur=None
 for l in src[start:end]:
     m=re.match(r'<a id="(bucket-[^"]+)"></a>',l)
@@ -64,7 +64,7 @@ for l in src[start:end]:
     if cur and m: cur['fields'].append([m.group(1),inline(m.group(2))])
 
 # ---- profiles (Part 5) ----
-pstart=[i for i,l in enumerate(src) if l.startswith('# PART 5')][0]; pend=[i for i,l in enumerate(src) if l.startswith('# PART 6')][0]
+pstart=src.index('# CAREERS'); pend=len(src)
 profiles=[]; cur=None
 for l in src[pstart:pend]:
     m=re.match(r'<a id="(career-[^"]+)"></a>',l)

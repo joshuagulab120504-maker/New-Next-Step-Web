@@ -6,17 +6,6 @@ var D=window.NAVI;
 var P=D.profiles, S=D.streams, byId={}, sById={};
 P.forEach(function(p){byId[p.id]=p}); S.forEach(function(s){sById[s.id]=s});
 
-var STATUS={ok:['Confirmed route','A current official route was confirmed. Still check the entry rules for your intake.'],
-  varies:['Route varies','The route exists but depends on the intake, employer or what is available locally.'],
-  talent:['Talent matters most','Portfolio, talent or selection matters more than any single certificate.']};
-var STAGES=[
-  {k:'explore',when:'Forms 1 to 3',title:'Explore and build the base',labels:['Forms 1–3']},
-  {k:'csec',when:'Forms 4 and 5',title:'CSEC subjects',labels:['Forms 4–5 — recommended CSEC','Forms 4–5','Forms 4–5/6','Helpful subjects']},
-  {k:'cape',when:'Form 6, if you stay on',title:'Useful CAPE subjects',labels:['Form 6 — recommended CAPE','Form 6 or post-CSEC'],optional:true},
-  {k:'after',when:'After secondary school',title:'Programmes and routes',labels:['Current routes','Current route','Routes','Route','Guyana pathway','Post-CSEC','Post-CSEC routes','Professional route','Alternative route','Specialisation','Current development'],notes:true,clamp:true},
-  {k:'gate',when:'Before you can practise',title:'Licensing and registration',labels:['Professional gate'],clamp:true},
-  {k:'jobs',when:'Your first job',title:'Where you start',labels:['First jobs','First roles','Employers'],goal:true}
-];
 var STREAM_SUBJECTS={
  'stream-science':['Biology','Chemistry','Physics','Additional Mathematics','Integrated Science','Geography','Information Technology','Agricultural Science'],
  'stream-business':['Principles of Business','Principles of Accounts','Economics','Office Administration','EDPM','Social Studies','Information Technology','One science, e.g. Integrated Science'],
@@ -38,7 +27,6 @@ var ALIAS={'doctor':['Medical Doctor','Specialist Doctor'],'physician':['Medical
  'athlete':['Track and Field','Cricketer','Footballer'],'pastor':['Religious Vocation'],'priest':['Religious Vocation'],'environment':['Environmental Scientist'],'solar':['Solar','Renewable-Energy'],'engineer':['Engineer']};
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function cap(h){return h.replace(/^((?:<[^>]+>)*)([a-z])/,function(m,a,b){return a+b.toUpperCase()})}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9+]+/g,' ').trim()}
 function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 P.forEach(function(p){p._n=norm(p.name);p._w=p._n.split(' ');p._a=[]});
@@ -82,15 +70,6 @@ S.forEach(function(s){var b=document.createElement('button');b.type='button';b.c
 
 /* views */
 var FORM='https://forms.gle/9TUT36DHD6t8ngKa7';
-/* Split a simple subject list ("English A, Mathematics and Biology") into items; null if it is a sentence */
-function subjParts(html){
-  var plain=html.replace(/<[^>]+>/g,'').replace(/,? (as available|where offered)\.?$/i,'');
-  if(plain.length>230||/[;:]|\b(if|when|for|which|depending|should|may|ordinarily|according|where)\b/i.test(plain))return null;
-  var parts=plain.replace(/\.$/,'').split(/,\s*|\s+and\s+|\s+or\s+/).map(function(x){return x.trim()}).filter(Boolean);
-  if(parts.length<2||parts.some(function(x){return x.split(' ').length>6||/^(the|a|an|any|other|available|relevant|most)\b|subjects?\b|\bschool\b/i.test(x)}))return null;
-  return parts;
-}
-/* Short card name: the first part of a long name ("Data Scientist / Artificial-Intelligence ..." -> "Data Scientist") */
 /* Short card name for long titles. When the first part is a field ("Biomedical-Equipment / ... Technician"),
    add the job word from the end so it still reads as a job: "Biomedical Equipment Technician". */
 function short(n){
@@ -134,50 +113,7 @@ function career2(p){
     '<section class="cp-end"><h2>Spot a mistake or something missing?</h2><p>Requirements change, and you may know something we don\'t. <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction or suggestion &rarr;</a></p></section>'+
     '<p class="source">Last updated '+esc(p.checked||'')+'. Entry rules change each intake, so always confirm with the school, college or employer.</p></article>';
 }
-function career(p){
-  if(p.v===2)return career2(p);
-  var st=STATUS[p.status]||STATUS.varies;
-  var fits=S.filter(function(s){return p.streams[s.id].fit}),others=S.filter(function(s){return !p.streams[s.id].fit});
-  /* First CSEC subject line that is a simple list (the recommended line, else "Helpful subjects") */
-  var parts=null,partsFrom='';
-  p.fields.forEach(function(f){if(!parts&&(f[0]==='Forms 4–5 — recommended CSEC'||f[0]==='Helpful subjects')){parts=subjParts(f[1]);if(parts)partsFrom=f[0]}});
-  var facts='<aside class="facts" aria-label="Key facts"><h2>Key facts</h2><dl>'+
-    '<dt>Best CSEC stream</dt><dd>'+(fits.length?fits.map(streamLink).join(', '):'Any stream, with the subjects listed')+'</dd></dl>'+
-    (others.length&&fits.length?'<details class="others"><summary>Taking a different stream?</summary><ul>'+others.map(function(s){return '<li><b>'+esc(s.name)+'</b>: add '+esc(andList(p.streams[s.id].add))+'</li>'}).join('')+'</ul></details>':'')+
-    '<div class="actions"><a class="nv-btn" href="mentors.html">Talk to a mentor</a>'+
-    '<p class="quiet">Spot a mistake? <a href="'+FORM+'" target="_blank" rel="noopener">Send a correction</a></p></div></aside>';
-  var steps=STAGES.map(function(G){
-    var fs=p.fields.filter(function(f){return G.labels.indexOf(f[0])>-1}),ns=G.notes?p.notes:[];
-    if(!fs.length&&!ns.length)return '';
-    /* CSEC step: the subjects as a tick list, once (the "Most helpful" line repeats them) */
-    var ticks='';
-    if(G.k==='csec'&&parts){
-      var rest=fs.filter(function(f){return f[0]!==partsFrom&&!(partsFrom==='Forms 4–5 — recommended CSEC'&&f[0]==='Helpful subjects')});
-      /* Use the tick list when it is the main subject list; if a fuller sentence is also there, keep the text instead */
-      if(partsFrom==='Forms 4–5 — recommended CSEC'||!rest.length){
-        ticks='<ul class="ticks">'+parts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
-        fs=rest;
-      }
-    }
-    var body=ticks+fs.map(function(f){
-      var lab={'Helpful subjects':'Most helpful','Current development':'Recent update','Alternative route':'Another way in','Specialisation':'Specialising','Professional route':'Professional route','Employers':'Employers'}[f[0]]||'';
-      return '<p class="txt">'+(lab?'<span class="lab">'+esc(lab)+':</span> ':'')+(lab?f[1]:cap(f[1]))+'</p>'}).join('')
-      +ns.map(function(t){return '<p class="txt">'+cap(t)+'</p>'}).join('');
-    if(G.clamp&&body.replace(/<[^>]+>/g,'').length>260)body='<div class="more clamp"><div class="more-body">'+body+'</div><button type="button" class="more-btn">Show more</button></div>';
-    /* Form 6 is a choice, not a requirement: say so, and say it plainly when the guide calls CAPE optional */
-    var title=G.title;
-    if(G.optional&&/CAPE is optional/i.test(fs.map(function(f){return f[1]}).join(' '))){
-      title='CAPE is optional';
-      body=body.replace(/>CAPE is optional (for )/i,'>For ');
-    }
-    return '<li class="nv-step'+(G.goal?' goal':'')+(G.optional?' optional':'')+'"><p class="when">'+G.when+'</p><h3>'+title+'</h3>'+body+'</li>'}).join('');
-  var back=from&&sById[from]?'<button type="button" class="back" data-s="'+from+'">Back to '+esc(sById[from].name)+' stream</button>':'<a class="back" href="#find" data-find>Back to search</a>';
-  return '<article class="view profile">'+
-    '<header class="head">'+back+'<h2 class="nv-title">'+esc(p.name)+'</h2><p class="nv-summary"><span class="nv-status '+(p.status||'varies')+'">'+esc(st[0])+'.</span> '+esc(st[1])+'</p></header>'+
-    '<section class="nv-steps"><h2>How to get there</h2><ol>'+steps+'</ol></section>'+
-    facts+
-    '<p class="source">From the Next Step Guyana Career Pathways Guide, last checked '+esc(D.meta['Last verified']||'')+'. Entry rules change, so always confirm with the school, college or university.</p></article>';
-}
+function career(p){return career2(p)}
 function stream(s){
   var good=P.filter(function(p){return p.streams[s.id].fit}),more=P.filter(function(p){return !p.streams[s.id].fit});
   function groups(list,add){
@@ -213,7 +149,6 @@ function setMode(m){/* m: 'home' | 'find' | 'page' */
 function welcome(){return ''}
 var view=document.getElementById('view'),from='';
 view.addEventListener('click',function(e){
-  var b=e.target.closest('.more-btn');if(b){b.parentNode.classList.remove('clamp');return}
   var rt=e.target.closest('[data-retry]');if(rt){go(rt.getAttribute('data-retry'));return}
   var nb=e.target.closest('[data-now]');if(nb){here=nb.getAttribute('data-now');try{localStorage.setItem('ns-now',here)}catch(x){}var y=window.scrollY;view.innerHTML=career(byId[want]);window.scrollTo(0,y);return}
   var hb=e.target.closest('.cp-h');if(hb){var li=hb.parentNode,o=!li.classList.contains('open');
