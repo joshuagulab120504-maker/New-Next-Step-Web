@@ -3,7 +3,7 @@ id: career-dentex-dental-assistant-dental-technician
 format: 2
 checked: 23 December 2026
 onet: 31-9091.00
-csec: the Ministry currently lists a two-year Dentex route with four CSEC subjects including English, Mathematics and one accepted science, and a one-year Dental Assistant route with two subjects including English and an accepted science. Contractual obligations differ. Source: [Ministry of Health training opportunities](https://health.gov.gy/training-opportunities/).
+csec: the Ministry currently lists a two-year Dentex route with four CSEC subjects including English, Mathematics and one accepted science, and a one-year Dental Assistant route with two subjects including English and an accepted science. Contractual obligations differ.
 ---
 
 ## Dentex / Dental Assistant / Dental Technician ✅

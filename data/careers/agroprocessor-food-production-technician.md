@@ -3,7 +3,7 @@ id: career-agroprocessor-food-production-technician
 format: 2
 checked: 23 December 2026
 onet: 19-4013.00
-csec: Agricultural Science, Food and Nutrition, Chemistry, Mathematics, Principles of Accounts/Business and CVQ Agro-processing or Commercial Food Preparation are useful. School CVQ offerings have included agro-processing and commercial food preparation. Source: [Ministry of Education vocational pathways](https://education.gov.gy/en/index.php/media2/news-events/7312-vocational-education-deserves-equal-respect).
+csec: Agricultural Science, Food and Nutrition, Chemistry, Mathematics, Principles of Accounts/Business and CVQ Agro-processing or Commercial Food Preparation are useful. School CVQ offerings have included agro-processing and commercial food preparation.
 ---
 
 ## Agroprocessor / Food-Production Technician ✅
