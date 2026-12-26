@@ -113,26 +113,20 @@ p{margin:0}
 /* "What you can do here" on the home page: five links in a row on laptops,
    a divided list on phones. Thin rules, no boxes. */
 .feats-title{margin-bottom:28px}
-.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px}
-.feat{display:flex;flex-direction:column;gap:14px;height:100%;padding:22px 0 4px;border-top:2px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s}
-.feat-icon{color:var(--night);flex:none}
-.feat-text{display:flex;flex-direction:column;gap:6px}
-.feat-text b{font-family:var(--display);font-size:clamp(19px,1.75vw,22px);line-height:1.25;color:var(--night);text-wrap:balance}
-.feat-text b::after{content:" →"}
-.feat-go{display:none}
-.feat:hover{border-top-color:var(--gold)}
+/* "What we offer": white cards with the title, an arrow and one line on what it is */
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.feat{display:block;height:100%;padding:26px 24px 30px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(12,35,64,.06),0 4px 16px rgba(12,35,64,.07);color:var(--ink);text-decoration:none;transition:box-shadow .15s,transform .15s}
+.feat-text{display:flex;flex-direction:column;gap:12px}
+.feat-text b{font-family:var(--display);font-size:clamp(19px,1.6vw,21px);line-height:1.25;color:var(--night);text-wrap:balance}
+.feat-text b::after{content:"\00a0\2192";display:inline-block;transition:transform .15s}
+.feat-desc{font-size:16px;line-height:1.5;color:var(--slate)}
+.feat:hover{box-shadow:0 2px 4px rgba(12,35,64,.08),0 10px 28px rgba(12,35,64,.12);transform:translateY(-2px)}
 .feat:hover .feat-text b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
-.feat:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
-@media (max-width:1000px){.feats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}}
-@media (max-width:680px){
-  .feats{display:block;border-top:1px solid var(--line)}
-  .feat{flex-direction:row;align-items:center;gap:16px;padding:18px 2px;border-top:0;border-bottom:1px solid var(--line);-webkit-tap-highlight-color:transparent}
-  .feat-text{flex:1;gap:2px}
-  .feat-text b{font-size:20px}
-  .feat-text b::after{content:none}
-  .feat-go{display:block;flex:none;width:9px;height:9px;border-top:2px solid var(--slate);border-right:2px solid var(--slate);transform:rotate(45deg);margin-right:4px}
-  .feat:hover{border-top:0}
-}
+.feat:hover .feat-text b::after{transform:translateX(3px)}
+.feat:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.feat,.feat-text b::after{transition:none}.feat:hover{transform:none}}
+@media (max-width:1100px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.feats{grid-template-columns:1fr;gap:12px}.feat{padding:20px 20px 22px}.feat-text{gap:6px}.feat-text b{font-size:19px}.feat-desc{font-size:15px}}
 
 /* ---------- Links + large buttons ---------- */
 .link-more{font-weight:700;text-decoration:none;color:var(--night);border-bottom:2px solid var(--gold);padding-bottom:2px}
@@ -530,9 +524,9 @@ details.q .a p + p{margin-top:12px}
 
 
 /* Home: "What we offer" starts on the first screen, and the hero button scrolls to it */
-.section-offer{padding-top:40px;scroll-margin-top:84px}
-.feat-desc{font-size:16px;line-height:1.45;color:var(--slate);font-weight:400}
-@media (max-width:640px){.section-offer{padding-top:28px}.feat-desc{font-size:15px}}
+.section-offer{padding-top:48px;margin-top:28px;scroll-margin-top:84px}
+.section-offer + .section-tight-top{padding-top:80px}
+@media (max-width:640px){.section-offer{padding-top:28px}.section-offer + .section-tight-top{padding-top:56px}}
 @media (min-width:900px){
   .hero-card{height:clamp(440px,60vh,600px)}
 }
