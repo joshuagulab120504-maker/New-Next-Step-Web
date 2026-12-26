@@ -1,14 +1,39 @@
 ---
 id: career-policy-analyst-development-planner-monitoring-and-evaluation-professional
+format: 2
+checked: 23 December 2026
+onet: 19-3094.00
+csec: English A, Mathematics, Social Studies, Caribbean History, Geography, Information Technology and Physical Education or a modern language where relevant.
 ---
 
 ## Policy Analyst / Development Planner / Monitoring-and-Evaluation Professional 🟡
 
 **Buckets:** [Technology](#bucket-technology) · [Business & Entrepreneurship](#bucket-business-entrepreneurship) · [Public Service & Government](#bucket-public-service-government) · [Law & Humanities](#bucket-law-humanities)  
-**Forms 1–3:** Build communication, fitness where relevant, civic knowledge, teamwork, service and accurate record-keeping through supervised school or community activities.  
-**Forms 4–5 — recommended CSEC:** English A, Mathematics, Social Studies, Caribbean History, Geography, Information Technology and Physical Education or a modern language where relevant.  
-**Form 6 — recommended CAPE:** Communication Studies, Caribbean Studies, Law, Sociology, History, Geography, Economics, Information Technology or relevant sciences.  
+**What they do:** Research and analyse public policies and programmes, write reports, and track and evaluate whether development projects meet their goals.  
+**Where you'd work:** Government ministries, the Bureau of Statistics, NGOs, UN agencies and donor-funded projects.  
+**Expected pay:** Not confirmed yet.  
+**Years of study:** Not confirmed yet.
 
-**Guyana pathway:** relevant degrees include Economics, International Relations, Sociology, Public Management, Statistics, Environmental Studies, Social Work and related disciplines. Data analysis, report writing and field-research skills are essential. Recruitment is vacancy-specific; there is no single national licence. Sources: [UG Social Sciences](https://registry.uog.edu.gy/social-sciences), [UG offered programmes](https://www.turkeyenonline.uog.edu.gy/srms/student/prospective/about_applying/offeredprogs.php).
+### Forms 1–3
+**Reading, data and debating**
+Read the news, join debating, and practise simple surveys and charts.
 
-**First roles:** programme assistant, research assistant, monitoring assistant, policy-support officer and project officer.
+### Forms 4–5 · CSEC
+**English A, Maths, Social Studies, Economics**
+English A and Mathematics, plus Social Studies, Economics and Geography.
+
+### Form 6 · CAPE (common)
+**Economics, Sociology, Caribbean Studies**
+Helpful: Economics, Sociology, Caribbean Studies and Applied Mathematics.
+
+### After school · Training
+**Research and project experience**
+Volunteer or intern on surveys, research or community projects.
+
+### University (needed)
+**Social science or economics degree**
+A UG degree in economics, sociology, public management, statistics or international relations is usual. See the [UG prospectus](https://uog.edu.gy/undergraduate-and-postgraduate-prospectus).
+
+### First job
+**Research or monitoring assistant**
+First roles include research assistant, monitoring assistant and project officer. See the [NGO route](#career-ngo-international-organisation-professional).
