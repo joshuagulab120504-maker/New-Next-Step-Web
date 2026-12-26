@@ -228,6 +228,21 @@ window.NS = {
     return '<div class="pbar"><button class="pclose" type="button" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">' +
       '<path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>';
   },
+  /* While a pop-up is open, the page behind it must not scroll (phones scroll it otherwise) */
+  lockScroll: function () {
+    if (NS._lockY != null) return;
+    var y = window.scrollY, b = document.body.style;
+    NS._lockY = y;
+    document.documentElement.style.overflow = "hidden";
+    b.position = "fixed"; b.top = -y + "px"; b.left = "0"; b.right = "0"; b.width = "100%";
+  },
+  unlockScroll: function () {
+    if (NS._lockY == null) return;
+    var y = NS._lockY, h = document.documentElement.style, b = document.body.style;
+    NS._lockY = null;
+    h.overflow = ""; b.position = ""; b.top = ""; b.left = ""; b.right = ""; b.width = "";
+    h.scrollBehavior = "auto"; window.scrollTo(0, y); h.scrollBehavior = "";
+  },
   /* Profile dialog: call once per page, then NS.openProfile(mentor) */
   setupDialog: function () {
     if (document.getElementById("profile")) return;
@@ -237,6 +252,7 @@ window.NS = {
     d.setAttribute("aria-labelledby", "p-name");
     document.body.appendChild(d);
     d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("close", NS.unlockScroll);
   },
   openProfile: function (m) {
     NS.setupDialog();
@@ -268,7 +284,8 @@ window.NS = {
       e.preventDefault();
       NS.openMentorForm(m, form, embed);
     });
-    if (!d.open) d.showModal();
+    if (!d.open) { d.showModal(); NS.lockScroll(); }
+    d.scrollTop = 0;
   },
   /* Tally link (tally.so/r/ID?...) -> its embeddable version; other forms return "" and open in a new tab */
   formEmbed: function (form) {
@@ -413,7 +430,7 @@ window.NS = {
         if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
         if (Math.abs(dx) > 45) d._show(d._i + (dx < 0 ? 1 : -1));
       });
-      d.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
+      d.addEventListener("close", NS.unlockScroll);
     }
     var img = d.querySelector("img");
     d._show = function (i) {
@@ -426,7 +443,7 @@ window.NS = {
       d.querySelector(".lb-count").textContent = (d._i + 1) + " / " + photos.length;
     };
     d._show(start || 0);
-    if (typeof d.showModal === "function") { d.showModal(); document.documentElement.style.overflow = "hidden"; }
+    if (typeof d.showModal === "function") { d.showModal(); NS.lockScroll(); }
     else window.open(photos[start || 0].src + ".webp", "_blank");
   }
 };
