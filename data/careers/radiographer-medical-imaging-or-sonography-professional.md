@@ -3,7 +3,7 @@ id: career-radiographer-medical-imaging-or-sonography-professional
 format: 2
 checked: 23 December 2026
 onet: 29-2034.00
-csec: the Ministry's X-ray Technician route currently lists four CSEC subjects including English, Mathematics and an accepted science; UG also offers BSc Medical Imaging. Sources: [Ministry of Health training opportunities](https://health.gov.gy/training-opportunities/), [UG health-sciences programmes](https://registry.uog.edu.gy/health-sciences).
+csec: the Ministry's X-ray Technician route currently lists four CSEC subjects including English, Mathematics and an accepted science; UG also offers BSc Medical Imaging. Sources: Ministry of Health training opportunities, UG health-sciences programmes.
 ---
 
 ## Radiographer / Medical-Imaging or Sonography Professional ✅

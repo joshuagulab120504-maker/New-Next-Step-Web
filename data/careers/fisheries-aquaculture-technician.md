@@ -3,7 +3,7 @@ id: career-fisheries-aquaculture-technician
 format: 2
 checked: 23 December 2026
 onet: 19-4012.00
-csec: Biology, Agricultural Science, Geography, Chemistry and CVQ aquaculture/fish-processing opportunities are useful where offered. The Ministry of Education has introduced aquaculture into school vocational training. Source: [school aquaculture training](https://education.gov.gy/en/index.php/media2/external-news/5695-aquaculture-training-empowers-teachers-to-prepare-students-for-work-2).
+csec: Biology, Agricultural Science, Geography, Chemistry and CVQ aquaculture/fish-processing opportunities are useful where offered. The Ministry of Education has introduced aquaculture into school vocational training.
 ---
 
 ## Fisheries / Aquaculture Technician ✅

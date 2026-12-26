@@ -3,7 +3,7 @@ id: career-office-administration-customer-service-sales
 format: 2
 checked: 23 December 2026
 onet: 43-6014.00
-csec: English, Mathematics, EDPM/Information Technology and business subjects are useful. School CVQ occupational areas have included customer service, business administration and data administration. Source: [Ministry of Education school-TVET pathways](https://education.gov.gy/en/index.php/media2/external-news/5053-job-ready-technical-skills-for-all-secondary-students-in-the-future).
+csec: English, Mathematics, EDPM/Information Technology and business subjects are useful. School CVQ occupational areas have included customer service, business administration and data administration.
 ---
 
 ## Office Administration / Customer Service / Sales ✅
