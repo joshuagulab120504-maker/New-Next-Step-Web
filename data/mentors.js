@@ -435,7 +435,7 @@ window.MENTORS = [
   },
   {
     name: "Shaniah Cantebury",
-    school: "John Hopkins University, USA",
+    school: "Johns Hopkins University, USA",
     field: "",
     help: ["abroad", "jobs"],
     area: ["medicine"],
