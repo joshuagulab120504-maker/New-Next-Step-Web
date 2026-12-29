@@ -180,7 +180,7 @@ window.QUESTIONS = [
  {
   "id": "Q14",
   "help": "ug",
-  "area": "science",
+  "area": "medicine",
   "q": "Can I get into a UG science or engineering programme without CSEC Chemistry or Physics?",
   "a": "Often yes, but you may need to make up the missing subject first.\n\nFor its engineering programmes, UG's Faculty of Engineering and Technology runs an eight-week Pre-University Physics course for students who haven't met the Physics requirement (the 2026 course started in July and cost $25,000). Some programmes also let applicants sit a qualifying examination.\n\nThe rules differ by programme, so look up your exact programme's entry requirements in the prospectus, or ask UG admissions which bridging course applies to you.",
   "src": [
@@ -218,7 +218,7 @@ window.QUESTIONS = [
  {
   "id": "Q16",
   "help": "ug",
-  "area": "science",
+  "area": "medicine",
   "q": "I'm doing a BSc in Biology at UG and want to do medicine. Should I finish the degree or apply after second year?",
   "a": "Good news: UG's MBBS accepts students partway through a science degree. First-year passes count if you have at least a B in two courses or a GPA of 3.0, and second-year passes count with a B in two courses and a GPA of 3.0. A full science degree with a Credit is another route.\n\nSo you don't have to finish the BSc to apply, but strong grades are what matter. Applying early with a high GPA may save you time, while finishing gives you a degree to fall back on.\n\nFor specialties like neurology later on, a Medicine mentor can talk you through options here and abroad.",
   "src": [
@@ -514,7 +514,7 @@ window.QUESTIONS = [
  {
   "id": "Q38",
   "help": "career",
-  "area": "science",
+  "area": "medicine",
   "q": "What jobs can I get with just CSEC science subjects?",
   "a": "CSEC sciences can get you started in roles like laboratory or pharmacy assistant, nursing assistant or care work, agriculture and fisheries work, and as a trainee in many companies. Many of these come with on-the-job training.\n\nThey're also the entry ticket to training programmes at technical institutes and to many UG science and health programmes. Combine a first job with a course to keep moving up. Browse Navi's science and health careers to see which need only CSEC to start.",
   "src": [

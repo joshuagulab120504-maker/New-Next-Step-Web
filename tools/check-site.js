@@ -8,7 +8,7 @@
    It catches the mistakes that would quietly break a page:
    - a missing comma or bracket in any js/ or data/ file
    - an opportunity with a badly written date, type or link
-   - a mentor with a topic that isn't in TOPICS, or a missing photo
+   - a mentor with a topic or area that isn't in MENTOR_TOPICS / MENTOR_AREAS, or a missing photo
    - a page that points at a file that doesn't exist
    - the same file loaded with different ?v= tags on different pages
    - a sitemap entry for a page that doesn't exist
@@ -76,13 +76,14 @@ if (!broken.has("data/opportunities.js") && !isDate(W.OPPORTUNITIES_UPDATED)) {
 });
 
 /* 4. Mentors */
-const topics = W.TOPICS || [];
+const topicIds = (W.MENTOR_TOPICS || []).map((t) => t.id), areaIds = (W.MENTOR_AREAS || []).map((a) => a.id);
+if (!topicIds.length) fail("data/mentors.js", "MENTOR_TOPICS list at the bottom is missing");
 (W.MENTORS || []).forEach((m, i) => {
   const at = `mentor ${i + 1} ("${m.name || "no name"}")`;
   if (!m.name) fail("data/mentors.js", `${at}: needs a name`);
-  (m.topics || []).forEach((t) => {
-    if (!topics.includes(t)) fail("data/mentors.js", `${at}: topic "${t}" isn't in the TOPICS list at the bottom`);
-  });
+  if (!(m.help || []).length) fail("data/mentors.js", `${at}: needs at least one topic in help`);
+  (m.help || []).forEach((t) => { if (!topicIds.includes(t)) fail("data/mentors.js", `${at}: topic "${t}" isn't in MENTOR_TOPICS (${topicIds.join(", ")})`); });
+  (m.area || []).forEach((a) => { if (!areaIds.includes(a)) fail("data/mentors.js", `${at}: area "${a}" isn't in MENTOR_AREAS (${areaIds.join(", ")})`); });
   if (m.photo && !exists(m.photo)) fail("data/mentors.js", `${at}: photo "${m.photo}" isn't in the repo`);
 });
 

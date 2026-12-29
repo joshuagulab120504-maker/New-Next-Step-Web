@@ -1,33 +1,15 @@
 /* "Ask a question": pick a topic (and an area for some topics) -> mentors.html?help=..&area=..
    shows the matching mentors, shuffled, with a search of answered questions (data/questions.js). */
 (function () {
-  var HELP = [
-    { id: "subjects", t: "CSEC/CAPE subjects & exams", d: "Choosing subjects, study tips, dealing with results and resits" },
-    { id: "ug", t: "University in Guyana", d: "Entry requirements for UG and other local institutions" },
-    { id: "abroad", t: "Studying abroad & scholarships", d: "Applying to universities abroad and paying for it" },
-    { id: "career", t: "Choosing a career", d: "What can I do with my subjects? What jobs suit me?" },
-    { id: "jobs", t: "Jobs, CVs & internships", d: "First jobs, interviews and work experience" },
-    { id: "youth", t: "Youth programmes & leadership", d: "Competitions, volunteering and programmes" }
-  ];
-  var AREAS = [["medicine", "Medicine & health"], ["engineering", "Engineering & tech"], ["business", "Business"], ["law", "Law"],
-    ["science", "Science"], ["arts", "Arts & media"], ["trades", "Trades & TVET"]];
+  /* Topics and areas live in data/mentors.js, so every page uses the same list */
+  var HELP = (window.MENTOR_TOPICS || []).map(function (h) { return { id: h.id, t: h.label, d: h.desc }; });
+  var AREAS = (window.MENTOR_AREAS || []).map(function (a) { return [a.id, a.label]; });
 
-  /* Topic and area tags, worked out from each mentor's topics, school and field in data/mentors.js */
+  /* Each mentor's tags, as set in data/mentors.js (help: topic ids, area: area ids) */
   function tags(m) {
-    var t = m.topics || [], f = (m.field || "") + " " + (m.school || ""), help = {}, area = {};
-    if (t.indexOf("CSEC & CAPE") > -1) help.subjects = 1;
-    if (/University of Guyana|School of Agriculture|Carnegie/.test(m.school)) help.ug = 1;
-    if (t.indexOf("Study Abroad & Scholarships") > -1) help.abroad = 1;
-    if (t.indexOf("Careers & Skills") > -1) { help.career = 1; help.jobs = 1; }
-    if (t.indexOf("Youth Programs") > -1) help.youth = 1;
-    if (/Medicine/.test(m.field || "")) area.medicine = 1;
-    if (t.indexOf("Medicine & Science") > -1 && !area.medicine) area.science = 1;
-    if (/Biomedical/.test(f)) area.medicine = 1;
-    if (t.indexOf("Engineering & Tech") > -1) area.engineering = 1;
-    if (t.indexOf("Business & Economics") > -1) area.business = 1;
-    if (t.indexOf("Law & Humanities") > -1) area.law = 1;
-    if (/Catering|Hospitality/.test(f)) area.trades = 1;
-    if (Object.keys(area).length && !help.subjects) help.career = 1;
+    var help = {}, area = {};
+    (m.help || []).forEach(function (id) { help[id] = 1; });
+    (m.area || []).forEach(function (id) { area[id] = 1; });
     return { help: help, area: area };
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }

@@ -23,8 +23,8 @@ TOPICS = {
     "Youth programmes & leadership": "youth",
 }
 AREAS = {
-    "Any": "", "": "", "Medicine & health": "medicine", "Engineering & tech": "engineering",
-    "Business": "business", "Law": "law", "Science": "science", "Arts & media": "arts", "Trades & TVET": "trades",
+    "Any": "", "": "", "Medicine & science": "medicine", "Medicine & health": "medicine", "Science": "medicine", "Engineering & tech": "engineering",
+    "Business": "business", "Law": "law", "Arts & media": "arts", "Trades & TVET": "trades",
 }
 HIDDEN = {"not for the site"}
 
