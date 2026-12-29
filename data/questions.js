@@ -35,7 +35,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "How do I study effectively for CXC, and how do I answer essay questions well?",
-  "a": "A few habits make the biggest difference:\n\n• Study a little every day instead of cramming. 45 minutes of focused work beats 3 hours of rereading notes.\n• Test yourself. Close the book and write what you remember, then check. Past papers are the best practice there is.\n• Read CXC's subject reports. They say exactly where students lost marks each year.\n\nFor essays: read the question twice and underline the command word (describe, explain, discuss, evaluate). Plan for 2 minutes before you write. Make one clear point per paragraph and back it with an example. Check how many marks it's worth: that tells you how much to write.",
+  "a": "Honestly, the biggest change for most people is doing a little every day instead of cramming. Even 45 minutes of proper focus beats three hours of rereading your notes.\n\nTest yourself instead of just reading. Close the book, write down what you remember, then check. And do past papers, as many as you can. Also look up the CXC subject reports for your subjects. They tell you exactly where students lost marks each year, which is basically free inside information.\n\nFor essay questions, read the question twice and circle the command word (describe, explain, discuss, evaluate) because each one wants something different. Spend two minutes planning before you write. One point per paragraph, with an example to back it up. And look at the marks: a 4-mark question doesn't need a page.",
   "src": [
    {
     "t": "CXC subject reports",
@@ -48,7 +48,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "How can I get good grades in Form 1–3?",
-  "a": "The habits you build now carry you through CSEC.\n\n• Keep your notes organised and review them the same week, not just before tests.\n• Ask questions in class as soon as something doesn't make sense. Small gaps in Maths and English grow if you leave them.\n• Read for fun. It quietly improves your English, which helps in every subject.\n• Make a simple weekly timetable with time for homework, revision and rest.\n\nGood grades in lower school also help when your school decides streams in Form 3.",
+  "a": "The habits you build in lower school are the same ones that carry you through CSEC, so this is a good thing to be thinking about now.\n\nKeep your notes organised and go over them the same week, not the night before a test. If something doesn't make sense in class, ask right then. Small gaps in Maths and English get bigger if you leave them. Reading for fun helps more than people think, because it quietly improves your English and that shows up in every subject. And a simple weekly timetable (homework, revision, rest) keeps things from piling up.\n\nYour grades in Forms 1 to 3 also matter when your school decides streams in Form 3, so it's worth putting in the effort now.",
   "src": []
  },
  {
@@ -56,7 +56,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "Should I make a study schedule? Why is it so recommended?",
-  "a": "Yes. A schedule takes the daily \"what should I study?\" decision off your plate, so you actually start.\n\nIt also makes sure every subject gets time, not just your favourites, and it shows you early if you're falling behind.\n\nKeep it realistic: short sessions (30–50 minutes) with breaks, your hardest subject when you're freshest, and time for rest, chores and activities. A schedule you can stick to beats a perfect one you abandon after a week.",
+  "a": "Yes, it helps a lot. The main thing a schedule does is stop the daily \"what should I study?\" debate, so you actually start.\n\nIt also makes sure every subject gets time, not just the ones you like, and you'll notice early if you're falling behind.\n\nKeep it realistic though. Short sessions of 30 to 50 minutes with breaks, your hardest subject when you're most awake, and time for rest, chores and activities. A schedule you can actually stick to is better than a perfect one you drop after a week.",
   "src": []
  },
  {
@@ -64,7 +64,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "How do I balance studying, work, rest and extracurricular activities?",
-  "a": "You don't have to do everything every day.\n\nPlan your week, not just your day: block out school, activities and work first, then fit study into the gaps. Protect sleep: tired study isn't real study. Cut what doesn't matter to you (scrolling is usually the biggest time leak).\n\nActivities are worth keeping: universities and scholarships look for them. If you're overwhelmed, drop one thing rather than letting everything slip, and talk to a mentor about what to prioritise.",
+  "a": "You don't have to do everything every day, and trying to is how people burn out.\n\nPlan by the week. Put in school, activities and work first, then fit studying into the gaps. Don't cut sleep to study, because studying tired doesn't really stick. And be honest about where time goes. For most of us it's the phone.\n\nKeep your activities if you can. Universities and scholarships look for them. If it's all too much, drop one thing on purpose instead of letting everything slip, and talk to a mentor about what to prioritise.",
   "src": []
  },
  {
@@ -72,7 +72,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "Can I write CXC early, for example in Grade 8?",
-  "a": "Some schools let strong students sit a CSEC subject or two early, but it's your school's decision, and it depends on whether you've covered the syllabus and can do the SBA.\n\nTalk to your teacher or principal first. Ask which subject they'd recommend (often one you're very strong in) and whether you'd be entered by the school or need to register another way.\n\nWriting early is only worth it if you can get a high grade. A strong grade a year later is better than a weak one now.",
+  "a": "Some schools do let strong students write one or two CSEC subjects early, but it's your school's call. It depends on whether you've covered the syllabus and can do the SBA.\n\nTalk to your teacher or principal first. Ask which subject they'd suggest (usually one you're really strong in) and whether the school would enter you or you'd need to register another way.\n\nOnly do it if you can get a high grade, though. A strong grade a year later is worth more than a weak one now.",
   "src": []
  },
  {
@@ -80,7 +80,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "Should I go back for CAPE, or go straight to UG or work?",
-  "a": "There's no single right answer. It depends on where you want to go.\n\nCAPE is usually worth it if you want to study abroad, compete for scholarships, or enter competitive programmes (UG Medicine, for example, accepts CAPE passes as one entry route).\n\nGoing straight to UG can make sense if your programme accepts CSEC passes and you're sure of your field: many UG degrees ask for five CSEC passes including English.\n\nWorking or training first is fine too. Many students do a technical course, work, then study later.\n\nTell a mentor your goal and results, and they'll help you weigh it up.",
+  "a": "There isn't one right answer here. It really depends on where you want to end up.\n\nCAPE is usually worth it if you want to study abroad, go for scholarships, or get into competitive programmes. UG Medicine, for example, accepts CAPE passes as one of its entry routes.\n\nGoing straight to UG makes sense if your programme accepts CSEC and you're sure about your field. A lot of UG degrees ask for five CSEC passes including English.\n\nWorking or training first is fine too. Plenty of people do a technical course, work for a while, then study later.\n\nIf you tell a mentor what you're aiming for and what your results look like, they can help you weigh it up.",
   "src": [
    {
     "t": "UG general entry requirements",
@@ -97,7 +97,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "My CSEC results weren't what I expected. Should I rewrite, and what are my options?",
-  "a": "First: one set of results doesn't decide your future. Lots of successful people rewrote subjects.\n\n1. Work out what you actually need. Which subjects and grades does your next step (CAPE, UG, a job, training) require?\n2. If a key subject like Maths or English is missing, plan to rewrite it, and start revising early with past papers.\n3. Look at other routes too. UG lets students with Grades IV and V do a certificate programme first to become eligible for a bachelor's degree, and there's also a UG Entrance Examination.\n\nA mentor can help you make a plan for your exact results.",
+  "a": "First thing: one set of results doesn't decide your future. Lots of people who are doing well now had to rewrite subjects.\n\nStart by working out what you actually need. What subjects and grades does your next step ask for, whether that's CAPE, UG, a job or training? If you're missing something important like Maths or English, plan to rewrite it and start revising early with past papers.\n\nThere are other routes too. UG lets students with Grades IV and V do a certificate programme first to qualify for a bachelor's degree, and there's also the UG Entrance Examination.\n\nSend a mentor your results and they can help you make a plan.",
   "src": [
    {
     "t": "UG general entry requirements",
@@ -110,7 +110,7 @@ window.QUESTIONS = [
   "help": "subjects",
   "area": "",
   "q": "Which CAPE subjects should I take for my career (e.g. computer science, law, medicine)?",
-  "a": "Start from where you want to end up, then work backwards.\n\n• Medicine: UG's MBBS accepts three or more CAPE passes from Physics, Chemistry, Biology or Maths, with at least Grade III in two. Biology and Chemistry are the usual core.\n• Computer science: Pure Maths plus Computer Science is a strong combination.\n• Law: Law, plus subjects you're strong in that build reading and writing, like Literatures in English, History or Sociology.\n\nAlways check the exact requirements of the university and programme you're aiming for, because they differ. Each Navi career page lists the CAPE subjects that help.",
+  "a": "Start from the career you want and work backwards from there.\n\nFor Medicine, UG's MBBS accepts three or more CAPE passes from Physics, Chemistry, Biology or Maths, with at least Grade III in two of them. Most people go with Biology and Chemistry as the core.\n\nFor Computer Science, Pure Maths plus Computer Science is a strong combination.\n\nFor Law, take Law, plus subjects you do well in that build reading and writing, like Literatures in English, History or Sociology.\n\nRequirements change from one university to the next, so always check the exact programme you're aiming for. Each career page in Navi lists the CAPE subjects that help.",
   "src": [
    {
     "t": "UG School of Medicine entry",
@@ -127,7 +127,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "",
   "q": "How do I apply to the University of Guyana, and when?",
-  "a": "UG takes applications online, usually in the first half of the year. For 2026/2027, applications ran from 30 March to 9 May, with a second phase for selected programmes from 8 July to 17 August.\n\nIf you're waiting on CSEC or CAPE results, apply anyway: UG asks students awaiting results to apply pending their results.\n\nSteps: choose your programme in the prospectus, check its entry requirements, then apply online at uog.edu.gy/apply. Keep your certificates or result slips and ID ready.",
+  "a": "UG takes applications online, usually in the first half of the year. For 2026/2027 they ran from 30 March to 9 May, then there was a second phase for some programmes from 8 July to 17 August.\n\nIf you're still waiting on CSEC or CAPE results, apply anyway. UG asks students in that position to apply pending their results.\n\nPick your programme in the prospectus, check its entry requirements, then apply online at uog.edu.gy/apply. Have your certificates or result slips and ID ready.",
   "src": [
    {
     "t": "UG applications 2026/2027",
@@ -144,7 +144,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "",
   "q": "What do I need to get into UG?",
-  "a": "For most bachelor's degrees, UG asks for at least five CSEC passes (Grades I–III), including English Language, plus any subjects your major needs, and Mathematics for many programmes. You must be at least 16 in the year you start.\n\nIf you don't meet that yet:\n• Students with Grades IV and V can do a UG certificate programme first to become eligible for a bachelor's degree.\n• There's a UG Entrance Examination (UGEE) for some applicants, including mature applicants.\n\nEach programme has its own extra requirements, so always check it in the prospectus.",
+  "a": "For most bachelor's degrees, UG wants at least five CSEC passes (Grades I to III), including English Language, plus whatever subjects your major needs. Many programmes also want Maths. You have to be at least 16 in the year you start.\n\nIf you're not there yet, you still have options. Students with Grades IV and V can do a UG certificate programme first to qualify for a bachelor's. There's also the UG Entrance Examination (UGEE) for some applicants, including mature students.\n\nEvery programme has its own extra requirements, so check yours in the prospectus.",
   "src": [
    {
     "t": "UG general entry requirements",
@@ -161,7 +161,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "medicine",
   "q": "What subjects and grades do I need for Medicine (MBBS) at UG?",
-  "a": "UG's School of Medicine lists several routes in. The main ones:\n\n• CAPE: three or more passes from Physics, Chemistry, Biology or Mathematics, with at least Grade III in two.\n• A science degree, such as a BSc in Biology, with at least a Credit.\n• First- or second-year passes in a science degree, with at least a B in two courses or a GPA of 3.0.\n• Certain health sciences diplomas or associate degrees, or a BSc in Nursing.\n\nMeeting the requirements makes you eligible, but places are competitive, so strong grades matter. UG also launched a regional pre-medical programme in 2026 to prepare more students.",
+  "a": "UG's School of Medicine has a few ways in. The main ones:\n\n• CAPE: three or more passes from Physics, Chemistry, Biology or Maths, with at least Grade III in two.\n• A science degree, like a BSc in Biology, with at least a Credit.\n• First- or second-year passes in a science degree, with at least a B in two courses or a GPA of 3.0.\n• Some health sciences diplomas or associate degrees, or a BSc in Nursing.\n\nMeeting the requirements makes you eligible, but it doesn't guarantee a place. A lot more people apply than there are spaces, so strong grades really matter. UG also started a pre-medical programme across all regions in 2026 to help prepare more students.",
   "src": [
    {
     "t": "UG School of Medicine entry",
@@ -182,7 +182,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "medicine",
   "q": "Can I get into a UG science or engineering programme without CSEC Chemistry or Physics?",
-  "a": "Often yes, but you may need to make up the missing subject first.\n\nFor its engineering programmes, UG's Faculty of Engineering and Technology runs an eight-week Pre-University Physics course for students who haven't met the Physics requirement (the 2026 course started in July and cost $25,000). Some programmes also let applicants sit a qualifying examination.\n\nThe rules differ by programme, so look up your exact programme's entry requirements in the prospectus, or ask UG admissions which bridging course applies to you.",
+  "a": "Often yes, but you'll probably need to make up the missing subject first.\n\nFor engineering, UG's Faculty of Engineering and Technology runs an eight-week Pre-University Physics course for students who don't have the Physics requirement. The 2026 one started in July and cost $25,000. Some programmes also let you sit a qualifying exam instead.\n\nIt's different for each programme, so look up yours in the prospectus or ask UG admissions which bridging course applies to you.",
   "src": [
    {
     "t": "UG Pre-University Physics 2026",
@@ -199,7 +199,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "engineering",
   "q": "Can I get into UG with craft or technical certificates, for example to study petroleum engineering?",
-  "a": "It's possible for some programmes. UG admits some mature applicants (21 or older) with relevant qualifications and experience who pass the UG Entrance Examination (UGEE), and its engineering technology programmes have used this route for people with technical qualifications.\n\nPetroleum engineering at UG started as a two-year Associate of Science that leads on to the bachelor's. Check its exact entry requirements in the prospectus. If you're under 21, you'll usually need the standard CSEC passes, including Maths and a science, or a UG certificate programme first.",
+  "a": "For some programmes, yes. UG takes some mature applicants (21 or older) who have relevant qualifications and experience and pass the UG Entrance Examination (UGEE). Its engineering technology programmes have used that route for people with technical qualifications.\n\nPetroleum engineering at UG started as a two-year Associate of Science that leads into the bachelor's, so check its exact entry requirements in the prospectus. If you're under 21, you'll usually need the normal CSEC passes, including Maths and a science, or a UG certificate programme first.",
   "src": [
    {
     "t": "UG general entry requirements",
@@ -220,7 +220,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "medicine",
   "q": "I'm doing a BSc in Biology at UG and want to do medicine. Should I finish the degree or apply after second year?",
-  "a": "Good news: UG's MBBS accepts students partway through a science degree. First-year passes count if you have at least a B in two courses or a GPA of 3.0, and second-year passes count with a B in two courses and a GPA of 3.0. A full science degree with a Credit is another route.\n\nSo you don't have to finish the BSc to apply, but strong grades are what matter. Applying early with a high GPA may save you time, while finishing gives you a degree to fall back on.\n\nFor specialties like neurology later on, a Medicine mentor can talk you through options here and abroad.",
+  "a": "You actually don't have to finish the BSc. UG's MBBS takes students partway through a science degree. First-year passes count if you have at least a B in two courses or a GPA of 3.0. Second-year passes count with a B in two courses and a GPA of 3.0. A full science degree with a Credit is another way in.\n\nSo it comes down to your grades. Applying early with a high GPA could save you time, while finishing the degree gives you something to fall back on if you don't get in.\n\nIf you're thinking about a specialty like neurology later, talk to one of our Medicine mentors about the options here and abroad.",
   "src": [
    {
     "t": "UG School of Medicine entry",
@@ -233,7 +233,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "business",
   "q": "If I get a CAPE Associate Degree in business, can I use it to go straight to a master's?",
-  "a": "Usually not. Almost all master's programmes ask for a bachelor's degree first.\n\nThe CXC Associate Degree (awarded for ten CAPE units, including Caribbean Studies and Communication Studies) is still valuable: some universities give credits for it. Under agreements CXC signed around 2010, for example, Monroe College accepts up to 21 credits and Oglethorpe University 28, about a year of study. That can shorten your bachelor's.\n\nThese agreements can change, so check how your chosen university treats it before you apply.",
+  "a": "Usually not. Pretty much every master's programme wants a bachelor's degree first.\n\nThe CXC Associate Degree (ten CAPE units, including Caribbean Studies and Communication Studies) is still worth having, because some universities give you credits for it. Under agreements CXC signed around 2010, Monroe College accepts up to 21 credits and Oglethorpe University 28, which is about a year of study. That can make your bachelor's shorter.\n\nThese agreements can change, so check how your university treats it before you apply.",
   "src": [
    {
     "t": "CXC: CAPE and the Associate Degree",
@@ -250,7 +250,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "",
   "q": "What's the difference between a certificate, a diploma, an associate degree and a bachelor's degree?",
-  "a": "They're steps of different lengths:\n\n• Certificate: the shortest, often a year or less, focused on one skill or area.\n• Diploma: usually one to two years, more in-depth and practical.\n• Associate degree: about two years, and often counts as the first half of a bachelor's.\n• Bachelor's degree: usually three to four years. Most professional careers and master's programmes ask for one.\n\nAt UG, some programmes build on each other. Petroleum engineering, for example, starts with an associate degree, then the bachelor's.",
+  "a": "Think of them as steps of different lengths.\n\nA certificate is the shortest, usually a year or less, focused on one skill or area. A diploma is normally one to two years and goes deeper, often more hands-on. An associate degree is about two years and often counts as the first half of a bachelor's. A bachelor's degree is usually three to four years, and it's what most professional careers and master's programmes ask for.\n\nAt UG some of these build on each other. Petroleum engineering, for example, starts with an associate degree and then moves into the bachelor's.",
   "src": [
    {
     "t": "UG Petroleum Engineering (example)",
@@ -263,7 +263,7 @@ window.QUESTIONS = [
   "help": "ug",
   "area": "business",
   "q": "What careers can I do with an economics degree from UG?",
-  "a": "Economics opens a lot of doors: banking and finance, government ministries and the Bank of Guyana, planning and policy roles, data analysis, insurance, consulting, NGOs and international organisations, and business management. It's also a strong base for law, an MBA or a master's in economics.\n\nWith Guyana's economy growing fast, analytical and data skills are especially useful. Learn Excel well and take any statistics or data courses you can.\n\nSee Navi's economics page for the route, and ask one of our Business mentors about their path.",
+  "a": "More than people expect. Economics graduates end up in banking and finance, government ministries and the Bank of Guyana, planning and policy, data analysis, insurance, consulting, NGOs and international organisations, and business management. It's also a good base if you later want to do law, an MBA or a master's.\n\nWith how fast Guyana's economy is growing, data skills are a big plus. Get really good at Excel and take any statistics or data courses you can.\n\nNavi's economics page shows the route, and our Business mentors are happy to tell you how they got where they are.",
   "src": [
    {
     "t": "Navi: Economics & supply chain",
@@ -276,7 +276,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "Apart from grades, how do you actually get a scholarship? Is it offered, or do you apply?",
-  "a": "Almost always, you apply. Very few scholarships are just handed out.\n\nMost look at more than grades: leadership, community service, activities, a strong essay or personal statement, recommendation letters and sometimes an interview. Some are based on financial need.\n\nWhat to do:\n1. Make a list of scholarships with their deadlines. Check our Opportunities page often.\n2. Build your profile now: clubs, volunteering, competitions, leadership.\n3. Start essays early and ask a mentor to read them.\n4. Ask teachers for recommendation letters well before deadlines.",
+  "a": "Almost always, you apply. Very few scholarships just get handed to you.\n\nGrades matter, but most scholarships look at more than that: leadership, community service, activities, your essay, recommendation letters, and sometimes an interview. Some are based on financial need.\n\nStart a list of scholarships and their deadlines, and check our Opportunities page often. Build up your clubs, volunteering, competitions and leadership now, not the month before you apply. Start essays early and get a mentor to read them. And ask teachers for recommendation letters well before the deadline. They'll write better ones if they're not rushed.",
   "src": [
    {
     "t": "Next Step: Opportunities",
@@ -289,7 +289,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "Where can I find scholarship opportunities?",
-  "a": "• Our Opportunities page lists current scholarships and programmes with deadlines.\n• GOAL (Guyana Online Academy of Learning) gives government scholarships for online certificate to PhD programmes. Over 14,000 were awarded for 2026, and the portal reopens each year.\n• Government scholarships through the Ministry of Public Service.\n• University websites. Many universities abroad have their own scholarships and aid.\n• Companies and embassies, which often announce awards in the news.\n\nJoin our WhatsApp channel to hear about new ones first.",
+  "a": "A few good places to look:\n\n• Our Opportunities page, which lists current scholarships and programmes with their deadlines.\n• GOAL (Guyana Online Academy of Learning), which gives government scholarships for online programmes from certificates up to PhDs. Over 14,000 were awarded for 2026, and it opens again each year.\n• Government scholarships through the Ministry of Public Service.\n• University websites. A lot of universities abroad have their own scholarships and aid.\n• Companies and embassies, which usually announce awards in the news.",
   "src": [
    {
     "t": "Next Step: Opportunities",
@@ -306,7 +306,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "What are GOAL scholarships and how do I apply?",
-  "a": "GOAL (Guyana Online Academy of Learning) is a Government of Guyana programme of fully funded online scholarships, from certificates to master's and PhD programmes, with partner universities.\n\n• 14,064 people were awarded GOAL scholarships for 2026, with 28 partner institutions.\n• You can apply for up to three programmes but receive only one, and you can hold only one scholarship at a time.\n• Scholarships come with a contractual obligation, so read the terms.\n\nApplications open online each year: watch for the call and apply early.",
+  "a": "GOAL (Guyana Online Academy of Learning) is a Government of Guyana programme that gives fully funded online scholarships, from certificates all the way to master's and PhDs, with partner universities.\n\nFor 2026, 14,064 people got GOAL scholarships, across 28 partner institutions. You can apply for up to three programmes but you'll only get one, and you can only hold one scholarship at a time. The scholarships come with a contractual obligation, so read the terms properly before you accept.\n\nApplications open online every year. Keep an eye out for the call and apply early.",
   "src": [
    {
     "t": "GOAL scholarships 2026",
@@ -323,7 +323,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "How do I plan a path to studying abroad if I know nothing about it yet? What's the timeline?",
-  "a": "Start about 18 months before you want to begin university.\n\n• 18–12 months before: choose countries and shortlist universities. Check entry requirements, costs and aid for international students. Plan any tests (like the SAT for some US schools).\n• 12–9 months: take tests, ask for recommendation letters, start essays.\n• 9–6 months: submit applications and financial aid forms (US deadlines are often November to January).\n• 6–0 months: compare offers, then apply for your visa or study permit.\n\nOur Study abroad mentors have done this recently. Message one to help you plan.",
+  "a": "Ideally you want to give yourself about 18 months before you want to start university.\n\nAround 18 to 12 months before, pick countries and make a shortlist. Check entry requirements, costs and aid for international students, and plan any tests you need (some US schools want the SAT).\n\nAt 12 to 9 months, take your tests, ask teachers for recommendation letters and start your essays.\n\nAt 9 to 6 months, send your applications and financial aid forms. US deadlines are often November to January.\n\nIn the last six months, compare your offers and then apply for your visa or study permit.\n\nSeveral of our Study abroad mentors did this recently, so message one and they can help you plan it out.",
   "src": []
  },
  {
@@ -331,7 +331,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "How do I choose a university abroad and apply for financial aid?",
-  "a": "Choose on four things: the programme, the total cost (tuition plus living), how much aid they give international students, and whether you'd be happy there.\n\nFor the US, many universities ask international students for the CSS Profile to apply for aid, plus their own forms. A small group, including Harvard, Yale, Princeton, MIT, Amherst, Dartmouth and Bowdoin, say they admit international students without looking at ability to pay and meet full demonstrated need, but these policies change, so check each school's aid page.\n\nApply to a mix of schools: a few reach, some match and some safer choices with good aid.",
+  "a": "Look at four things: the programme, the total cost (tuition plus living), how much aid they give international students, and whether you'd actually be happy there.\n\nFor the US, a lot of universities ask international students to fill out the CSS Profile for aid, plus their own forms. A small group, including Harvard, Yale, Princeton, MIT, Amherst, Dartmouth and Bowdoin, say they admit international students without looking at whether they can pay, and meet full demonstrated need. These policies change though, so check each school's aid page.\n\nApply to a mix: a few reach schools, some matches, and some safer options that give good aid.",
   "src": []
  },
  {
@@ -339,7 +339,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "Which US scholarships are open to students who can't get US government financial aid?",
-  "a": "As a Guyanese student you can't get US federal aid (that's for US citizens and residents), but you can still get help from the universities themselves.\n\n• Some universities give need-based aid to international students, and a few meet full need.\n• Many give merit scholarships based on your grades and profile.\n• Some private and international scholarships are open to Caribbean students.\n\nLook for \"financial aid for international students\" on each university's site, and ask one of our Study abroad mentors which schools gave them the best aid.",
+  "a": "As a Guyanese student you can't get US federal aid (that's only for US citizens and residents), but the universities themselves can still help you.\n\nSome give need-based aid to international students, and a few meet full need. Many give merit scholarships based on your grades and profile. There are also some private and international scholarships open to Caribbean students.\n\nSearch \"financial aid for international students\" on each university's site. And ask one of our Study abroad mentors which schools gave them the best aid. That's often the fastest way to find out.",
   "src": []
  },
  {
@@ -347,7 +347,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "What does it take to study in Canada, including money and a study permit?",
-  "a": "You need an acceptance letter from a Canadian university or college, then a study permit.\n\nFor the permit, you must show you can pay your first year's tuition plus living costs. From 1 September 2026, the living-cost minimum for a single student outside Quebec is CAD 23,448, on top of tuition and travel. Proof can include bank statements or a scholarship.\n\nIf money is tight, look for universities with entrance scholarships and bursaries for international students, and apply early. Our mentors in Canada can share what worked for them.",
+  "a": "First you need an acceptance letter from a Canadian university or college. Then you apply for a study permit.\n\nFor the permit you have to show you can pay your first year's tuition plus living costs. From 1 September 2026, the minimum for living costs for one student outside Quebec is CAD 23,448, and that's on top of tuition and travel. You can prove it with things like bank statements or a scholarship.\n\nIf money's tight, look for universities with entrance scholarships and bursaries for international students, and apply early. Our mentors in Canada can tell you what worked for them.",
   "src": [
    {
     "t": "IRCC: proof of financial support",
@@ -360,7 +360,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "Is applying early action or early decision better than regular decision?",
-  "a": "• Early decision (ED) is binding: if you're accepted, you must go and withdraw your other applications. Only use it for your clear first choice, and only if the aid offer will work for your family.\n• Early action (EA) is not binding: you hear back early but can still compare offers.\n• Regular decision gives you the most time and lets you compare every offer.\n\nApplying early can help at some schools, but because ED is binding it's risky if you need to compare financial aid. Many international students choose EA or regular decision for that reason.",
+  "a": "Quick breakdown:\n\n• Early decision (ED) is binding. If you get in, you have to go and pull your other applications. Only use it for your clear first choice, and only if the aid they offer will actually work for your family.\n• Early action (EA) isn't binding. You hear back early but can still compare offers.\n• Regular decision gives you the most time and lets you compare everything.\n\nApplying early can help at some schools, but because ED locks you in, it's risky if you need to compare financial aid. That's why a lot of international students go with EA or regular decision.",
   "src": []
  },
  {
@@ -368,7 +368,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "Can a student with many CSEC subjects and a good SAT score get into an Ivy League university?",
-  "a": "Those definitely help, but they're not enough on their own. Ivy League schools admit a small share of applicants, and most applicants have top grades.\n\nWhat makes the difference: strong CAPE results if you take them, essays that show who you are, real involvement and leadership in a few activities, and great recommendation letters. More subjects aren't better than excellent grades in the ones that matter.\n\nApply to a balanced list, not only Ivies. Several of our mentors are at top US universities, so ask them what made their applications stand out.",
+  "a": "They definitely help, but they're not enough by themselves. Ivy League schools only take a small share of applicants, and most of the people applying already have top grades.\n\nWhat makes the difference is strong CAPE results if you take them, essays that actually show who you are, real involvement and leadership in a few activities, and great recommendation letters. More subjects isn't better than excellent grades in the ones that matter.\n\nApply to a balanced list, not only Ivies. Several of our mentors are at top US universities, so ask them what made their applications stand out.",
   "src": []
  },
  {
@@ -376,7 +376,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "",
   "q": "What is it like to study abroad, and how do you adjust?",
-  "a": "It's exciting and challenging at the same time. Most students say the first few months are the hardest: new weather, food, ways of teaching and being far from family.\n\nWhat helps: join a Caribbean or international student group, use your university's support services early, keep a routine, stay in touch with home, and ask for help with classes as soon as you need it.\n\nMost students settle in by the second semester. Our mentors abroad are happy to tell you what it's really like where they are.",
+  "a": "Exciting and hard at the same time. Most students say the first few months are the toughest: different weather, different food, a different way of teaching, and being far from family.\n\nWhat helps is finding your people early (Caribbean or international student groups are great for this), using your university's support services before things get bad, keeping some kind of routine, staying in touch with home, and asking for help with classes as soon as you need it.\n\nMost people feel settled by the second semester. Our mentors abroad are happy to tell you what it's really like where they are.",
   "src": []
  },
  {
@@ -384,7 +384,7 @@ window.QUESTIONS = [
   "help": "abroad",
   "area": "medicine",
   "q": "For medicine abroad, should I do an MBBS straight away or a science degree first and then medical school?",
-  "a": "It depends on the country.\n\n• In the Caribbean and the UK (and at UG), medicine is usually an MBBS you start straight after school or CAPE, which is faster.\n• In the US, you first do a four-year bachelor's degree (often in a science), then four years of medical school (MD). It's longer and expensive, and few US medical schools admit international students.\n\nThink about where you want to practise, the cost and how long you can study. If you plan to work in Guyana, check how your degree will be recognised.",
+  "a": "It depends on the country.\n\nIn the Caribbean and the UK (and at UG), medicine is usually an MBBS that you start straight after school or CAPE, so it's faster.\n\nIn the US, you do a four-year bachelor's first (often in a science), then four years of medical school for the MD. It's longer and expensive, and not many US medical schools take international students.\n\nThink about where you want to practise, how much it'll cost and how long you can study for. If you plan to work in Guyana, check how your degree will be recognised here.",
   "src": [
    {
     "t": "Navi: Medical Doctor",
@@ -397,7 +397,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "",
   "q": "I don't know what career I want. Where do I start?",
-  "a": "That's one of the most common questions we get, and it's okay not to know yet.\n\n1. List what you enjoy, what you're good at, and what matters to you (helping people, money, creativity, being outdoors).\n2. Explore careers that match in Navi. Each page shows the path from school to your first job in Guyana.\n3. Talk to people who do those jobs. Our mentors cover many fields.\n4. Try things: volunteering, holiday jobs and youth programmes show you what you like.\n\nYour first choice doesn't have to be forever. Many people change paths.",
+  "a": "This is one of the questions we get most, and it's completely okay not to know yet.\n\nStart by writing down what you enjoy, what you're good at and what matters to you, like helping people, money, being creative or working outdoors. Then look up careers that fit in Navi. Each page shows the route from school to your first job in Guyana.\n\nAfter that, talk to people who actually do those jobs. Our mentors cover a lot of fields. And try things: volunteering, holiday jobs and youth programmes show you what you like and what you don't.\n\nYour first choice doesn't have to be forever. Lots of people change paths.",
   "src": [
    {
     "t": "Navi: explore careers",
@@ -410,7 +410,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "engineering",
   "q": "What is the best-paying engineering field?",
-  "a": "Pay depends on the company, your experience and where you work, and Guyana doesn't publish official pay figures by engineering field, so we can't give you a reliable number.\n\nWhat we can say: Guyana's oil and gas, construction and infrastructure growth means strong demand for petroleum, civil, mechanical and electrical engineers. Pick the field you'll enjoy and be good at. That's what leads to the best opportunities.\n\nNavi has a page for each engineering path, and our Engineering mentors can share what they've seen.",
+  "a": "Honestly, it depends on the company, your experience and where you work. Guyana doesn't publish official pay figures by engineering field, so we can't give you a reliable number.\n\nWhat we can say is that with oil and gas, construction and infrastructure growing, there's strong demand for petroleum, civil, mechanical and electrical engineers. Pick the field you'll enjoy and be good at. That's what leads to the best opportunities in the long run.\n\nNavi has a page for each engineering path, and our Engineering mentors can tell you what they've seen.",
   "src": [
    {
     "t": "Navi: Civil, Mechanical & Electrical Engineer",
@@ -427,7 +427,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "engineering",
   "q": "Can I work and still pursue an engineering career?",
-  "a": "Yes. Many students do. UG offers some programmes in the evening, online or blended, and some engineering technology programmes are built for people with technical experience.\n\nWorking in a related job, even as an assistant or technician, also builds experience that employers value. Talk to your employer about study leave or support, and plan a lighter course load if you're working full-time.",
+  "a": "Yes, plenty of people do. UG offers some programmes in the evening, online or blended, and some of its engineering technology programmes are built for people who already have technical experience.\n\nWorking in a related job, even as an assistant or technician, also gives you experience employers value. Ask your employer about study leave or support, and take a lighter course load if you're working full-time.",
   "src": [
    {
     "t": "UG prospectus 2026/2027",
@@ -440,7 +440,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "",
   "q": "How do I become a pilot, and are there scholarships for flight training?",
-  "a": "In Guyana, you train at a flight school approved by the Guyana Civil Aviation Authority (GCAA), such as the Air Services Limited school at Ogle. You work through a private pilot licence, an instrument rating and then a commercial licence, which takes about 16 to 22 months.\n\nThe GCAA sets a minimum age of 16 for a student pilot licence and 18 for a private licence. Strong Maths, Physics and English help with the theory.\n\nFlight training is expensive. Ask flight schools about payment plans, and watch our Opportunities page for aviation scholarships. Navi's Pilot page has the full route.",
+  "a": "In Guyana you train at a flight school approved by the Guyana Civil Aviation Authority (GCAA), like the Air Services Limited school at Ogle. You go from a private pilot licence to an instrument rating and then a commercial licence, which takes about 16 to 22 months.\n\nThe GCAA's minimum age is 16 for a student pilot licence and 18 for a private licence. Being strong in Maths, Physics and English helps a lot with the theory.\n\nFlight training is expensive, so ask the flight schools about payment plans and keep an eye on our Opportunities page for aviation scholarships. Navi's Pilot page has the full route.",
   "src": [
    {
     "t": "Navi: Pilot",
@@ -461,7 +461,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "",
   "q": "How do I become a ship captain or marine engineer?",
-  "a": "Ship officers start as cadets and work up through sea time and higher licences.\n\nIn Guyana, the AA Maritime and Offshore Training Institute (AAMOTI), working with GOAL, offers a three-year cadet officer programme accredited by Guyana's Maritime Administration Department (MARAD). Companies have also funded full scholarships for marine cadets.\n\nMaths, Physics and English are the key subjects. Navi's ship's officer page shows the full route.",
+  "a": "Ship officers start out as cadets and work their way up through time at sea and higher licences.\n\nIn Guyana, the AA Maritime and Offshore Training Institute (AAMOTI) runs a three-year cadet officer programme with GOAL. It's accredited by Guyana's Maritime Administration Department (MARAD). Companies have also paid for full scholarships for marine cadets.\n\nMaths, Physics and English are the key subjects. Navi's ship's officer page shows the full route.",
   "src": [
    {
     "t": "Navi: Ship's Officer",
@@ -478,7 +478,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "",
   "q": "I was in the Arts stream with only one science. Can I still do engineering or dentistry?",
-  "a": "Yes, but you'll need to add the missing subjects first, so plan for a little extra time.\n\nEngineering usually needs Maths and Physics (sometimes Chemistry), and dentistry needs Biology and Chemistry. Your options: rewrite those subjects at CSEC (privately or at an evening class), take a UG certificate or pre-university course where one exists, or study them at CAPE.\n\nIt's very doable: plenty of people switch paths after CSEC. Check each programme's exact requirements, and a mentor in that field can help you plan.",
+  "a": "Yes, you can. You'll just need to add the missing subjects first, so plan for a bit of extra time.\n\nEngineering usually needs Maths and Physics (sometimes Chemistry), and dentistry needs Biology and Chemistry. You can rewrite those at CSEC (privately or at evening classes), do a UG certificate or pre-university course where there is one, or take them at CAPE.\n\nIt's very doable. Plenty of people switch paths after CSEC. Check each programme's exact requirements, and a mentor in that field can help you plan.",
   "src": [
    {
     "t": "UG general entry requirements",
@@ -495,7 +495,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "",
   "q": "What careers can I do from the Arts stream, like law, teaching or owning a business?",
-  "a": "Lots. Arts subjects build reading, writing, arguing and understanding people, which many careers need: law, teaching, journalism and media, social work, psychology, public service and diplomacy, marketing, and running your own business.\n\nIf you're torn between law, teaching and business, try a taste of each: shadow a teacher, join a debate or mock trial, or start a small side business. Navi has pages for each.",
+  "a": "Lots. Arts subjects build reading, writing, arguing your point and understanding people, and a lot of careers need that: law, teaching, journalism and media, social work, psychology, public service and diplomacy, marketing, and running your own business.\n\nIf you're stuck between law, teaching and business, try a bit of each. Shadow a teacher, join a debate or mock trial, or start a small side business. Navi has a page for each one.",
   "src": [
    {
     "t": "Navi: Lawyer",
@@ -516,7 +516,7 @@ window.QUESTIONS = [
   "help": "career",
   "area": "medicine",
   "q": "What jobs can I get with just CSEC science subjects?",
-  "a": "CSEC sciences can get you started in roles like laboratory or pharmacy assistant, nursing assistant or care work, agriculture and fisheries work, and as a trainee in many companies. Many of these come with on-the-job training.\n\nThey're also the entry ticket to training programmes at technical institutes and to many UG science and health programmes. Combine a first job with a course to keep moving up. Browse Navi's science and health careers to see which need only CSEC to start.",
+  "a": "With CSEC sciences you can start in jobs like lab or pharmacy assistant, nursing assistant or care work, agriculture and fisheries, or as a trainee at a lot of companies. Many of these train you on the job.\n\nThey also get you into training programmes at technical institutes and many UG science and health programmes. A good move is to take a first job and do a course alongside it so you keep moving up. Browse the science and health careers in Navi to see which ones only need CSEC to start.",
   "src": [
    {
     "t": "Navi: explore careers",
@@ -529,7 +529,7 @@ window.QUESTIONS = [
   "help": "jobs",
   "area": "",
   "q": "Where and how do I find internships in Guyana?",
-  "a": "Internships aren't always advertised, so look in several places:\n\n• Government work-study programmes. Ministries and the GDF take students each year: the GDF's 2026 programme had 198 students, including some from secondary schools.\n• Ministry programmes such as the Ministry of Natural Resources' Youths in Natural Resources apprenticeship.\n• Companies, especially in energy, banking and tech. Many run internship programmes.\n• Our Opportunities page.\n\nDon't wait for an advert: email companies you like with a short CV and a polite note asking about internships.",
+  "a": "A lot of internships never get advertised, so look in a few places.\n\nGovernment work-study programmes are a big one. Ministries and the GDF take students every year. The GDF's 2026 programme had 198 students, including some from secondary schools. There are also ministry programmes like the Ministry of Natural Resources' Youths in Natural Resources apprenticeship. Companies, especially in energy, banking and tech, often run their own internship programmes. And check our Opportunities page.\n\nDon't wait for an ad, though. Email companies you're interested in with a short CV and a polite note asking if they take interns.",
   "src": [
    {
     "t": "GDF work-study 2026",
@@ -554,7 +554,7 @@ window.QUESTIONS = [
   "help": "jobs",
   "area": "",
   "q": "I just finished CSEC and have no work experience. How do I get an office job?",
-  "a": "Everyone starts with no experience, and employers know that.\n\n1. Make a one-page CV: your CSEC subjects (especially English, Maths, POB and Office Administration), skills like typing and Microsoft Office, school roles, volunteering and any awards.\n2. Apply for entry-level roles: office assistant, receptionist, data entry or clerk.\n3. Walk in or email businesses near you with your CV.\n4. Take a short course in Excel or office administration to stand out.\n\nBe on time and professional at interviews: attitude often matters more than experience for a first job.",
+  "a": "Everybody starts with no experience, and employers know that.\n\nMake a one-page CV with your CSEC subjects (especially English, Maths, POB and Office Administration), skills like typing and Microsoft Office, any roles you had at school, volunteering and awards. Then apply for entry-level jobs like office assistant, receptionist, data entry or clerk. Walking in or emailing businesses near you with your CV works more often than you'd think. A short course in Excel or office administration can also help you stand out.\n\nAt interviews, be on time and professional. For a first job, attitude often matters more than experience.",
   "src": [
    {
     "t": "Navi: Office administration",
@@ -567,7 +567,7 @@ window.QUESTIONS = [
   "help": "jobs",
   "area": "",
   "q": "I'm in my third year of university with no work experience. Where should I apply?",
-  "a": "It's not too late. Final-year students do this all the time.\n\n• Ask your department and lecturers: they often know who takes interns.\n• Apply to government work-study programmes. The Ministry of Public Works, for example, has taken UG students for three-month placements.\n• Email companies in your field directly with your CV.\n• Volunteer or do a project related to your degree: it counts as experience.\n\nAdd any part-time or volunteer work to your CV, and ask a mentor in your field for a CV check.",
+  "a": "It's not too late at all. Final-year students do this all the time.\n\nAsk your department and lecturers first, because they usually know who takes interns. Apply to government work-study programmes too. The Ministry of Public Works, for example, has taken UG students for three-month placements. Email companies in your field directly with your CV. And if you volunteer or do a project linked to your degree, that counts as experience.\n\nPut any part-time or volunteer work on your CV, and get a mentor in your field to look it over.",
   "src": [
    {
     "t": "Ministry of Public Works work-study",
@@ -584,7 +584,7 @@ window.QUESTIONS = [
   "help": "jobs",
   "area": "",
   "q": "How do I write my first CV with no work experience?",
-  "a": "Keep it to one clear page, with these sections:\n\n1. Contact details: name, phone, a professional email.\n2. Profile: two lines on who you are and what you're looking for.\n3. Education: school, subjects and grades.\n4. Skills: computer skills, languages, anything practical.\n5. Activities and achievements: clubs, leadership roles, volunteering, competitions, awards.\n\nUse simple, honest language and check for spelling mistakes. Then ask a mentor to look it over.",
+  "a": "Keep it to one clear page. You only really need five sections:\n\n1. Contact details: name, phone, a professional email.\n2. A short profile: two lines on who you are and what you're looking for.\n3. Education: your school, subjects and grades.\n4. Skills: computer skills, languages, anything practical.\n5. Activities and achievements: clubs, leadership roles, volunteering, competitions, awards.\n\nUse simple, honest language and check your spelling twice. Then ask a mentor to look it over before you send it anywhere.",
   "src": []
  },
  {
@@ -592,7 +592,7 @@ window.QUESTIONS = [
   "help": "youth",
   "area": "law",
   "q": "How do I join a debate club or the Youth Parliament in Guyana?",
-  "a": "Great choice if you're interested in law: both build argument, research and public speaking.\n\n• Debating: start with your school's debate club, or ask your school to enter debating competitions. The Speaker's National Youth Debating Competition, run by the Parliament, is open to youth groups.\n• Youth Parliament: the Parliament of Guyana holds an annual Youth Parliament. Senior participants have been chosen from the Speaker's debating competition, UG and technical institutes.\n\nFollow the Parliament of Guyana's website and pages for calls, and watch our Opportunities page.",
+  "a": "Both are great if you're thinking about law. They build research, arguing and public speaking.\n\nFor debating, start with your school's debate club, or ask your school to enter debating competitions. The Speaker's National Youth Debating Competition, which the Parliament runs, is open to youth groups.\n\nFor the Youth Parliament, the Parliament of Guyana holds one every year. Senior participants have been chosen from the Speaker's debating competition, UG and technical institutes.\n\nFollow the Parliament of Guyana's website and pages for calls, and watch our Opportunities page.",
   "src": [
    {
     "t": "Parliament of Guyana: Youth Parliament",
@@ -605,7 +605,7 @@ window.QUESTIONS = [
   "help": "youth",
   "area": "",
   "q": "Which youth programmes are worth joining?",
-  "a": "The best ones match your interests and let you take on real responsibility. Good places to start:\n\n• Debating and the Youth Parliament, for leadership and speaking.\n• The Small Business Bureau's Youth Entrepreneurship Programme for secondary students, which awards money for the best business plans.\n• International programmes like the US Youth Ambassadors Program, which several of our mentors did.\n• Clubs, volunteering, science fairs and competitions at school or in your community.\n\nCheck our Opportunities page for current deadlines, and ask a mentor who's done the programme for application tips.",
+  "a": "The best ones match what you're into and give you real responsibility. Some good places to start:\n\n• Debating and the Youth Parliament, for leadership and speaking.\n• The Small Business Bureau's Youth Entrepreneurship Programme for secondary students, which gives money for the best business plans.\n• International programmes like the US Youth Ambassadors Program, which several of our mentors did.\n• Clubs, volunteering, science fairs and competitions at school or in your community.\n\nCheck our Opportunities page for current deadlines, and ask a mentor who's done a programme for tips on applying.",
   "src": [
    {
     "t": "Small Business Bureau YEP 2026",

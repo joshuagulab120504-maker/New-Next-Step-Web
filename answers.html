@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answered questions | Next Step Guyana</title>
+<meta name="description" content="Real questions from Guyanese students about CSEC, CAPE, UG, scholarships and careers, answered by the Next Step Guyana team.">
+<meta property="og:site_name" content="Next Step Guyana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Answered questions | Next Step Guyana">
+<meta property="og:description" content="Real questions from Guyanese students, answered by the Next Step Guyana team.">
+<link rel="canonical" href="https://www.nextstepgy.org/answers">
+<meta property="og:url" content="https://www.nextstepgy.org/answers">
+<meta property="og:image" content="https://www.nextstepgy.org/assets/hero.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="Students looking up at a starry night sky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=20261229b">
+<link rel="stylesheet" href="css/ask.css?v=20261229d">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Answered questions</h1>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap answers">
+      <p class="back-row"><a class="back" href="navi.html">Back to Navi</a></p>
+      <p class="answers-intro">Real questions Guyanese students have asked us about CSEC, CAPE, UG, scholarships and careers, answered by our team.</p>
+      <label class="search">
+        <span class="sr">Search answered questions</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search, e.g. requirements for law" autocomplete="off">
+      </label>
+      <div class="listbar"><p class="listbar-count" id="count" aria-live="polite"></p><div id="topic-picker"></div></div>
+      <div id="list" class="answers-list"></div>
+      <div class="answers-cta">
+        <h2>Didn't find your question?</h2>
+        <p>Ask one of our mentors. They're students and graduates who've been where you are.</p>
+        <a class="btn btn-gold" href="mentors.html" data-ask>Ask a question</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data/mentors.js?v=20261229d"></script>
+<script src="data/questions.js?v=20261229e"></script>
+<script src="js/site.js?v=20261229e"></script>
+<script src="js/ask.js?v=20261229c"></script>
+<script>
+/* Answered questions: every answer in data/questions.js, with a topic menu and a word search */
+(function () {
+  var Q = window.QUESTIONS || [], topic = "All", words = [];
+  var list = document.getElementById("list");
+
+  var choices = [{ value: "All", label: "All topics", n: Q.length }].concat(ASK.HELP.map(function (h) {
+    return { value: h.id, label: h.t, n: Q.filter(function (q) { return q.help === h.id; }).length };
+  })).filter(function (c) { return c.n > 0; });
+  var hash = decodeURIComponent(location.hash.slice(1));
+  if (choices.some(function (c) { return c.value === hash; })) topic = hash;
+  var box = document.getElementById("topic-picker");
+  box.innerHTML = NS.picker.html("topic", choices);
+  NS.picker.bind(box.querySelector(".picker"), choices, function (t) {
+    topic = t;
+    history.replaceState(null, "", t === "All" ? location.pathname : "#" + t);
+    draw();
+  }, Math.max(0, choices.map(function (c) { return c.value; }).indexOf(topic)));
+
+  document.getElementById("q").addEventListener("input", function (e) {
+    words = e.target.value.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 1; });
+    draw();
+  });
+
+  function draw() {
+    var shown = Q.filter(function (q) {
+      if (topic !== "All" && q.help !== topic) return false;
+      var text = (q.q + " " + q.a).toLowerCase();
+      return words.every(function (w) { return text.indexOf(w) > -1; });
+    });
+    document.getElementById("count").textContent = shown.length + (shown.length === 1 ? " question" : " questions");
+    list.innerHTML = shown.length ? shown.map(function (q) { return ASK.qa(q, -1); }).join("")
+      : '<p class="empty">No answers match that yet. Try other words, or ask a mentor below.</p>';
+  }
+  /* One answer open at a time */
+  list.addEventListener("toggle", function (e) {
+    if (!e.target.open) return;
+    list.querySelectorAll("details.qa[open]").forEach(function (d) { if (d !== e.target) d.open = false; });
+  }, true);
+  draw();
+})();
+</script>
+</body>
+</html>

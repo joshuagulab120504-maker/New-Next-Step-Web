@@ -99,3 +99,11 @@ dialog.profile .ask-body{padding:22px 32px 32px}
   .ask-eyebrow{font-size:14px}
   .ask-search{margin-top:20px}
 }
+
+/* Answered questions page */
+.answers{max-width:820px}
+.answers-intro{font-size:17px;color:var(--ink);max-width:62ch;margin:6px 0 20px;line-height:1.55}
+.answers-list{margin-top:4px}
+.answers-cta{margin-top:40px;padding:26px 24px;border-radius:var(--r-md);background:var(--paper)}
+.answers-cta h2{font-size:22px;color:var(--night)}
+.answers-cta p{margin:6px 0 16px;color:var(--ink)}
