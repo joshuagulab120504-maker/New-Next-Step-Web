@@ -197,24 +197,17 @@ window.NS = {
     return ini + '<img src="' + NS.esc(m.photo) + '" alt="' + NS.esc(alt || "") + '" ' +
       (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" onerror="this.remove()">';
   },
-  /* Short labels for the "Helps with" tags on mentor cards */
-  /* How each topic shows on mentor cards and profiles */
-  topicLabel: {
-    "CSEC & CAPE": "CSEC & CAPE",
-    "Study Abroad & Scholarships": "Study abroad",
-    "Business & Economics": "Business",
-    "Engineering & Tech": "Engineering",
-    "Medicine & Science": "Medicine",
-    "Law & Humanities": "Law",
-    "Careers & Skills": "Careers",
-    "Youth Programs": "Youth programs"
-  },
-  /* "Study abroad · Business" */
-  topicLine: function (topics, max) {
-    return (topics || []).slice(0, max || 9).map(function (t) { return NS.esc(NS.topicLabel[t] || t); }).join(" · ");
+  /* A mentor's tags as text: its areas, then its topics (lists in data/mentors.js).
+     "short" for cards ("Business · Study abroad"), full names for the profile. */
+  mentorTags: function (m, max, short) {
+    function look(list, id) { return (list || []).filter(function (x) { return x.id === id; })[0]; }
+    var out = (m.area || []).map(function (id) { var a = look(window.MENTOR_AREAS, id); return a && a.label; })
+      .concat((m.help || []).map(function (id) { var t = look(window.MENTOR_TOPICS, id); return t && (short ? t.short : t.label); }))
+      .filter(Boolean);
+    return out.slice(0, max || 12).map(NS.esc).join(" \u00b7 ");
   },
   card: function (m, i) {
-    var topics = NS.topicLine(m.topics, 3);
+    var topics = NS.mentorTags(m, 3, true);
     return '<button class="mcard" type="button" data-i="' + i + '" aria-haspopup="dialog" aria-label="' + NS.esc(m.name) + ", " + NS.esc(m.school) + '. View profile">' +
       '<div class="mphoto">' + NS.photo(m, "", i < 8) + "</div>" +
       '<div class="mbody"><span class="mname">' + NS.esc(m.name) + "</span>" +
@@ -271,7 +264,7 @@ window.NS = {
       '<div class="pgrid"><div class="pphoto">' + NS.photo(m, "Photo of " + m.name) + "</div>" +
       '<div class="pbody"><h2 id="p-name">' + NS.esc(m.name) + "</h2>" +
       '<p class="pmeta">' + NS.esc(m.school) + (m.field ? " · " + NS.esc(m.field) : "") + "</p>" +
-      ((m.topics || []).length ? '<p class="ptopics"><span>Helps with</span> ' + NS.topicLine(m.topics) + "</p>" : "") +
+      (NS.mentorTags(m) ? '<p class="ptopics"><span>Helps with</span> ' + NS.mentorTags(m) + "</p>" : "") +
       (m.highlights && m.highlights.length
         ? '<h3 class="plabel">Highlights</h3><ul class="phl">' + m.highlights.map(function (h) { return "<li>" + NS.esc(h) + "</li>"; }).join("") + "</ul>"
         : "") +

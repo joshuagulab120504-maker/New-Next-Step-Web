@@ -48,10 +48,10 @@
 
 <div id="site-footer"></div>
 
-<script src="data/mentors.js?v=20261215a"></script>
-<script src="js/site.js?v=20261226c"></script>
-<script src="data/questions.js?v=20261229a"></script>
-<script src="js/ask.js?v=20261229a"></script>
+<script src="data/mentors.js?v=20261229b"></script>
+<script src="js/site.js?v=20261229b"></script>
+<script src="data/questions.js?v=20261229b"></script>
+<script src="js/ask.js?v=20261229b"></script>
 <script>
 /* "Ask a question" view of this page: mentors.html?help=<topic>&area=<area> */
 (function () {
@@ -141,14 +141,17 @@
   var all = window.MENTORS.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }), topic = "All", q = "";
   var grid = document.getElementById("grid");
 
-  // Allow linking straight to a topic, e.g. mentors.html#Law%20%26%20Humanities
+  /* "Show: All topics ⌄": the 6 topics, then the areas that have a mentor (lists in data/mentors.js).
+     A choice's value is "help:<id>" or "area:<id>"; it also works as a link, e.g. mentors.html#area:law */
+  function has(m, v) { var p = v.split(":"); return (m[p[0]] || []).indexOf(p[1]) > -1; }
+  var choices = [{ value: "All", label: "All topics", n: all.length }]
+    .concat(MENTOR_TOPICS.map(function (t) { return { value: "help:" + t.id, label: t.label }; }))
+    .concat(MENTOR_AREAS.map(function (a) { return { value: "area:" + a.id, label: a.label }; }))
+    .map(function (c) { if (c.value !== "All") c.n = all.filter(function (m) { return has(m, c.value); }).length; return c; })
+    .filter(function (c) { return c.n > 0; });
   var hash = decodeURIComponent(location.hash.slice(1));
-  if (TOPICS.indexOf(hash) > -1) topic = hash;
+  if (choices.some(function (c) { return c.value === hash; })) topic = hash;
 
-  /* "Show: All topics ⌄" (same menu as Opportunities), with how many mentors each topic has */
-  var choices = [{ value: "All", label: "All topics", n: all.length }].concat(TOPICS.map(function (t) {
-    return { value: t, label: t, n: all.filter(function (m) { return (m.topics || []).indexOf(t) > -1; }).length };
-  }));
   var pickerBox = document.getElementById("topic-picker");
   pickerBox.innerHTML = NS.picker.html("topic", choices);
   NS.picker.bind(pickerBox.querySelector(".picker"), choices, function (t) {
@@ -161,13 +164,13 @@
 
   function draw() {
     shown = all.filter(function (m) {
-      var inTopic = topic === "All" || (m.topics || []).indexOf(topic) > -1;
-      var text = (m.name + " " + m.school + " " + m.field + " " + (m.topics || []).join(" ") + " " + m.highlights.join(" ")).toLowerCase();
+      var inTopic = topic === "All" || has(m, topic);
+      var text = (m.name + " " + m.school + " " + m.field + " " + NS.mentorTags(m) + " " + m.highlights.join(" ")).toLowerCase();
       return inTopic && (!q || text.indexOf(q) > -1);
     });
     document.getElementById("count").textContent = shown.length + (shown.length === 1 ? " mentor" : " mentors");
     grid.innerHTML = shown.length ? shown.map(NS.card).join("")
-      : '<p class="empty">No mentors match "' + NS.esc(q) + '"' + (topic !== "All" ? " in " + NS.esc(topic) : "") + '. Try a different word, or <a href="mailto:' + SITE.email + '">email us</a> and we\'ll find someone.</p>';
+      : '<p class="empty">No mentors match "' + NS.esc(q) + '"' + (topic !== "All" ? " in " + NS.esc(choices.filter(function (c) { return c.value === topic; })[0].label) : "") + '. Try a different word, or <a href="mailto:' + SITE.email + '">email us</a> and we\'ll find someone.</p>';
   }
   grid.addEventListener("click", function (e) {
     var c = e.target.closest(".mcard");

@@ -1,5 +1,7 @@
 /* =====================================================================
    MENTORS: edit this file to add, remove or update mentors.
+   The team keeps the tags in the "Next Step mentor tags" Sheet; copy
+   changes from there into this file.
 
    Each mentor is one { ... } block. Copy an existing block to add someone.
 
@@ -7,19 +9,17 @@
    school     School / university / workplace
    field      Their area (shown under the name)
    badge      Optional small gold tag on the photo, e.g. "Founder"
-   topics     Which filter buttons they appear under. Use the exact
-              names from the TOPICS list at the bottom of this file.
+   help       Topics they help with, by id, from MENTOR_TOPICS at the bottom.
+              Used by "Ask a question" and the Mentors page filter.
+   area       Fields they can speak to, by id, from MENTOR_AREAS at the
+              bottom. Can be empty: [].
    highlights Achievements, one per line, most impressive first
    photo      Path to their photo. Put the image in the /photos folder
-              (square-ish, at least 400px wide, .jpg). If the file is
-              missing the card shows their initials instead.
-   email      Optional. If filled in, "Contact" emails them directly.
-   instagram  Optional full link, e.g. "https://instagram.com/username"
-   linkedin   Optional full link
-   If email is blank, "Contact" emails Next Step Guyana instead and
-   your team connects the student.
-   NOTE: right now every "Contact" button opens the team WhatsApp link set
-   as mentorContact at the top of js/site.js. Clear that to use email again.
+              (square-ish, at least 400px wide, .jpg). Leave "" and the
+              card shows their initials instead.
+   email, instagram, linkedin   Optional.
+   Every "Contact" button opens the mentor form set as mentorForm at the
+   top of js/site.js.
    ===================================================================== */
 
 window.MENTORS = [
@@ -28,7 +28,8 @@ window.MENTORS = [
     school: "Stanford University, USA",
     field: "Economics",
     badge: "Founder",
-    topics: ["Study Abroad & Scholarships", "Business & Economics", "Youth Programs"],
+    help: ["subjects", "abroad", "youth"],
+    area: ["business"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Queen's College Valedictorian 2023",
@@ -41,9 +42,10 @@ window.MENTORS = [
   {
     name: "Aniyah Couchman",
     school: "Stanford University, USA",
-    field: "Energy Engineering",
+    field: "Electrical Engineering",
     badge: "Co-founder",
-    topics: ["Study Abroad & Scholarships", "Engineering & Tech", "Youth Programs"],
+    help: ["abroad", "career", "youth"],
+    area: ["engineering"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Caribbean's Most Outstanding Performer at CAPE Overall 2024",
@@ -57,7 +59,8 @@ window.MENTORS = [
     name: "Arav Arjoon",
     school: "Princeton University, USA",
     field: "Finance",
-    topics: ["Study Abroad & Scholarships", "Business & Economics", "Careers & Skills"],
+    help: ["abroad", "career", "jobs"],
+    area: ["business"],
     highlights: [
       "Princeton Graduate, Magna Cum Laude",
       "Full-ride scholarship via QuestBridge",
@@ -72,7 +75,8 @@ window.MENTORS = [
     name: "Alisande Jaiserrisingh",
     school: "Northwestern University, USA",
     field: "",
-    topics: ["Study Abroad & Scholarships", "Youth Programs"],
+    help: ["abroad", "youth"],
+    area: ["business"],
     highlights: [
       "School of the Nations Guyana Valedictorian 2025",
       "Captain of Guyana's U17 Female National Basketball Team 2022–2023",
@@ -85,7 +89,8 @@ window.MENTORS = [
     name: "Dave Chowtie",
     school: "Queen's College",
     field: "CSEC",
-    topics: ["CSEC & CAPE"],
+    help: ["subjects"],
+    area: [],
     highlights: [
       "Guyana's Presidential Scholar",
       "Caribbean's Most Outstanding Performer at CSEC Overall 2024",
@@ -98,9 +103,10 @@ window.MENTORS = [
   },
   {
     name: "Arthur Roberts",
-    school: "Queen's College",
+    school: "MIT, USA",
     field: "CAPE",
-    topics: ["CSEC & CAPE"],
+    help: ["subjects", "abroad", "youth"],
+    area: ["engineering"],
     highlights: [
       "Queen's College Valedictorian 2025",
       "Students Program for Innovation in Science and Engineering (SPISE) 2024",
@@ -111,9 +117,10 @@ window.MENTORS = [
   },
   {
     name: "Athea Allicock",
-    school: "Queen's College",
+    school: "Oakwood University, USA",
     field: "CAPE",
-    topics: ["CSEC & CAPE", "Youth Programs"],
+    help: ["subjects", "abroad", "youth"],
+    area: [],
     highlights: [
       "Mathematics International Olympiad",
       "Guyana's Youth Parliament Participant & Mentor",
@@ -127,7 +134,8 @@ window.MENTORS = [
     name: "Reginald Brown",
     school: "University of Guyana",
     field: "",
-    topics: ["CSEC & CAPE", "Youth Programs"],
+    help: ["subjects", "ug", "youth"],
+    area: ["law"],
     highlights: [
       "Guyana's Youth Parliament Mentor",
       "Guyana's Work-Study Programs",
@@ -139,25 +147,11 @@ window.MENTORS = [
     email: "", instagram: "", linkedin: ""
   },
   {
-    name: "Uotam Heeralall",
-    school: "Stony Brook University, USA",
-    field: "",
-    topics: ["CSEC & CAPE", "Study Abroad & Scholarships"],
-    highlights: [
-      "Caribbean's Most Outstanding Candidate at CSEC Overall 2022",
-      "Caribbean Top Performer in TVET 2022",
-      "National Residence Hall Honorary President",
-      "Resident Assistant",
-      "Research Assistant"
-    ],
-    photo: "photos/uotam-heeralall.jpg",
-    email: "", instagram: "", linkedin: ""
-  },
-  {
     name: "Anya Loaknauth",
     school: "Western University, Canada",
     field: "",
-    topics: ["CSEC & CAPE", "Study Abroad & Scholarships"],
+    help: ["subjects", "abroad"],
+    area: [],
     highlights: [
       "Marian Academy",
       "GCC Field Hockey 2023–2025",
@@ -171,7 +165,8 @@ window.MENTORS = [
     name: "Riley Nurse",
     school: "University of Toronto, Canada",
     field: "Rotman Commerce (Finance & Economics)",
-    topics: ["Study Abroad & Scholarships", "Business & Economics"],
+    help: ["abroad", "career"],
+    area: ["business"],
     highlights: [
       "UofT International Scholar Award",
       "UofT Dean's List Scholar",
@@ -184,7 +179,8 @@ window.MENTORS = [
     name: "Kayla Barrow",
     school: "Brooklyn College, USA",
     field: "Business Administration",
-    topics: ["Study Abroad & Scholarships", "Business & Economics"],
+    help: ["abroad", "career"],
+    area: ["business"],
     highlights: [
       "MLC Top 10 Graduate",
       "Spirit of Brooklyn Scholarship",
@@ -198,7 +194,8 @@ window.MENTORS = [
     name: "Sean Pemberton",
     school: "University of St Andrews, Scotland / University of Guyana",
     field: "Economics",
-    topics: ["Study Abroad & Scholarships", "Business & Economics", "Careers & Skills"],
+    help: ["ug", "abroad", "career", "jobs"],
+    area: ["business"],
     highlights: [
       "Lecturer, Department of Economics, University of Guyana",
       "Valedictorian, University of Guyana & Faculty of Social Sciences 2022",
@@ -212,7 +209,8 @@ window.MENTORS = [
     name: "Trisha Heeralall",
     school: "University of Guyana",
     field: "Business",
-    topics: ["Business & Economics", "Careers & Skills"],
+    help: ["ug", "career", "jobs"],
+    area: ["business"],
     highlights: [
       "Business Development Executive, British Chamber of Commerce (BritCham) Guyana",
       "University of Guyana BSc Management (Distinction)",
@@ -226,7 +224,8 @@ window.MENTORS = [
     name: "Delecia Charles",
     school: "Carnegie School of Home Economics",
     field: "Catering & Hospitality",
-    topics: ["Careers & Skills"],
+    help: ["ug", "career", "jobs"],
+    area: ["trades"],
     highlights: [
       "Diploma in Catering and Hospitality",
       "Best Youth Culinary Talent (YOCUTA Guyana) Graduate 2024",
@@ -240,7 +239,8 @@ window.MENTORS = [
     name: "Jeremey Singh, MD",
     school: "St. George's University School of Medicine, Grenada",
     field: "Medicine",
-    topics: ["Medicine & Science", "Study Abroad & Scholarships", "Careers & Skills"],
+    help: ["abroad", "career", "jobs"],
+    area: ["medicine"],
     highlights: [
       "Resident Doctor in Internal Medicine (Queens, NY)",
       "St. George's University School of Medicine Class of 2025",
@@ -253,7 +253,8 @@ window.MENTORS = [
     name: "Joshua Singh",
     school: "University of Guyana",
     field: "Medicine",
-    topics: ["Medicine & Science", "CSEC & CAPE"],
+    help: ["subjects", "ug"],
+    area: ["medicine"],
     highlights: [
       "Second-year medical student, University of Guyana",
       "Valedictorian, El Dorado East Secondary (Trinidad)",
@@ -265,23 +266,11 @@ window.MENTORS = [
     email: "", instagram: "", linkedin: ""
   },
   {
-    name: "Aaliyah Ashby",
-    school: "University of Guyana",
-    field: "Medicine",
-    topics: ["Medicine & Science"],
-    highlights: [
-      "MBBS Student & MSc Candidate in Health Systems Administration",
-      "Associate & BSc in Biology (Distinction)",
-      "Internships in Healthcare"
-    ],
-    photo: "photos/aaliyah-ashby.jpg",
-    email: "", instagram: "", linkedin: ""
-  },
-  {
     name: "Vinaya Chatterdeo",
     school: "Stony Brook University, USA / University of Guyana",
     field: "Medical Sciences",
-    topics: ["Medicine & Science", "Study Abroad & Scholarships"],
+    help: ["ug", "abroad"],
+    area: ["medicine"],
     highlights: [
       "UG College of Medical Sciences Dean's List",
       "A CSEC 2021 Top Performer",
@@ -292,9 +281,10 @@ window.MENTORS = [
   },
   {
     name: "Shelby Williams",
-    school: "Guyana School of Agriculture",
+    school: "Guyana School of Agriculture/ University of the West Indies",
     field: "Animal Health & Veterinary Public Health",
-    topics: ["Medicine & Science", "Youth Programs"],
+    help: ["ug", "career", "youth"],
+    area: ["medicine"],
     highlights: [
       "Best Overall Student, Animal Health and Veterinary Public Health (GSA)",
       "Gold Medal Prize, GSA",
@@ -308,7 +298,8 @@ window.MENTORS = [
     name: "Korphiena Stephen",
     school: "Purdue University, USA",
     field: "Biomedical Engineering",
-    topics: ["Engineering & Tech", "Study Abroad & Scholarships"],
+    help: ["abroad", "career"],
+    area: ["engineering"],
     highlights: [
       "Valedictorian of The Bishops' High School 2022",
       "Best final-year CAPE student in Biology 2024",
@@ -322,7 +313,8 @@ window.MENTORS = [
     name: "Rebekah Seepersaud",
     school: "University of Guyana",
     field: "Civil Engineering",
-    topics: ["Engineering & Tech"],
+    help: ["ug", "career"],
+    area: ["engineering"],
     highlights: [
       "A.Sc. in Civil Engineering (2024)",
       "B.Sc. in Civil Engineering with Environmental Engineering (2026)",
@@ -336,7 +328,8 @@ window.MENTORS = [
     name: "Rea Harris",
     school: "University of Guyana / Hugh Wooding Law School / University of Edinburgh",
     field: "Attorney-at-Law",
-    topics: ["Law & Humanities", "Study Abroad & Scholarships", "Careers & Skills"],
+    help: ["ug", "abroad", "career", "jobs"],
+    area: ["law"],
     highlights: [
       "Attorney-at-Law",
       "Valedictorian of the Hugh Wooding Law School 2023",
@@ -350,7 +343,8 @@ window.MENTORS = [
     name: "Aaron St. Hill",
     school: "University of Guyana",
     field: "Law",
-    topics: ["Law & Humanities", "Youth Programs"],
+    help: ["ug", "youth"],
+    area: ["law"],
     highlights: [
       "University of Guyana Law",
       "The Bishops' High School Head Prefect and Student Council Founder",
@@ -365,7 +359,8 @@ window.MENTORS = [
     name: "Akeriah Hinds",
     school: "University of Guyana",
     field: "Law",
-    topics: ["Law & Humanities", "Youth Programs"],
+    help: ["ug", "career", "youth"],
+    area: ["law"],
     highlights: [
       "University of Guyana Law",
       "\"Girls, Assemble!\" Parliamentarian 2025",
@@ -380,7 +375,8 @@ window.MENTORS = [
     name: "Breanne Boucher",
     school: "Hugh Wooding Law School, Trinidad and Tobago",
     field: "Law",
-    topics: ["Law & Humanities"],
+    help: ["subjects", "ug", "career"],
+    area: ["law"],
     highlights: [
       "University of Guyana Law",
       "Queen's College 2023",
@@ -393,7 +389,8 @@ window.MENTORS = [
     name: "Theresa Nacimento",
     school: "Hugh Wooding Law School, Trinidad and Tobago",
     field: "Law",
-    topics: ["Law & Humanities"],
+    help: ["subjects", "ug", "career"],
+    area: ["law"],
     highlights: [
       "University of Guyana Law",
       "Queen's College 2023",
@@ -407,24 +404,65 @@ window.MENTORS = [
     name: "Akeelah Andrew",
     school: "US Youth Ambassadors Program / STEM Guyana",
     field: "Youth leadership & STEM",
-    topics: ["Youth Programs"],
+    help: ["ug", "youth"],
+    area: ["business"],
     highlights: [
       "United States Youth Ambassadors Program",
       "STEM Guyana"
     ],
     photo: "photos/akeelah-andrew.jpg",
     email: "", instagram: "", linkedin: ""
+  },
+  {
+    name: "Irshaad",
+    school: "University of Guyana",
+    field: "Petroleum Engineering",
+    help: ["ug"],
+    area: ["engineering"],
+    highlights: [],
+    photo: "",
+    email: "", instagram: "", linkedin: ""
+  },
+  {
+    name: "Laurianne Lewis",
+    school: "University of Guyana",
+    field: "",
+    help: ["ug", "career", "jobs"],
+    area: ["medicine"],
+    highlights: [],
+    photo: "",
+    email: "", instagram: "", linkedin: ""
+  },
+  {
+    name: "Shaniah Cantebury",
+    school: "John Hopkins University, USA",
+    field: "",
+    help: ["abroad", "jobs"],
+    area: ["medicine"],
+    highlights: [],
+    photo: "",
+    email: "", instagram: "", linkedin: ""
   }
 ];
 
-/* The filter buttons on the Mentors page, in order. */
-window.TOPICS = [
-  "CSEC & CAPE",
-  "Study Abroad & Scholarships",
-  "Business & Economics",
-  "Engineering & Tech",
-  "Medicine & Science",
-  "Law & Humanities",
-  "Careers & Skills",
-  "Youth Programs"
+/* Topics: step 1 of "Ask a question" and the Mentors page filter.
+   label = full name, short = how it shows on mentor cards. */
+window.MENTOR_TOPICS = [
+  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits" },
+  { id: "ug", label: "University in Guyana", short: "UG & local", desc: "Entry requirements for UG and other local institutions" },
+  { id: "abroad", label: "Studying abroad & scholarships", short: "Study abroad", desc: "Applying to universities abroad and paying for it" },
+  { id: "career", label: "Choosing a career", short: "Careers", desc: "What can I do with my subjects? What jobs suit me?" },
+  { id: "jobs", label: "Jobs, CVs & internships", short: "Jobs & CVs", desc: "First jobs, interviews and work experience" },
+  { id: "youth", label: "Youth programmes & leadership", short: "Youth programmes", desc: "Competitions, volunteering and programmes" }
+];
+
+/* Areas: the optional step 2 of "Ask a question", and the Mentors page filter.
+   An area with no mentor is hidden on the site. */
+window.MENTOR_AREAS = [
+  { id: "medicine", label: "Medicine & science" },
+  { id: "engineering", label: "Engineering & tech" },
+  { id: "business", label: "Business" },
+  { id: "law", label: "Law" },
+  { id: "arts", label: "Arts & media" },
+  { id: "trades", label: "Trades & TVET" }
 ];
