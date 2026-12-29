@@ -7,7 +7,6 @@ dialog.profile .ask-body{padding:22px 32px 32px}
 .ask-progress span{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .ask-progress span.on{background:var(--gold)}
 .ask-body h2{font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--night);letter-spacing:-.01em}
-.ask-sub{color:var(--slate);margin-top:6px}
 
 .ask-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
 .ask-list li{border-bottom:1px solid var(--line)}
@@ -24,8 +23,6 @@ dialog.profile .ask-body{padding:22px 32px 32px}
 .ask-list a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .ask-list a > span{flex:1;min-width:0}
 .ask-list a:hover .chev{color:var(--night)}
-.ask-foot{margin-top:18px;color:var(--slate);font-size:15px}
-.ask-foot a{color:var(--night);font-weight:600}
 
 .ask-back{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14.5px;font-weight:600;color:var(--slate);background:none;border:0;padding:4px 6px 4px 0;margin:-4px 0 6px;cursor:pointer}
 .ask-back:hover{color:var(--night)}

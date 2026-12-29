@@ -31,7 +31,7 @@
         '<ul class="ask-list">' + HELP.map(function (h) {
           return '<li><button type="button" data-h="' + h.id + '"><span><b>' + h.t + "</b><small>" + h.d + "</small></span>" + CHEV + "</button></li>";
         }).join("") + "</ul>" +
-        '<p class="ask-foot">Not sure? <a href="mentors.html">Browse all mentors</a></p></div>';
+        '<a class="btn btn-line ask-skip" href="mentors.html">Skip, show all mentors</a></div>';
       bind();
       d.querySelectorAll(".ask-list button").forEach(function (b) { b.onclick = function () {
         chosen = b.getAttribute("data-h");
@@ -43,7 +43,7 @@
       d.innerHTML = NS.closeBtn("Close") +
         '<div class="ask-body">' + progress(2) +
         '<button type="button" class="ask-back" id="ask-back"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + h.t + "</button>" +
-        '<h2 id="p-name">Any area in mind?</h2><p class="ask-sub">Optional. Picking one shows the closest mentors first.</p>' +
+        '<h2 id="p-name">Any area in mind?</h2>' +
         '<ul class="ask-list">' + AREAS.filter(function (a) { /* only areas with a mentor in this topic */
           return M.some(function (m) { var t = tags(m); return t.help[chosen] && t.area[a[0]]; });
         }).map(function (a) {
