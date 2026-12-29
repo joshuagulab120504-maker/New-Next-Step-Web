@@ -36,7 +36,7 @@ window.SITE = {
   if (here === "") here = "index.html";
   if (here.indexOf(".") < 0) here += ".html"; /* hosts that hide .html, e.g. /about */
   /* Pages inside the Navi hub keep "Navi" highlighted in the menu */
-  if (["careers.html", "subjects.html", "resources.html"].indexOf(here) >= 0) here = "navi.html";
+  if (["careers.html", "subjects.html", "resources.html", "answers.html"].indexOf(here) >= 0) here = "navi.html";
 
   var mark = '<img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="40">';
 
