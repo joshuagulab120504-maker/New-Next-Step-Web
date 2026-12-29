@@ -7,7 +7,6 @@ dialog.profile .ask-body{padding:22px 32px 32px}
 .ask-progress span{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .ask-progress span.on{background:var(--gold)}
 .ask-body h2{font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--night);letter-spacing:-.01em}
-.ask-sub{color:var(--slate);margin-top:6px}
 
 .ask-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
 .ask-list li{border-bottom:1px solid var(--line)}
