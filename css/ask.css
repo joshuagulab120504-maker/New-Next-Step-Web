@@ -41,7 +41,7 @@ dialog.profile .ask-body{padding:22px 32px 32px}
 #askbar{max-width:760px}
 .ask-eyebrow{font-size:14.5px;color:var(--slate)}
 .ask-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:2px}
-.ask-title h1{font-size:clamp(24px,3vw,32px);line-height:1.2;color:var(--night);letter-spacing:-.015em;font-weight:750}
+.ask-title h1{font-size:clamp(23px,3vw,32px);line-height:1.2;color:var(--night);letter-spacing:-.015em;font-weight:750}
 .ask-label a{font-size:14.5px;font-weight:600;color:var(--slate);text-decoration:underline;text-underline-offset:3px}
 .ask-label a:hover{color:var(--night)}
 
@@ -58,8 +58,8 @@ dialog.profile .ask-body{padding:22px 32px 32px}
 .ask-results .qa:last-child{border-bottom:0}
 .ask-results .qa summary small{display:none}
 
-.ask-tip{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;color:var(--slate)}
-.ask-tip svg{flex:none;color:var(--slate)}
+.ask-tip{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:15px;line-height:1.5;color:var(--slate)}
+.ask-tip svg{flex:none;color:var(--slate);margin-top:2px}
 
 .ask-h{font-size:20px;font-weight:700;color:var(--night);margin:36px 0 14px;letter-spacing:-.01em}
 .ask-h span{font-size:15px;font-weight:500;color:var(--slate);margin-left:6px;letter-spacing:0}
@@ -92,3 +92,13 @@ dialog.profile .ask-body{padding:22px 32px 32px}
 .qa-more p{margin:0;font-size:15px;color:var(--slate)!important}
 .qa-msg{padding:11px 18px;font-size:15px}
 
+
+/* Area under the topic heading, e.g. "Area: Business" */
+.ask-area{margin-top:4px;font-size:15px;color:var(--slate)}
+.ask-area b{color:var(--night);font-weight:650}
+/* Phones: a tighter top so the search shows without scrolling */
+@media (max-width:560px){
+  .ask-head .ask-back{min-height:36px;margin-bottom:12px;font-size:14.5px}
+  .ask-eyebrow{font-size:14px}
+  .ask-search{margin-top:20px}
+}

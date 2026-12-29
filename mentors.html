@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css?v=20261229a">
-<link rel="stylesheet" href="css/ask.css?v=20261229a">
+<link rel="stylesheet" href="css/ask.css?v=20261229b">
 </head>
 <body>
 <div id="site-header"></div>
@@ -68,7 +68,8 @@
     document.querySelector(".page-head").hidden = true;
     document.querySelector("#main > .section-tight").classList.add("ask-top");
     askbar.innerHTML = '<div class="ask-head"><button type="button" class="ask-back" data-change><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><p class="ask-eyebrow">Mentors for</p>' +
-      '<div class="ask-title"><h1>' + H.t + (area ? " \u00b7 " + ASK.areaName(area) : "") + '</h1></div></div>' +
+      '<div class="ask-title"><h1>' + H.t + '</h1></div>' +
+      (area ? '<p class="ask-area">Area: <b>' + ASK.areaName(area) + '</b></p>' : "") + '</div>' +
       '<div class="ask-search"><div class="ask-label"><label for="qtext">Has your question been asked before?</label></div>' +
       '<div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="qtext" type="search" autocomplete="off" placeholder="e.g. Requirements for law"></div>' +
