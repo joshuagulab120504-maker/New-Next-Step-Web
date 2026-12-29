@@ -402,7 +402,7 @@ window.MENTORS = [
   },
   {
     name: "Akeelah Andrew",
-    school: "US Youth Ambassadors Program / STEM Guyana",
+    school: "University of Guyana",
     field: "Youth leadership & STEM",
     help: ["ug", "youth"],
     area: ["business"],
@@ -414,7 +414,7 @@ window.MENTORS = [
     email: "", instagram: "", linkedin: ""
   },
   {
-    name: "Irshaad",
+    name: "Irshaad Ali",
     school: "University of Guyana",
     field: "Petroleum Engineering",
     help: ["ug"],
@@ -430,7 +430,7 @@ window.MENTORS = [
     help: ["ug", "career", "jobs"],
     area: ["medicine"],
     highlights: [],
-    photo: "",
+    photo: "photos/laurianne-lewis.jpg",
     email: "", instagram: "", linkedin: ""
   },
   {
@@ -440,7 +440,7 @@ window.MENTORS = [
     help: ["abroad", "jobs"],
     area: ["medicine"],
     highlights: [],
-    photo: "",
+    photo: "photos/shaniah-cantebury.jpg",
     email: "", instagram: "", linkedin: ""
   }
 ];
