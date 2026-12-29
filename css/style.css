@@ -114,7 +114,7 @@ p{margin:0}
    a divided list on phones. Thin rules, no boxes. */
 .feats-title{margin-bottom:28px}
 /* "What we offer": white cards with the title, an arrow and one line on what it is */
-.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .feat{display:block;height:100%;padding:26px 24px 30px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(12,35,64,.06),0 4px 16px rgba(12,35,64,.07);color:var(--ink);text-decoration:none;transition:box-shadow .15s,transform .15s}
 .feat-text{display:flex;flex-direction:column;gap:12px}
 .feat-text b{font-family:var(--display);font-size:clamp(19px,1.6vw,21px);line-height:1.25;color:var(--night);text-wrap:balance}
