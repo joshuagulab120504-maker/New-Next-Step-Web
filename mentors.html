@@ -19,6 +19,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css?v=20261226e">
+<link rel="stylesheet" href="css/ask.css?v=20261229a">
 </head>
 <body>
 <div id="site-header"></div>
@@ -39,6 +40,8 @@
       </label>
       <div class="listbar"><p class="listbar-count" id="count" aria-live="polite"></p><div id="topic-picker"></div></div>
       <div class="mentor-grid" id="grid"></div>
+      <div id="askbar"></div>
+      <div id="out"></div>
     </div>
   </section>
 </main>
@@ -47,8 +50,94 @@
 
 <script src="data/mentors.js?v=20261215a"></script>
 <script src="js/site.js?v=20261226c"></script>
+<script src="data/questions.js?v=20261229a"></script>
+<script src="js/ask.js?v=20261229a"></script>
+<script>
+/* "Ask a question" view of this page: mentors.html?help=<topic>&area=<area> */
+(function () {
+  var p = new URLSearchParams(location.search), help = p.get("help"), area = p.get("area");
+  var H = help && ASK.helpById(help), form = "", list = [];
+  var M = window.MENTORS.map(function (m) { var t = ASK.tags(m); return { m: m, help: t.help, area: t.area }; });
+  var askbar = document.getElementById("askbar"), out = document.getElementById("out");
+
+  if (!H) return; /* no topic chosen: the normal Mentors page below runs instead */
+  {
+    /* Coming from "Ask a question": no banner, the topic line is the page heading.
+       The normal search, topic menu and grid are hidden. */
+    ["q", "count", "grid"].forEach(function (id) { var el = document.getElementById(id); (el.closest(".search") || el.closest(".listbar") || el).hidden = true; });
+    document.querySelector(".page-head").hidden = true;
+    document.querySelector("#main > .section-tight").classList.add("ask-top");
+    askbar.innerHTML = '<div class="ask-head"><button type="button" class="ask-back" data-change><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><p class="ask-eyebrow">Mentors for</p>' +
+      '<div class="ask-title"><h1>' + H.t + (area ? " \u00b7 " + ASK.areaName(area) : "") + '</h1></div></div>' +
+      '<div class="ask-search"><div class="ask-label"><label for="qtext">Has your question been asked before?</label></div>' +
+      '<div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input id="qtext" type="search" autocomplete="off" placeholder="e.g. Requirements for law"></div>' +
+      '<div id="already" class="ask-results" aria-live="polite" hidden></div></div>' +
+      '<p class="ask-tip"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Tip:</b> message 2 or 3 mentors for the fastest reply.</span></p>';
+    askbar.querySelector("[data-change]").onclick = function () { ASK.open(help); }; /* back to the area step for this topic */
+  }
+
+  /* Search answered questions as they type: up to 3 clear matches, or a nudge to message a mentor */
+  var qt = document.getElementById("qtext"), al = document.getElementById("already"), tmr;
+  if (qt) qt.addEventListener("input", function () {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () {
+      var v = qt.value.trim();
+      if (v.length < 4) { al.hidden = true; al.innerHTML = ""; return; }
+      var hits = ASK.strong(window.QUESTIONS, v, help, area).slice(0, 3);
+      al.hidden = false;
+      al.innerHTML = hits.length
+        ? '<p class="ask-results-h">' + (hits.length === 1 ? "1 matching answer" : hits.length + " matching answers") + '</p>' + hits.map(function (q) { return ASK.qa(q, 1, true); }).join("")
+        : '<p class="ask-results-none">No answer yet. Message a mentor below and they\u2019ll help.</p>';
+    }, 250);
+  });
+
+  /* Only one answer open at a time; "Message a mentor" scrolls down to the matching mentors */
+  if (al) {
+    al.addEventListener("toggle", function (e) {
+      if (e.target.tagName === "DETAILS" && e.target.open)
+        al.querySelectorAll("details[open]").forEach(function (x) { if (x !== e.target) x.open = false; });
+    }, true);
+    al.addEventListener("click", function (e) {
+      if (e.target.closest(".qa-msg")) out.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function head(t, n) { return '<h2 class="ask-h">' + t + ' <span>' + n + (n === 1 ? " mentor" : " mentors") + "</span></h2>"; }
+  function cards(arr, start) { return '<div class="mentor-grid">' + arr.map(function (x, i) { return NS.card(x.m, start + i); }).join("") + "</div>"; }
+  function draw() {
+    var html = "";
+    {
+      var inHelp = M.filter(function (x) { return x.help[help]; });
+      var exact = area ? inHelp.filter(function (x) { return x.area[area]; }) : inHelp;
+      var rest = area ? inHelp.filter(function (x) { return !x.area[area]; }) : [];
+      var inArea = area ? M.filter(function (x) { return x.area[area] && !x.help[help]; }) : [];
+      exact = ASK.shuffle(exact); rest = ASK.shuffle(rest); inArea = ASK.shuffle(inArea);
+      list = exact.concat(inArea, rest);
+      if (exact.length) html += head("Best match", exact.length) + cards(exact, 0);
+      else html += '<p class="ask-none">No mentor covers this exact mix yet. These mentors are the closest, or <a href="' + SITE.mentorContact + '" target="_blank" rel="noopener">message our team</a> and we\u2019ll find someone.</p>';
+      if (inArea.length) html += head("Also in " + ASK.areaName(area), inArea.length) + cards(inArea, exact.length);
+      if (rest.length) html += head("Also good for " + H.t, rest.length) + cards(rest, exact.length + inArea.length);
+    }
+    out.innerHTML = html;
+  }
+  out.addEventListener("click", function (e) { var c = e.target.closest(".mcard"); if (c) openMentor(list[+c.getAttribute("data-i")].m); });
+
+  /* Contact works exactly like the live site: the Tally form opens in the profile box, then WhatsApp.
+     The topic, area and searched question ride along as Tally hidden fields (add fields named topic, area, question in Tally). */
+  var FORM = SITE.mentorForm;
+  function openMentor(m) {
+    var extra = [["topic", H && H.t], ["area", area && ASK.areaName(area)], ["question", qt && qt.value.trim()]]
+      .filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+    SITE.mentorForm = FORM + (extra ? "&" + extra : "");
+    NS.openProfile(m);
+  }
+  draw();
+})();
+</script>
 <script>
 (function () {
+  if (ASK.helpById(new URLSearchParams(location.search).get("help"))) return; /* the Ask view above is showing */
   var all = window.MENTORS.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }), topic = "All", q = "";
   var grid = document.getElementById("grid");
 
