@@ -312,19 +312,33 @@ window.NS = {
       if (!f || f.contentWindow !== e.source) return;
       var load = box.querySelector(".pload");
       if (load) load.remove();
-      if (msg.event === "Tally.FormSubmitted") NS.formDone(NS._formMentor);
+      if (msg.event === "Tally.FormSubmitted") NS.formDone(NS._formMentor, msg.payload);
     });
   },
-  formDone: function (m) {
+  /* What the student typed in the form, by question title, so they don't type it again in WhatsApp */
+  formAnswers: function (payload) {
+    var out = {};
+    ((payload && payload.fields) || []).forEach(function (f) {
+      var t = String(f.title || "").toLowerCase(), v = f.answer && f.answer.value;
+      if (typeof v !== "string" || !v.trim()) return;
+      if (t.indexOf("name") > -1) out.name = v.trim();
+      else if (t.indexOf("school") > -1) out.school = v.trim();
+      else if (t.indexOf("ask") > -1 || t.indexOf("question") > -1) out.question = v.trim();
+    });
+    return out;
+  },
+  formDone: function (m, payload) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
-    var num = String(m.whatsapp || "").replace(/\D/g, "");
-    var own = num.length >= 10 ? "https://wa.me/" + num + "?text=" +
-      encodeURIComponent("Hi " + first + "! I found you on Next Step Guyana and just sent my question through the form.") : "";
+    var a = NS.formAnswers(payload), num = String(m.whatsapp || "").replace(/\D/g, "");
+    var hello = "Hi " + first + "! " +
+      (a.name ? "I'm " + a.name + (a.school ? " from " + a.school : "") + ". " : "") +
+      "I found you on Next Step Guyana." + (a.question ? "\n\n" + a.question : "");
+    var own = num.length >= 10 ? "https://wa.me/" + num + "?text=" + encodeURIComponent(hello) : "";
     d.innerHTML =
       NS.closeBtn("Close") +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
       (own
-        ? "<p>Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you.</p>" +
+        ? "<p>Your message to " + NS.esc(first) + " is ready. Just press send in WhatsApp.</p>" +
           '<a class="btn btn-wa btn-lg" href="' + NS.esc(own) + '" target="_blank" rel="noopener">Message ' + NS.esc(first) + " on WhatsApp</a>"
         : S.mentorContact
         ? '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Connect with us on WhatsApp</a>'
