@@ -341,7 +341,8 @@ window.NS = {
       NS.closeBtn("Close") +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
       (own
-        ? "<p>Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you.</p>" +
+        ? "<p>" + (a.name ? "Your name" + (a.question ? " and question are" : " is") + " already in the message. Just press send."
+            : "Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you.") + "</p>" +
           '<a class="btn btn-wa btn-lg" href="' + NS.esc(own) + '" target="_blank" rel="noopener">Message ' + NS.esc(first) + " on WhatsApp</a>"
         : S.mentorContact
         ? '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Connect with us on WhatsApp</a>'
