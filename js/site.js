@@ -17,6 +17,10 @@ window.SITE = {
      data/mentors.js). Leave it "" to skip the form and go straight to WhatsApp.
      Example (Tally):  "https://tally.so/r/YOUR-FORM-ID?mentor={mentor}" */
   mentorForm: "https://tally.so/r/kbYDqd?mentor={mentor}",
+  /* The team's WhatsApp number (digits, with country code). After the form,
+     students of mentors without their own number message this chat, with
+     their name, school, question and the mentor's name already written. */
+  teamWhatsApp: "16504417301",
   /* Number shown in the "Community" counter on the home page */
   community: 918
 };
@@ -331,25 +335,34 @@ window.NS = {
   },
   formDone: function (m, payload) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
-    var num = String(m.whatsapp || "").replace(/\D/g, ""), a = NS.formAnswers(payload);
-    var text = "Hi " + first + "! " +
-      (a.name ? "My name is " + a.name + (a.school ? " from " + a.school : "") + ". " : "") +
-      "I found you on Next Step Guyana" +
-      (a.question ? ". My question is: " + a.question : (a.name ? " and would love some advice." : " and just sent my question through the form."));
-    var own = num.length >= 10 ? "https://wa.me/" + num + "?text=" + encodeURIComponent(text) : "";
+    var a = NS.formAnswers(payload), who = a.name ? "My name is " + a.name + (a.school ? " from " + a.school : "") + ". " : "";
+    var own = String(m.whatsapp || "").replace(/\D/g, ""), team = String(S.teamWhatsApp || "").replace(/\D/g, "");
+    var to = own.length >= 10 ? own : team.length >= 10 ? team : "", text;
+    if (to === own) /* the mentor's own chat */
+      text = "Hi " + first + "! " + who + "I found you on Next Step Guyana" +
+        (a.question ? ". My question is: " + a.question : (a.name ? " and would love some advice." : " and just sent my question through the form."));
+    else /* the team's chat, which introduces the student to the mentor */
+      text = "Hi Next Step Guyana! " + who + "I'd like to connect with " + m.name + "." + (a.question ? " My question is: " + a.question : "");
+    var link = to ? "https://wa.me/" + to + "?text=" + encodeURIComponent(text) : S.mentorContact;
+    var label = to === own ? "Message " + NS.esc(first) + " on WhatsApp" : "Send on WhatsApp";
+    /* On phones, WhatsApp opens by itself once the form is sent; the button stays as a backup */
+    var auto = !!(link && a.name && window.matchMedia && matchMedia("(pointer: coarse)").matches);
+    var note = a.name
+      ? (auto ? "Opening WhatsApp with your name and question already in the message. If it doesn\u2019t open, tap the button."
+              : "Your name" + (a.question ? " and question are" : " is") + " already in the message. Just press send.") +
+        (to !== own ? " We\u2019ll introduce you to " + NS.esc(first) + "." : "")
+      : to === own ? "Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you." : "";
     d.innerHTML =
       NS.closeBtn("Close") +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
-      (own
-        ? "<p>" + (a.name ? "Your name" + (a.question ? " and question are" : " is") + " already in the message. Just press send."
-            : "Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you.") + "</p>" +
-          '<a class="btn btn-wa btn-lg" href="' + NS.esc(own) + '" target="_blank" rel="noopener">Message ' + NS.esc(first) + " on WhatsApp</a>"
-        : S.mentorContact
-        ? '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Connect with us on WhatsApp</a>'
+      (link
+        ? (note ? "<p>" + note + "</p>" : "") +
+          '<a class="btn btn-wa btn-lg" href="' + NS.esc(link) + '" target="_blank" rel="noopener">' + label + "</a>"
         : "<p>Thanks! The Next Step Guyana team will be in touch to introduce you to " + NS.esc(first) + ".</p>") +
       "</div>";
     d.querySelector(".pclose").addEventListener("click", function () { d.close(); });
     d.scrollTop = 0;
+    if (auto) setTimeout(function () { if (d.open && d.querySelector(".pdone")) location.href = link; }, 1500);
   },
   bindCards: function (root, list) {
     root.addEventListener("click", function (e) {
