@@ -18,8 +18,12 @@
               (square-ish, at least 400px wide, .jpg). Leave "" and the
               card shows their initials instead.
    email, instagram, linkedin   Optional.
+   whatsapp   Optional. The mentor's own WhatsApp number with the country
+              code, digits only, e.g. "5926001234" (+592) or "14165551234"
+              (+1). Only add it if the mentor agreed: it is public.
    Every "Contact" button opens the mentor form set as mentorForm at the
-   top of js/site.js.
+   top of js/site.js. After the form, the button goes to the mentor's own
+   WhatsApp if they have a number here, otherwise to the team's chat.
    ===================================================================== */
 
 window.MENTORS = [

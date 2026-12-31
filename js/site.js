@@ -13,7 +13,8 @@ window.SITE = {
      here and every "Contact" button opens the form first, with the mentor's
      name filled in wherever you write {mentor} in the link. The form's
      thank-you screen should then link to the WhatsApp chat (mentorContact
-     above). Leave it "" to skip the form and go straight to WhatsApp.
+     above, or the mentor's own number if they have "whatsapp" in
+     data/mentors.js). Leave it "" to skip the form and go straight to WhatsApp.
      Example (Tally):  "https://tally.so/r/YOUR-FORM-ID?mentor={mentor}" */
   mentorForm: "https://tally.so/r/kbYDqd?mentor={mentor}",
   /* Number shown in the "Community" counter on the home page */
@@ -316,10 +317,16 @@ window.NS = {
   },
   formDone: function (m) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
+    var num = String(m.whatsapp || "").replace(/\D/g, "");
+    var own = num.length >= 10 ? "https://wa.me/" + num + "?text=" +
+      encodeURIComponent("Hi " + first + "! I found you on Next Step Guyana and just sent my question through the form.") : "";
     d.innerHTML =
       NS.closeBtn("Close") +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
-      (S.mentorContact
+      (own
+        ? "<p>Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you.</p>" +
+          '<a class="btn btn-wa btn-lg" href="' + NS.esc(own) + '" target="_blank" rel="noopener">Message ' + NS.esc(first) + " on WhatsApp</a>"
+        : S.mentorContact
         ? '<a class="btn btn-wa btn-lg" href="' + NS.esc(S.mentorContact) + '" target="_blank" rel="noopener">Connect with us on WhatsApp</a>'
         : "<p>Thanks! The Next Step Guyana team will be in touch to introduce you to " + NS.esc(first) + ".</p>") +
       "</div>";
