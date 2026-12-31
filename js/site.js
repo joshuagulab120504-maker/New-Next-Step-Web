@@ -289,7 +289,19 @@ window.NS = {
   formEmbed: function (form) {
     if (!/^https:\/\/tally\.so\/r\//.test(form || "")) return "";
     return form.replace("/r/", "/embed/") + (form.indexOf("?") > -1 ? "&" : "?") +
-      "hideTitle=1&transparentBackground=1&alignLeft=1";
+      "hideTitle=1&transparentBackground=1&alignLeft=1&dynamicHeight=1";
+  },
+  /* Tally's own script grows the form box to the form's full height, so on
+     phones only the pop-up scrolls, not a box inside it. If the script can't
+     load, the box keeps its fixed height and still works. */
+  tallyResize: function () {
+    if (window.Tally && Tally.loadEmbeds) return Tally.loadEmbeds();
+    if (NS._tallyScript) return;
+    var s = NS._tallyScript = document.createElement("script");
+    s.src = "https://tally.so/widgets/embed.js";
+    s.async = true;
+    s.onload = function () { if (window.Tally && Tally.loadEmbeds) Tally.loadEmbeds(); };
+    document.head.appendChild(s);
   },
   openMentorForm: function (m, form, embed) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
@@ -303,6 +315,7 @@ window.NS = {
     d.querySelector(".pclose").addEventListener("click", function () { d.close(); });
     d.querySelector(".pback").addEventListener("click", function () { NS.openProfile(m); });
     d.scrollTop = 0;
+    NS.tallyResize();
     NS._formMentor = m;
     if (NS._formListening) return;
     NS._formListening = true;
