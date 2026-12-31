@@ -41,7 +41,8 @@ window.MENTORS = [
       "US Youth Ambassadors Program 2022"
     ],
     photo: "photos/joshua-gulab.jpg",
-    email: "", instagram: "", linkedin: ""
+    email: "", instagram: "", linkedin: "",
+    whatsapp: "5926304768"
   },
   {
     name: "Aniyah Couchman",
@@ -357,7 +358,8 @@ window.MENTORS = [
       "Member, Caribbean Foundation for Peace, Rights & Economic Progress"
     ],
     photo: "photos/aaron-st-hill.jpg",
-    email: "", instagram: "", linkedin: ""
+    email: "", instagram: "", linkedin: "",
+    whatsapp: "5926257531"
   },
   {
     name: "Akeriah Hinds",
