@@ -312,14 +312,31 @@ window.NS = {
       if (!f || f.contentWindow !== e.source) return;
       var load = box.querySelector(".pload");
       if (load) load.remove();
-      if (msg.event === "Tally.FormSubmitted") NS.formDone(NS._formMentor);
+      if (msg.event === "Tally.FormSubmitted") NS.formDone(NS._formMentor, msg.payload);
     });
   },
-  formDone: function (m) {
+  /* The student's answers from the Tally form, found by question title, so
+     the WhatsApp message can say who they are and what they asked. */
+  formAnswers: function (payload) {
+    var out = {};
+    ((payload && payload.fields) || []).forEach(function (f) {
+      var t = String(f.title || "").toLowerCase(), a = f.answer, v = a && typeof a === "object" ? a.value : a;
+      if (typeof v !== "string" || !v.trim()) return;
+      v = v.trim();
+      if (!out.name && /name/.test(t)) out.name = v;
+      else if (!out.school && /school/.test(t)) out.school = v;
+      else if (!out.question && /ask|question/.test(t)) out.question = v;
+    });
+    return out;
+  },
+  formDone: function (m, payload) {
     var S = window.SITE, d = document.getElementById("profile"), first = m.name.split(" ")[0];
-    var num = String(m.whatsapp || "").replace(/\D/g, "");
-    var own = num.length >= 10 ? "https://wa.me/" + num + "?text=" +
-      encodeURIComponent("Hi " + first + "! I found you on Next Step Guyana and just sent my question through the form.") : "";
+    var num = String(m.whatsapp || "").replace(/\D/g, ""), a = NS.formAnswers(payload);
+    var text = "Hi " + first + "! " +
+      (a.name ? "My name is " + a.name + (a.school ? " from " + a.school : "") + ". " : "") +
+      "I found you on Next Step Guyana" +
+      (a.question ? ". My question is: " + a.question : (a.name ? " and would love some advice." : " and just sent my question through the form."));
+    var own = num.length >= 10 ? "https://wa.me/" + num + "?text=" + encodeURIComponent(text) : "";
     d.innerHTML =
       NS.closeBtn("Close") +
       '<div class="pform pdone"><h2 id="p-name">You\u2019re almost done!</h2>' +
