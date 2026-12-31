@@ -345,11 +345,8 @@ window.NS = {
       text = "Hi Next Step Guyana! " + who + "I'd like to connect with " + m.name + "." + (a.question ? " My question is: " + a.question : "");
     var link = to ? "https://wa.me/" + to + "?text=" + encodeURIComponent(text) : S.mentorContact;
     var label = to === own ? "Message " + NS.esc(first) + " on WhatsApp" : "Send on WhatsApp";
-    /* On phones, WhatsApp opens by itself once the form is sent; the button stays as a backup */
-    var auto = !!(link && a.name && window.matchMedia && matchMedia("(pointer: coarse)").matches);
     var note = a.name
-      ? (auto ? "Opening WhatsApp with your name and question already in the message. If it doesn\u2019t open, tap the button."
-              : "Your name" + (a.question ? " and question are" : " is") + " already in the message. Just press send.") +
+      ? "Your name" + (a.question ? " and question are" : " is") + " already in the message. Just press send." +
         (to !== own ? " We\u2019ll introduce you to " + NS.esc(first) + "." : "")
       : to === own ? "Send " + NS.esc(first) + " a message on WhatsApp so they know it\u2019s you." : "";
     d.innerHTML =
@@ -362,7 +359,6 @@ window.NS = {
       "</div>";
     d.querySelector(".pclose").addEventListener("click", function () { d.close(); });
     d.scrollTop = 0;
-    if (auto) setTimeout(function () { if (d.open && d.querySelector(".pdone")) location.href = link; }, 1500);
   },
   bindCards: function (root, list) {
     root.addEventListener("click", function (e) {
