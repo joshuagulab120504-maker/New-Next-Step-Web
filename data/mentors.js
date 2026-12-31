@@ -327,7 +327,8 @@ window.MENTORS = [
       "Teacher at Student Hub"
     ],
     photo: "photos/rebekah-seepersaud.jpg",
-    email: "", instagram: "", linkedin: ""
+    email: "", instagram: "", linkedin: "",
+    whatsapp: "5926771183"
   },
   {
     name: "Rea Harris",
