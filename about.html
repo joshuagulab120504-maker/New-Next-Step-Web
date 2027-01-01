@@ -106,7 +106,7 @@
   var box = document.getElementById("founders");
   box.innerHTML = f.map(function (m, i) {
     return '<button class="founder mcard" type="button" data-i="' + i + '" style="flex-direction:row"><div class="mphoto">' + NS.photo(m, "") + '</div><div style="text-align:left"><b>' + NS.esc(m.name) + "</b><span>" +
-      NS.esc(m.badge) + "<br>" + NS.esc(m.school) + "</span></div></button>";
+      NS.esc(m.badge) + "<br>" + NS.esc(m.school) + "<br>Queen\u2019s College, Guyana</span></div></button>";
   }).join("");
   NS.bindCards(box, f);
   document.getElementById("news").innerHTML = (window.NEWS || []).map(function (n) {
