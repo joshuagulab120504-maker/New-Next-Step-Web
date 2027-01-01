@@ -12,7 +12,8 @@
    help       Topics they help with, by id, from MENTOR_TOPICS at the bottom.
               Used by "Ask a question" and the Mentors page filter.
    area       Fields they can speak to, by id, from MENTOR_AREAS at the
-              bottom. Can be empty: [].
+              bottom. Can be empty: []. Mentors with the CSEC/CAPE topic
+              also get "csec" and/or "cape" here.
    highlights Achievements, one per line, most impressive first
    photo      Path to their photo. Put the image in the /photos folder
               (square-ish, at least 400px wide, .jpg). Leave "" and the
@@ -33,7 +34,7 @@ window.MENTORS = [
     field: "Economics",
     badge: "Founder",
     help: ["subjects", "abroad", "youth"],
-    area: ["business"],
+    area: ["business", "csec", "cape"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Queen's College Valedictorian 2023",
@@ -49,8 +50,8 @@ window.MENTORS = [
     school: "Stanford University, USA",
     field: "Electrical Engineering",
     badge: "Co-founder",
-    help: ["abroad", "career", "youth"],
-    area: ["engineering"],
+    help: ["subjects", "abroad", "youth"],
+    area: ["engineering", "csec", "cape"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Caribbean's Most Outstanding Performer at CAPE Overall 2024",
@@ -80,8 +81,8 @@ window.MENTORS = [
     name: "Alisande Jaiserrisingh",
     school: "Northwestern University, USA",
     field: "",
-    help: ["abroad", "youth"],
-    area: ["business"],
+    help: ["subjects", "abroad", "youth"],
+    area: ["business", "csec"],
     highlights: [
       "School of the Nations Guyana Valedictorian 2025",
       "Captain of Guyana's U17 Female National Basketball Team 2022–2023",
@@ -95,7 +96,7 @@ window.MENTORS = [
     school: "Queen's College",
     field: "CSEC",
     help: ["subjects"],
-    area: [],
+    area: ["csec", "cape"],
     highlights: [
       "Guyana's Presidential Scholar",
       "Caribbean's Most Outstanding Performer at CSEC Overall 2024",
@@ -111,7 +112,7 @@ window.MENTORS = [
     school: "MIT, USA",
     field: "CAPE",
     help: ["subjects", "abroad", "youth"],
-    area: ["engineering"],
+    area: ["engineering", "csec", "cape"],
     highlights: [
       "Queen's College Valedictorian 2025",
       "Students Program for Innovation in Science and Engineering (SPISE) 2024",
@@ -125,7 +126,7 @@ window.MENTORS = [
     school: "Oakwood University, USA",
     field: "CAPE",
     help: ["subjects", "abroad", "youth"],
-    area: [],
+    area: ["csec", "cape"],
     highlights: [
       "Mathematics International Olympiad",
       "Guyana's Youth Parliament Participant & Mentor",
@@ -140,7 +141,7 @@ window.MENTORS = [
     school: "University of Guyana",
     field: "",
     help: ["subjects", "ug", "youth"],
-    area: ["law"],
+    area: ["law", "csec"],
     highlights: [
       "Guyana's Youth Parliament Mentor",
       "Guyana's Work-Study Programs",
@@ -156,7 +157,7 @@ window.MENTORS = [
     school: "Western University, Canada",
     field: "",
     help: ["subjects", "abroad"],
-    area: [],
+    area: ["csec"],
     highlights: [
       "Marian Academy",
       "GCC Field Hockey 2023–2025",
@@ -170,8 +171,8 @@ window.MENTORS = [
     name: "Riley Nurse",
     school: "University of Toronto, Canada",
     field: "Rotman Commerce (Finance & Economics)",
-    help: ["abroad", "career"],
-    area: ["business"],
+    help: ["subjects", "abroad", "jobs"],
+    area: ["business", "csec", "cape"],
     highlights: [
       "UofT International Scholar Award",
       "UofT Dean's List Scholar",
@@ -214,8 +215,8 @@ window.MENTORS = [
     name: "Trisha Heeralall",
     school: "University of Guyana",
     field: "Business",
-    help: ["ug", "career", "jobs"],
-    area: ["business"],
+    help: ["subjects", "ug", "career", "jobs"],
+    area: ["business", "csec"],
     highlights: [
       "Business Development Executive, British Chamber of Commerce (BritCham) Guyana",
       "University of Guyana BSc Management (Distinction)",
@@ -259,7 +260,7 @@ window.MENTORS = [
     school: "University of Guyana",
     field: "Medicine",
     help: ["subjects", "ug"],
-    area: ["medicine"],
+    area: ["medicine", "csec", "cape"],
     highlights: [
       "Second-year medical student, University of Guyana",
       "Valedictorian, El Dorado East Secondary (Trinidad)",
@@ -274,8 +275,8 @@ window.MENTORS = [
     name: "Vinaya Chatterdeo",
     school: "Stony Brook University, USA / University of Guyana",
     field: "Medical Sciences",
-    help: ["ug", "abroad"],
-    area: ["medicine"],
+    help: ["subjects", "ug", "abroad"],
+    area: ["medicine", "csec", "cape"],
     highlights: [
       "UG College of Medical Sciences Dean's List",
       "A CSEC 2021 Top Performer",
@@ -288,7 +289,7 @@ window.MENTORS = [
     name: "Shelby Williams",
     school: "Guyana School of Agriculture/ University of the West Indies",
     field: "Animal Health & Veterinary Public Health",
-    help: ["ug", "career", "youth"],
+    help: ["ug", "abroad", "youth"],
     area: ["medicine"],
     highlights: [
       "Best Overall Student, Animal Health and Veterinary Public Health (GSA)",
@@ -303,8 +304,8 @@ window.MENTORS = [
     name: "Korphiena Stephen",
     school: "Purdue University, USA",
     field: "Biomedical Engineering",
-    help: ["abroad", "career"],
-    area: ["engineering"],
+    help: ["subjects", "abroad"],
+    area: ["engineering", "csec", "cape"],
     highlights: [
       "Valedictorian of The Bishops' High School 2022",
       "Best final-year CAPE student in Biology 2024",
@@ -318,8 +319,8 @@ window.MENTORS = [
     name: "Rebekah Seepersaud",
     school: "University of Guyana",
     field: "Civil Engineering",
-    help: ["ug", "career"],
-    area: ["engineering"],
+    help: ["subjects", "ug", "career"],
+    area: ["engineering", "csec"],
     highlights: [
       "A.Sc. in Civil Engineering (2024)",
       "B.Sc. in Civil Engineering with Environmental Engineering (2026)",
@@ -349,8 +350,8 @@ window.MENTORS = [
     name: "Aaron St. Hill",
     school: "University of Guyana",
     field: "Law",
-    help: ["ug", "youth"],
-    area: ["law"],
+    help: ["subjects", "ug", "youth"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "University of Guyana Law",
       "The Bishops' High School Head Prefect and Student Council Founder",
@@ -366,8 +367,8 @@ window.MENTORS = [
     name: "Akeriah Hinds",
     school: "University of Guyana",
     field: "Law",
-    help: ["ug", "career", "youth"],
-    area: ["law"],
+    help: ["subjects", "ug", "youth"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "University of Guyana Law",
       "\"Girls, Assemble!\" Parliamentarian 2025",
@@ -382,8 +383,8 @@ window.MENTORS = [
     name: "Breanne Boucher",
     school: "Hugh Wooding Law School, Trinidad and Tobago",
     field: "Law",
-    help: ["subjects", "ug", "career"],
-    area: ["law"],
+    help: ["subjects", "ug"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "University of Guyana Law",
       "Queen's College 2023",
@@ -396,8 +397,8 @@ window.MENTORS = [
     name: "Theresa Nacimento",
     school: "Hugh Wooding Law School, Trinidad and Tobago",
     field: "Law",
-    help: ["subjects", "ug", "career"],
-    area: ["law"],
+    help: ["subjects", "ug"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "University of Guyana Law",
       "Queen's College 2023",
@@ -424,7 +425,7 @@ window.MENTORS = [
     name: "Irshaad Ali",
     school: "University of Guyana",
     field: "Petroleum Engineering",
-    help: ["ug"],
+    help: ["ug", "career"],
     area: ["engineering"],
     highlights: [],
     photo: "",
@@ -455,7 +456,7 @@ window.MENTORS = [
 /* Topics: step 1 of "Ask a question" and the Mentors page filter.
    label = full name, short = how it shows on mentor cards. */
 window.MENTOR_TOPICS = [
-  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits" },
+  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits", step2: "CSEC or CAPE?", areaWord: "Exam" },
   { id: "ug", label: "University in Guyana", short: "UG & local", desc: "Entry requirements for UG and other local institutions" },
   { id: "abroad", label: "Studying abroad & scholarships", short: "Study abroad", desc: "Applying to universities abroad and paying for it" },
   { id: "career", label: "Choosing a career", short: "Careers", desc: "What can I do with my subjects? What jobs suit me?" },
@@ -471,5 +472,8 @@ window.MENTOR_AREAS = [
   { id: "business", label: "Business" },
   { id: "law", label: "Law" },
   { id: "arts", label: "Arts & media" },
-  { id: "trades", label: "Trades & TVET" }
+  { id: "trades", label: "Trades & TVET" },
+  /* Only for the CSEC/CAPE topic: its step 2 asks which exam */
+  { id: "csec", label: "CSEC (5th form)", topic: "subjects" },
+  { id: "cape", label: "CAPE (6th form)", topic: "subjects" }
 ];

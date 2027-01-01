@@ -2,8 +2,8 @@
    shows the matching mentors, shuffled, with a search of answered questions (data/questions.js). */
 (function () {
   /* Topics and areas live in data/mentors.js, so every page uses the same list */
-  var HELP = (window.MENTOR_TOPICS || []).map(function (h) { return { id: h.id, t: h.label, d: h.desc }; });
-  var AREAS = (window.MENTOR_AREAS || []).map(function (a) { return [a.id, a.label]; });
+  var HELP = (window.MENTOR_TOPICS || []).map(function (h) { return { id: h.id, t: h.label, d: h.desc, q2: h.step2, word: h.areaWord }; });
+  var AREAS = (window.MENTOR_AREAS || []).map(function (a) { return [a.id, a.label, a.topic || ""]; });
 
   /* Each mentor's tags, as set in data/mentors.js (help: topic ids, area: area ids) */
   function tags(m) {
@@ -16,8 +16,13 @@
   function helpById(id) { return HELP.filter(function (h) { return h.id === id; })[0]; }
   function areaName(id) { var a = AREAS.filter(function (x) { return x[0] === id; })[0]; return a ? a[1] : ""; }
   /* Topics where an area doesn't help: go straight to the mentors */
-  var NO_AREA = { subjects: 1, youth: 1 };
-  window.ASK = { NO_AREA: NO_AREA, HELP: HELP, AREAS: AREAS, tags: tags, shuffle: shuffle, helpById: helpById, areaName: areaName };
+  var NO_AREA = { youth: 1 };
+  /* Step 2 choices for a topic: its own (CSEC/CAPE for subjects), otherwise the general areas */
+  function areasFor(help) {
+    var own = AREAS.filter(function (a) { return a[2] === help; });
+    return own.length ? own : AREAS.filter(function (a) { return !a[2]; });
+  }
+  window.ASK = { NO_AREA: NO_AREA, HELP: HELP, AREAS: AREAS, areasFor: areasFor, tags: tags, shuffle: shuffle, helpById: helpById, areaName: areaName };
 
   /* ---- The topic picker, in the site's pop-up ---- */
   function openAsk(presetHelp) {
@@ -43,8 +48,8 @@
       d.innerHTML = NS.closeBtn("Close") +
         '<div class="ask-body">' + progress(2) +
         '<button type="button" class="ask-back" id="ask-back"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + h.t + "</button>" +
-        '<h2 id="p-name">Any area in mind?</h2>' +
-        '<ul class="ask-list">' + AREAS.filter(function (a) { /* only areas with a mentor in this topic */
+        '<h2 id="p-name">' + (h.q2 || "Any area in mind?") + "</h2>" +
+        '<ul class="ask-list">' + areasFor(chosen).filter(function (a) { /* only areas with a mentor in this topic */
           return M.some(function (m) { var t = tags(m); return t.help[chosen] && t.area[a[0]]; });
         }).map(function (a) {
           return '<li><a href="mentors.html?help=' + chosen + "&area=" + a[0] + '"><span><b>' + a[1] + "</b></span>" + CHEV + "</a></li>";

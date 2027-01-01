@@ -84,6 +84,7 @@ if (!topicIds.length) fail("data/mentors.js", "MENTOR_TOPICS list at the bottom 
   if (!(m.help || []).length) fail("data/mentors.js", `${at}: needs at least one topic in help`);
   (m.help || []).forEach((t) => { if (!topicIds.includes(t)) fail("data/mentors.js", `${at}: topic "${t}" isn't in MENTOR_TOPICS (${topicIds.join(", ")})`); });
   if (m.whatsapp && !/^\d{10,15}$/.test(String(m.whatsapp))) fail("data/mentors.js", `${at}: whatsapp should be digits only with the country code, e.g. "5926001234"`);
+  (m.area || []).forEach((a) => { const A = (W.MENTOR_AREAS || []).find((x) => x.id === a); if (A && A.topic && !(m.help || []).includes(A.topic)) fail("data/mentors.js", `${at}: area "${a}" only goes with the "${A.topic}" topic`); });
   (m.area || []).forEach((a) => { if (!areaIds.includes(a)) fail("data/mentors.js", `${at}: area "${a}" isn't in MENTOR_AREAS (${areaIds.join(", ")})`); });
   if (m.photo && !exists(m.photo)) fail("data/mentors.js", `${at}: photo "${m.photo}" isn't in the repo`);
 });

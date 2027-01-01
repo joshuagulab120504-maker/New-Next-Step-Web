@@ -70,7 +70,7 @@ window.QUESTIONS = [
  {
   "id": "Q07",
   "help": "subjects",
-  "area": "",
+  "area": "csec",
   "q": "Can I write CXC early, for example in Grade 8?",
   "a": "Some schools do let strong students write one or two CSEC subjects early, but it's your school's call. It depends on whether you've covered the syllabus and can do the SBA.\n\nTalk to your teacher or principal first. Ask which subject they'd suggest (usually one you're really strong in) and whether the school would enter you or you'd need to register another way.\n\nOnly do it if you can get a high grade, though. A strong grade a year later is worth more than a weak one now.",
   "src": []
@@ -78,7 +78,7 @@ window.QUESTIONS = [
  {
   "id": "Q08",
   "help": "subjects",
-  "area": "",
+  "area": "cape",
   "q": "Should I go back for CAPE, or go straight to UG or work?",
   "a": "There isn't one right answer here. It really depends on where you want to end up.\n\nCAPE is usually worth it if you want to study abroad, go for scholarships, or get into competitive programmes. UG Medicine, for example, accepts CAPE passes as one of its entry routes.\n\nGoing straight to UG makes sense if your programme accepts CSEC and you're sure about your field. A lot of UG degrees ask for five CSEC passes including English.\n\nWorking or training first is fine too. Plenty of people do a technical course, work for a while, then study later.\n\nIf you tell a mentor what you're aiming for and what your results look like, they can help you weigh it up.",
   "src": [
@@ -95,7 +95,7 @@ window.QUESTIONS = [
  {
   "id": "Q09",
   "help": "subjects",
-  "area": "",
+  "area": "csec",
   "q": "My CSEC results weren't what I expected. Should I rewrite, and what are my options?",
   "a": "First thing: one set of results doesn't decide your future. Lots of people who are doing well now had to rewrite subjects.\n\nStart by working out what you actually need. What subjects and grades does your next step ask for, whether that's CAPE, UG, a job or training? If you're missing something important like Maths or English, plan to rewrite it and start revising early with past papers.\n\nThere are other routes too. UG lets students with Grades IV and V do a certificate programme first to qualify for a bachelor's degree, and there's also the UG Entrance Examination.\n\nSend a mentor your results and they can help you make a plan.",
   "src": [
@@ -108,7 +108,7 @@ window.QUESTIONS = [
  {
   "id": "Q10",
   "help": "subjects",
-  "area": "",
+  "area": "cape",
   "q": "Which CAPE subjects should I take for my career (e.g. computer science, law, medicine)?",
   "a": "Start from the career you want and work backwards from there.\n\nFor Medicine, UG's MBBS accepts three or more CAPE passes from Physics, Chemistry, Biology or Maths, with at least Grade III in two of them. Most people go with Biology and Chemistry as the core.\n\nFor Computer Science, Pure Maths plus Computer Science is a strong combination.\n\nFor Law, take Law, plus subjects you do well in that build reading and writing, like Literatures in English, History or Sociology.\n\nRequirements change from one university to the next, so always check the exact programme you're aiming for. Each career page in Navi lists the CAPE subjects that help.",
   "src": [
