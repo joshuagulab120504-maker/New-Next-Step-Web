@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20270101e">
+<link rel="stylesheet" href="css/style.css?v=20270101g">
 </head>
 <body>
 <div id="site-header"></div>
@@ -40,37 +40,22 @@
       </div>
       <figure class="about-photo">
         <img src="assets/about-team.jpg" alt="Joshua Gulab and Aniyah Couchman holding a laptop showing the first version of the website" loading="lazy">
+        <figcaption>Joshua and Aniyah before the launch of our first site.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- Numbers: mentors and community update by themselves; careers is checked against Navi by tools/check-site.js -->
-  <section class="section-tight about-stats-sec">
+  <section class="section-tight section-paper">
     <div class="wrap">
-      <ul class="about-stats" aria-label="Next Step Guyana in numbers">
-        <li><b id="stat-mentors">29</b><span>mentors at home and abroad</span></li>
-        <li><b id="stat-community">918</b><span>students in our community</span></li>
-        <li><b data-careers="145">145</b><span>careers mapped in Navi</span></li>
-        <li><b>Free</b><span>every session, chat and resource</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section-night">
-    <div class="wrap">
-      <h2 style="margin-bottom:34px">Choose. Dream. Act.</h2>
-      <div class="values">
-        <div><h3>Choose</h3><p>Understand your options, from CSEC subjects to universities and careers, before you have to decide.</p></div>
-        <div><h3>Dream</h3><p>See what's possible through people from schools like yours who've already done it.</p></div>
-        <div><h3>Act</h3><p>Get practical, honest steps for applications, scholarships and exams, then take them.</p></div>
-      </div>
+      <h2 style="margin-bottom:24px">Founders</h2>
+      <div class="founders" id="founders"></div>
     </div>
   </section>
 
   <section class="section-tight">
     <div class="wrap">
-      <h2 style="margin-bottom:24px">Founders</h2>
-      <div class="founders" id="founders"></div>
+      <h2 style="margin-bottom:24px">In the news</h2>
+      <div class="news" id="news"></div>
     </div>
   </section>
 
@@ -83,13 +68,6 @@
         <a href="events.html#college-fair-2026" aria-label="See all photos from the college fair"><picture><source type="image/webp" srcset="assets/gallery/college-fair-2026/07-sm.webp 640w, assets/gallery/college-fair-2026/07.webp 1600w" sizes="(min-width:900px) 360px, (min-width:641px) 31vw, 50vw"><img src="assets/gallery/college-fair-2026/07-sm.jpg" alt="Mentor Joshua Singh showing our brochure to a visitor" loading="lazy" decoding="async"></picture></a>
       </div>
       <p class="outreach-note">At the EducationUSA Guyana College Fair, 30 October 2026. <a href="events.html#college-fair-2026">See all the photos</a></p>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="wrap">
-      <h2 style="margin-bottom:24px">In the news</h2>
-      <div class="news" id="news"></div>
     </div>
   </section>
 
@@ -114,11 +92,10 @@
 <script>
 (function () {
   var f = MENTORS.filter(function (m) { return m.badge; });
-  var roles = { "Founder": "Founder and Executive Director", "Co-founder": "Co-founder and Mentorship Director" };
   var box = document.getElementById("founders");
   box.innerHTML = f.map(function (m, i) {
     return '<button class="founder mcard" type="button" data-i="' + i + '" style="flex-direction:row"><div class="mphoto">' + NS.photo(m, "") + '</div><div style="text-align:left"><b>' + NS.esc(m.name) + "</b><span>" +
-      NS.esc(roles[m.badge] || m.badge) + "<br>" + NS.esc(m.school) + "</span></div></button>";
+      NS.esc(m.badge) + "<br>" + NS.esc(m.school) + "</span></div></button>";
   }).join("");
   NS.bindCards(box, f);
   document.getElementById("news").innerHTML = (window.NEWS || []).map(function (n) {
@@ -131,8 +108,6 @@
   }).join("");
   var partner = document.getElementById("partner");
   if (SITE.mentorContact) { partner.href = SITE.mentorContact; partner.target = "_blank"; partner.rel = "noopener"; }
-  document.getElementById("stat-mentors").textContent = MENTORS.length;
-  document.getElementById("stat-community").textContent = Number(SITE.community).toLocaleString("en");
 })();
 </script>
 </body>
