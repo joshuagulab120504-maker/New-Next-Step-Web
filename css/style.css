@@ -488,7 +488,7 @@ details.q .a p + p{margin-top:12px}
 .hero.hero-boxed::before{display:none}
 .hero.hero-boxed .wrap{min-height:0;display:block;padding-top:16px;padding-bottom:8px}
 .hero-card{position:relative;display:flex;flex-direction:column;height:calc(100vh - 72px - 28px);height:calc(100svh - 72px - 28px);min-height:520px;max-height:760px;border-radius:24px;overflow:hidden;background:#1d3a5f;box-shadow:0 14px 40px rgba(12,35,64,.22);isolation:isolate}
-.hero-art{display:block;order:2;flex:1 1 auto;min-height:0;margin-top:-56px}
+.hero-art{display:block;position:relative;order:2;flex:1 1 auto;min-height:0;margin-top:-56px}
 .hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
 .hero-boxed .hero-copy{order:1;flex:none;position:relative;z-index:1;text-align:center;padding:32px 22px 0;max-width:none}
@@ -503,11 +503,28 @@ details.q .a p + p{margin-top:12px}
   .hero-boxed .actions .btn{flex:0 1 auto;margin:0}
   .hero-art{margin-top:-90px}
 }
+/* The painted gold star trail twinkles up to the big star, which then flares (js/hero.js places each glow on a painted star) */
+.hero-glow{position:absolute;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.hero-glow i,.hero-glow b{position:absolute;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.hero-glow i{width:calc(34px * var(--s,1));height:calc(34px * var(--s,1));min-width:20px;min-height:20px;
+  background:radial-gradient(circle,rgba(255,250,225,1) 0,rgba(255,222,120,.75) 22%,rgba(255,200,80,0) 68%);
+  animation:twinkle 8s ease-out 2s infinite both}
+.hero-glow b{width:calc(150px * var(--s,1));height:calc(150px * var(--s,1));min-width:46px;min-height:46px;
+  background:radial-gradient(circle,rgba(255,252,235,1) 0,rgba(255,226,130,.8) 14%,rgba(255,205,90,.25) 38%,rgba(255,200,80,0) 66%);
+  animation:flare 8s ease-out calc(2s + var(--trail,1s)) infinite both}
+.hero-glow b::before,.hero-glow b::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:2px;border-radius:2px;transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,rgba(255,240,190,0),rgba(255,248,220,.95),rgba(255,240,190,0))}
+.hero-glow b::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes twinkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}4%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}12%{opacity:0;transform:translate(-50%,-50%) scale(.9)}100%{opacity:0}}
+@keyframes flare{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}6%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(20deg)}20%{opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(45deg)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-glow{display:none}}
 /* Laptops and up: the full painting in a wide box, text on the left */
 @media (min-width:900px){
   .hero.hero-boxed .wrap{padding-top:28px;padding-bottom:8px}
   .hero-card{display:block;height:clamp(500px,70vh,640px);min-height:0;max-height:none;border-radius:28px}
   .hero-art{position:absolute;inset:0;margin:0}
+  .hero-glow{-webkit-mask-image:none;mask-image:none}
   .hero-art img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:72% 35%;-webkit-mask-image:none;mask-image:none}
   .hero-card::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,21,41,.82) 0%,rgba(7,21,41,.5) 38%,rgba(7,21,41,0) 62%)}
   .hero-boxed .hero-copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 clamp(40px,5vw,72px);max-width:640px}
