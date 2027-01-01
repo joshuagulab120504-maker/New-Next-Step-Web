@@ -1,0 +1,11 @@
+// Cloudflare settings for the site (Workers static assets).
+// not_found_handling shows 404.html for addresses that don't exist,
+// instead of the browser's blank error screen.
+{
+  "name": "new-next-step-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
