@@ -145,12 +145,17 @@
   /* "Show: All topics ⌄": the 6 topics, then the areas that have a mentor (lists in data/mentors.js).
      A choice's value is "help:<id>" or "area:<id>"; it also works as a link, e.g. mentors.html#area:law */
   function has(m, v) { var p = v.split(":"); return (m[p[0]] || []).indexOf(p[1]) > -1; }
+  /* A topic with its own step-2 choices (CSEC/CAPE) shows those choices in its place */
   var choices = [{ value: "All", label: "All topics", n: all.length }]
-    .concat(MENTOR_TOPICS.map(function (t) { return { value: "help:" + t.id, label: t.label }; }))
-    .concat(MENTOR_AREAS.map(function (a) { return { value: "area:" + a.id, label: a.label }; }))
+    .concat(MENTOR_TOPICS.reduce(function (out, t) {
+      var own = MENTOR_AREAS.filter(function (a) { return a.topic === t.id; });
+      return out.concat(own.length ? own.map(function (a) { return { value: "area:" + a.id, label: a.label }; }) : [{ value: "help:" + t.id, label: t.label }]);
+    }, []))
+    .concat(MENTOR_AREAS.filter(function (a) { return !a.topic; }).map(function (a) { return { value: "area:" + a.id, label: a.label }; }))
     .map(function (c) { if (c.value !== "All") c.n = all.filter(function (m) { return has(m, c.value); }).length; return c; })
     .filter(function (c) { return c.n > 0; });
   var hash = decodeURIComponent(location.hash.slice(1));
+  if (hash === "help:subjects") hash = "area:csec"; /* older links to the combined CSEC/CAPE filter */
   if (choices.some(function (c) { return c.value === hash; })) topic = hash;
 
   var pickerBox = document.getElementById("topic-picker");
