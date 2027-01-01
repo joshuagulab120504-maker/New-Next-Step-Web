@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261229h1">
+<link rel="stylesheet" href="css/style.css?v=20270101e">
 </head>
 <body>
 <div id="site-header"></div>
@@ -26,24 +26,55 @@
 <main id="main">
   <section class="page-head">
     <div class="wrap">
-      <h1>No student should figure out their future alone</h1>
+      <h1>About us</h1>
+      <p>No student should figure out their future alone.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap about-story">
       <div class="prose">
-        <p>Preparing for CSEC and CAPE is hard enough. Knowing what to do after is harder. What should I study? Where can I apply? How do I pay for it? How do I even begin? Too many Guyanese students face those questions with very little guidance.</p>
-        <p>Next Step Guyana was started by Joshua Gulab and Aniyah Couchman, who remember that feeling well: the pressure, the uncertainty, and the quiet hope that someone would make things clearer.</p>
-        <p>Today we're building Guyana's first network of mentors who've walked the road before you: top performers, scholarship winners, university students and young professionals at home and abroad. Everything we offer is free, from Q&amp;A events to honest advice and resources.</p>
+        <p>After finishing CXC, we knew the challenge of reaching the end of school and then facing the hardest question: what comes next? What should I study? Where can I apply? How do I pay for it? Where do I even begin? Too many Guyanese students face these questions with very little guidance, especially advice that's relatable and current.</p>
+        <p>Next Step Guyana was started by Joshua Gulab and Aniyah Couchman, who remember that feeling all too well: the pressure, the uncertainty, and the appreciation for the people who made things a little clearer.</p>
+        <p>Today, our dream is to build Guyana's first complete network of mentors who've walked the road before you, from top performers and scholarship winners to university students and young professionals at home and abroad. We want every student in Guyana to have the information and perspectives they need for their next big decision. Whatever your career or academic journey, Next Step Guyana is here so no Guyanese student has to figure out their future alone.</p>
       </div>
       <figure class="about-photo">
-        <img src="assets/about-team.jpg" alt="Two members of the Next Step Guyana team holding a laptop showing the first version of the website" loading="lazy">
+        <img src="assets/about-team.jpg" alt="Joshua Gulab and Aniyah Couchman holding a laptop showing the first version of the website" loading="lazy">
       </figure>
     </div>
   </section>
 
+  <!-- Numbers: mentors and community update by themselves; careers is checked against Navi by tools/check-site.js -->
+  <section class="section-tight about-stats-sec">
+    <div class="wrap">
+      <ul class="about-stats" aria-label="Next Step Guyana in numbers">
+        <li><b id="stat-mentors">29</b><span>mentors at home and abroad</span></li>
+        <li><b id="stat-community">918</b><span>students in our community</span></li>
+        <li><b data-careers="145">145</b><span>careers mapped in Navi</span></li>
+        <li><b>Free</b><span>every session, chat and resource</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-night">
+    <div class="wrap">
+      <h2 style="margin-bottom:34px">Choose. Dream. Act.</h2>
+      <div class="values">
+        <div><h3>Choose</h3><p>Understand your options, from CSEC subjects to universities and careers, before you have to decide.</p></div>
+        <div><h3>Dream</h3><p>See what's possible through people from schools like yours who've already done it.</p></div>
+        <div><h3>Act</h3><p>Get practical, honest steps for applications, scholarships and exams, then take them.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section-tight">
+    <div class="wrap">
+      <h2 style="margin-bottom:24px">Founders</h2>
+      <div class="founders" id="founders"></div>
+    </div>
+  </section>
+
+  <section class="section-tight section-paper">
     <div class="wrap">
       <h2>Out with students</h2>
       <div class="outreach">
@@ -62,29 +93,15 @@
     </div>
   </section>
 
-  <section class="section-tight section-paper">
-    <div class="wrap">
-      <h2 style="margin-bottom:24px">Founders</h2>
-      <div class="founders" id="founders"></div>
-    </div>
-  </section>
-
-  <section class="section section-night">
-    <div class="wrap">
-      <h2 style="margin-bottom:34px">Choose. Dream. Act.</h2>
-      <div class="values">
-        <div><h3>Choose</h3><p>Understand your options, from CSEC subjects to universities and careers, before you have to decide.</p></div>
-        <div><h3>Dream</h3><p>See what's possible through people from schools like yours who've already done it.</p></div>
-        <div><h3>Act</h3><p>Get practical, honest steps for applications, scholarships and exams, then take them.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="section">
-    <div class="wrap prose">
-      <h2 style="margin-bottom:16px">Work with us</h2>
-      <p>Next Step Guyana is an independent, student-led initiative. If you're a school, youth organisation or education group and want to collaborate, we'd love to hear from you.</p>
-      <p style="margin-top:22px"><a class="btn btn-navy" id="partner" href="#">Email the team</a></p>
+    <div class="wrap">
+      <div class="about-cta">
+        <div>
+          <h2>Work with us</h2>
+          <p>Next Step Guyana is an independent, student-led initiative. If you're a school, youth organisation or education group and want to collaborate, we'd love to hear from you.</p>
+        </div>
+        <a class="btn btn-gold" id="partner" href="get-involved.html#partner">Connect with us</a>
+      </div>
     </div>
   </section>
 </main>
@@ -112,7 +129,10 @@
       '<span class="news-date">' + d.toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" }) + "</span>" +
       '<span class="news-read">Read article</span></a>';
   }).join("");
-  document.getElementById("partner").href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Partnering with Next Step Guyana");
+  var partner = document.getElementById("partner");
+  if (SITE.mentorContact) { partner.href = SITE.mentorContact; partner.target = "_blank"; partner.rel = "noopener"; }
+  document.getElementById("stat-mentors").textContent = MENTORS.length;
+  document.getElementById("stat-community").textContent = Number(SITE.community).toLocaleString("en");
 })();
 </script>
 </body>

@@ -125,6 +125,9 @@ for (const [file, tags] of Object.entries(versions)) {
 const warnings = [];
 const careerFiles = list("data/careers", ".md").filter((f) => !f.endsWith("README.md"));
 const careerIds = new Map();
+/* The careers number on the About page matches Navi */
+{ const m = read("about.html").match(/data-careers="(\d+)"[^>]*>(\d+)</);
+  if (m && (+m[1] !== careerFiles.length || +m[2] !== careerFiles.length)) fail("about.html", `says ${m[2]} careers but Navi has ${careerFiles.length}: update the number (and data-careers) in the numbers strip`); }
 const STOPS = ["Forms 1–3", "Forms 4–5", "Form 6", "After school", "University", "First job"];
 for (const file of careerFiles) {
   const text = read(file);
