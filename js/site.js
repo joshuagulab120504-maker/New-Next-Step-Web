@@ -34,7 +34,7 @@ window.SITE = {
     ["opportunities.html", "Opportunities"],
     ["navi.html", "Navi"],
     ["events.html", "Q&A Events"],
-    ["about.html", "About"],
+    ["about.html", "About us"],
     ["get-involved.html", "Get involved"]
   ];
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -109,7 +109,7 @@ window.SITE = {
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth > 980) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 1000) setMenu(false); });
   }
 
   /* Home: header turns solid once you scroll past the top of the artwork */
