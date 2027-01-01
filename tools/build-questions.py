@@ -25,6 +25,7 @@ TOPICS = {
 AREAS = {
     "Any": "", "": "", "Medicine & science": "medicine", "Medicine & health": "medicine", "Science": "medicine", "Engineering & tech": "engineering",
     "Business": "business", "Law": "law", "Arts & media": "arts", "Trades & TVET": "trades",
+    "CSEC (5th form)": "csec", "CAPE (6th form)": "cape", "CSEC": "csec", "CAPE": "cape",
 }
 HIDDEN = {"not for the site"}
 

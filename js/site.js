@@ -206,7 +206,7 @@ window.NS = {
      "short" for cards ("Business · Study abroad"), full names for the profile. */
   mentorTags: function (m, max, short) {
     function look(list, id) { return (list || []).filter(function (x) { return x.id === id; })[0]; }
-    var out = (m.area || []).map(function (id) { var a = look(window.MENTOR_AREAS, id); return a && a.label; })
+    var out = (m.area || []).map(function (id) { var a = look(window.MENTOR_AREAS, id); return a && !a.topic && a.label; })
       .concat((m.help || []).map(function (id) { var t = look(window.MENTOR_TOPICS, id); return t && (short ? t.short : t.label); }))
       .filter(Boolean);
     return out.slice(0, max || 12).map(NS.esc).join(" \u00b7 ");

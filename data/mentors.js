@@ -12,7 +12,8 @@
    help       Topics they help with, by id, from MENTOR_TOPICS at the bottom.
               Used by "Ask a question" and the Mentors page filter.
    area       Fields they can speak to, by id, from MENTOR_AREAS at the
-              bottom. Can be empty: [].
+              bottom. Can be empty: []. Mentors with the CSEC/CAPE topic
+              also get "csec" and/or "cape" here.
    highlights Achievements, one per line, most impressive first
    photo      Path to their photo. Put the image in the /photos folder
               (square-ish, at least 400px wide, .jpg). Leave "" and the
@@ -33,7 +34,7 @@ window.MENTORS = [
     field: "Economics",
     badge: "Founder",
     help: ["subjects", "abroad", "youth"],
-    area: ["business"],
+    area: ["business", "csec", "cape"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Queen's College Valedictorian 2023",
@@ -95,7 +96,7 @@ window.MENTORS = [
     school: "Queen's College",
     field: "CSEC",
     help: ["subjects"],
-    area: [],
+    area: ["csec"],
     highlights: [
       "Guyana's Presidential Scholar",
       "Caribbean's Most Outstanding Performer at CSEC Overall 2024",
@@ -111,7 +112,7 @@ window.MENTORS = [
     school: "MIT, USA",
     field: "CAPE",
     help: ["subjects", "abroad", "youth"],
-    area: ["engineering"],
+    area: ["engineering", "csec", "cape"],
     highlights: [
       "Queen's College Valedictorian 2025",
       "Students Program for Innovation in Science and Engineering (SPISE) 2024",
@@ -125,7 +126,7 @@ window.MENTORS = [
     school: "Oakwood University, USA",
     field: "CAPE",
     help: ["subjects", "abroad", "youth"],
-    area: [],
+    area: ["csec", "cape"],
     highlights: [
       "Mathematics International Olympiad",
       "Guyana's Youth Parliament Participant & Mentor",
@@ -140,7 +141,7 @@ window.MENTORS = [
     school: "University of Guyana",
     field: "",
     help: ["subjects", "ug", "youth"],
-    area: ["law"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "Guyana's Youth Parliament Mentor",
       "Guyana's Work-Study Programs",
@@ -156,7 +157,7 @@ window.MENTORS = [
     school: "Western University, Canada",
     field: "",
     help: ["subjects", "abroad"],
-    area: [],
+    area: ["csec", "cape"],
     highlights: [
       "Marian Academy",
       "GCC Field Hockey 2023–2025",
@@ -259,7 +260,7 @@ window.MENTORS = [
     school: "University of Guyana",
     field: "Medicine",
     help: ["subjects", "ug"],
-    area: ["medicine"],
+    area: ["medicine", "csec", "cape"],
     highlights: [
       "Second-year medical student, University of Guyana",
       "Valedictorian, El Dorado East Secondary (Trinidad)",
@@ -383,7 +384,7 @@ window.MENTORS = [
     school: "Hugh Wooding Law School, Trinidad and Tobago",
     field: "Law",
     help: ["subjects", "ug", "career"],
-    area: ["law"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "University of Guyana Law",
       "Queen's College 2023",
@@ -397,7 +398,7 @@ window.MENTORS = [
     school: "Hugh Wooding Law School, Trinidad and Tobago",
     field: "Law",
     help: ["subjects", "ug", "career"],
-    area: ["law"],
+    area: ["law", "csec", "cape"],
     highlights: [
       "University of Guyana Law",
       "Queen's College 2023",
@@ -455,7 +456,7 @@ window.MENTORS = [
 /* Topics: step 1 of "Ask a question" and the Mentors page filter.
    label = full name, short = how it shows on mentor cards. */
 window.MENTOR_TOPICS = [
-  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits" },
+  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits", step2: "CSEC or CAPE?", areaWord: "Exam" },
   { id: "ug", label: "University in Guyana", short: "UG & local", desc: "Entry requirements for UG and other local institutions" },
   { id: "abroad", label: "Studying abroad & scholarships", short: "Study abroad", desc: "Applying to universities abroad and paying for it" },
   { id: "career", label: "Choosing a career", short: "Careers", desc: "What can I do with my subjects? What jobs suit me?" },
@@ -471,5 +472,8 @@ window.MENTOR_AREAS = [
   { id: "business", label: "Business" },
   { id: "law", label: "Law" },
   { id: "arts", label: "Arts & media" },
-  { id: "trades", label: "Trades & TVET" }
+  { id: "trades", label: "Trades & TVET" },
+  /* Only for the CSEC/CAPE topic: its step 2 asks which exam */
+  { id: "csec", label: "CSEC (5th form)", topic: "subjects" },
+  { id: "cape", label: "CAPE (6th form)", topic: "subjects" }
 ];
