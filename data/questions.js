@@ -329,7 +329,7 @@ window.QUESTIONS = [
  {
   "id": "Q24",
   "help": "abroad",
-  "area": "",
+  "area": "usa",
   "q": "How do I choose a university abroad and apply for financial aid?",
   "a": "Look at four things: the programme, the total cost (tuition plus living), how much aid they give international students, and whether you'd actually be happy there.\n\nFor the US, a lot of universities ask international students to fill out the CSS Profile for aid, plus their own forms. A small group, including Harvard, Yale, Princeton, MIT, Amherst, Dartmouth and Bowdoin, say they admit international students without looking at whether they can pay, and meet full demonstrated need. These policies change though, so check each school's aid page.\n\nApply to a mix: a few reach schools, some matches, and some safer options that give good aid.",
   "src": []
@@ -337,7 +337,7 @@ window.QUESTIONS = [
  {
   "id": "Q25",
   "help": "abroad",
-  "area": "",
+  "area": "usa",
   "q": "Which US scholarships are open to students who can't get US government financial aid?",
   "a": "As a Guyanese student you can't get US federal aid (that's only for US citizens and residents), but the universities themselves can still help you.\n\nSome give need-based aid to international students, and a few meet full need. Many give merit scholarships based on your grades and profile. There are also some private and international scholarships open to Caribbean students.\n\nSearch \"financial aid for international students\" on each university's site. And ask one of our Study abroad mentors which schools gave them the best aid. That's often the fastest way to find out.",
   "src": []
@@ -345,7 +345,7 @@ window.QUESTIONS = [
  {
   "id": "Q26",
   "help": "abroad",
-  "area": "",
+  "area": "canada",
   "q": "What does it take to study in Canada, including money and a study permit?",
   "a": "First you need an acceptance letter from a Canadian university or college. Then you apply for a study permit.\n\nFor the permit you have to show you can pay your first year's tuition plus living costs. From 1 September 2026, the minimum for living costs for one student outside Quebec is CAD 23,448, and that's on top of tuition and travel. You can prove it with things like bank statements or a scholarship.\n\nIf money's tight, look for universities with entrance scholarships and bursaries for international students, and apply early. Our mentors in Canada can tell you what worked for them.",
   "src": [
@@ -358,7 +358,7 @@ window.QUESTIONS = [
  {
   "id": "Q27",
   "help": "abroad",
-  "area": "",
+  "area": "usa",
   "q": "Is applying early action or early decision better than regular decision?",
   "a": "Quick breakdown:\n\n• Early decision (ED) is binding. If you get in, you have to go and pull your other applications. Only use it for your clear first choice, and only if the aid they offer will actually work for your family.\n• Early action (EA) isn't binding. You hear back early but can still compare offers.\n• Regular decision gives you the most time and lets you compare everything.\n\nApplying early can help at some schools, but because ED locks you in, it's risky if you need to compare financial aid. That's why a lot of international students go with EA or regular decision.",
   "src": []
@@ -366,7 +366,7 @@ window.QUESTIONS = [
  {
   "id": "Q28",
   "help": "abroad",
-  "area": "",
+  "area": "usa",
   "q": "Can a student with many CSEC subjects and a good SAT score get into an Ivy League university?",
   "a": "They definitely help, but they're not enough by themselves. Ivy League schools only take a small share of applicants, and most of the people applying already have top grades.\n\nWhat makes the difference is strong CAPE results if you take them, essays that actually show who you are, real involvement and leadership in a few activities, and great recommendation letters. More subjects isn't better than excellent grades in the ones that matter.\n\nApply to a balanced list, not only Ivies. Several of our mentors are at top US universities, so ask them what made their applications stand out.",
   "src": []

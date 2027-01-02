@@ -48,9 +48,9 @@
 
 <div id="site-footer"></div>
 
-<script src="data/mentors.js?v=20261231h"></script>
+<script src="data/mentors.js?v=20270102a"></script>
 <script src="js/site.js?v=20270101a"></script>
-<script src="data/questions.js?v=20261231g"></script>
+<script src="data/questions.js?v=20270102a"></script>
 <script src="js/ask.js?v=20261231g"></script>
 <script>
 /* "Ask a question" view of this page: mentors.html?help=<topic>&area=<area> */
@@ -148,7 +148,7 @@
   /* A topic with its own step-2 choices (CSEC/CAPE) shows those choices in its place */
   var choices = [{ value: "All", label: "All topics", n: all.length }]
     .concat(MENTOR_TOPICS.reduce(function (out, t) {
-      var own = MENTOR_AREAS.filter(function (a) { return a.topic === t.id; });
+      var own = t.splitFilter ? MENTOR_AREAS.filter(function (a) { return a.topic === t.id; }) : [];
       return out.concat(own.length ? own.map(function (a) { return { value: "area:" + a.id, label: a.label }; }) : [{ value: "help:" + t.id, label: t.label }]);
     }, []))
     .concat(MENTOR_AREAS.filter(function (a) { return !a.topic; }).map(function (a) { return { value: "area:" + a.id, label: a.label }; }))

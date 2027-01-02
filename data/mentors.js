@@ -13,7 +13,8 @@
               Used by "Ask a question" and the Mentors page filter.
    area       Fields they can speak to, by id, from MENTOR_AREAS at the
               bottom. Can be empty: []. Mentors with the CSEC/CAPE topic
-              also get "csec" and/or "cape" here.
+              also get "csec" and/or "cape" here, and study abroad mentors
+              get where they studied: "usa", "canada", "uk", "caribbean".
    highlights Achievements, one per line, most impressive first
    photo      Path to their photo. Put the image in the /photos folder
               (square-ish, at least 400px wide, .jpg). Leave "" and the
@@ -34,7 +35,7 @@ window.MENTORS = [
     field: "Economics",
     badge: "Founder",
     help: ["subjects", "abroad", "youth"],
-    area: ["business", "csec", "cape"],
+    area: ["business", "csec", "cape", "usa"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Queen's College Valedictorian 2023",
@@ -51,7 +52,7 @@ window.MENTORS = [
     field: "Electrical Engineering",
     badge: "Co-founder",
     help: ["subjects", "abroad", "youth"],
-    area: ["engineering", "csec", "cape"],
+    area: ["engineering", "csec", "cape", "usa"],
     highlights: [
       "Guyana's Presidential Scholarship",
       "Caribbean's Most Outstanding Performer at CAPE Overall 2024",
@@ -66,7 +67,7 @@ window.MENTORS = [
     school: "Princeton University, USA",
     field: "Finance",
     help: ["abroad", "career", "jobs"],
-    area: ["business"],
+    area: ["business", "usa"],
     highlights: [
       "Princeton Graduate, Magna Cum Laude",
       "Full-ride scholarship via QuestBridge",
@@ -82,7 +83,7 @@ window.MENTORS = [
     school: "Northwestern University, USA",
     field: "",
     help: ["subjects", "abroad", "youth"],
-    area: ["business", "csec"],
+    area: ["business", "csec", "usa"],
     highlights: [
       "School of the Nations Guyana Valedictorian 2025",
       "Captain of Guyana's U17 Female National Basketball Team 2022–2023",
@@ -112,7 +113,7 @@ window.MENTORS = [
     school: "MIT, USA",
     field: "CAPE",
     help: ["subjects", "abroad", "youth"],
-    area: ["engineering", "csec", "cape"],
+    area: ["engineering", "csec", "cape", "usa"],
     highlights: [
       "Queen's College Valedictorian 2025",
       "Students Program for Innovation in Science and Engineering (SPISE) 2024",
@@ -126,7 +127,7 @@ window.MENTORS = [
     school: "Oakwood University, USA",
     field: "CAPE",
     help: ["subjects", "abroad", "youth"],
-    area: ["csec", "cape"],
+    area: ["csec", "cape", "usa"],
     highlights: [
       "Mathematics International Olympiad",
       "Guyana's Youth Parliament Participant & Mentor",
@@ -157,7 +158,7 @@ window.MENTORS = [
     school: "Western University, Canada",
     field: "",
     help: ["subjects", "abroad"],
-    area: ["csec"],
+    area: ["csec", "canada"],
     highlights: [
       "Marian Academy",
       "GCC Field Hockey 2023–2025",
@@ -172,7 +173,7 @@ window.MENTORS = [
     school: "University of Toronto, Canada",
     field: "Rotman Commerce (Finance & Economics)",
     help: ["subjects", "abroad", "jobs"],
-    area: ["business", "csec", "cape"],
+    area: ["business", "csec", "cape", "canada"],
     highlights: [
       "UofT International Scholar Award",
       "UofT Dean's List Scholar",
@@ -186,7 +187,7 @@ window.MENTORS = [
     school: "Brooklyn College, USA",
     field: "Business Administration",
     help: ["abroad", "career"],
-    area: ["business"],
+    area: ["business", "usa"],
     highlights: [
       "MLC Top 10 Graduate",
       "Spirit of Brooklyn Scholarship",
@@ -201,7 +202,7 @@ window.MENTORS = [
     school: "University of St Andrews, Scotland / University of Guyana",
     field: "Economics",
     help: ["ug", "abroad", "career", "jobs"],
-    area: ["business"],
+    area: ["business", "uk"],
     highlights: [
       "Lecturer, Department of Economics, University of Guyana",
       "Valedictorian, University of Guyana & Faculty of Social Sciences 2022",
@@ -246,7 +247,7 @@ window.MENTORS = [
     school: "St. George's University School of Medicine, Grenada",
     field: "Medicine",
     help: ["abroad", "career", "jobs"],
-    area: ["medicine"],
+    area: ["medicine", "caribbean"],
     highlights: [
       "Resident Doctor in Internal Medicine (Queens, NY)",
       "St. George's University School of Medicine Class of 2025",
@@ -276,7 +277,7 @@ window.MENTORS = [
     school: "Stony Brook University, USA / University of Guyana",
     field: "Medical Sciences",
     help: ["subjects", "ug", "abroad"],
-    area: ["medicine", "csec", "cape"],
+    area: ["medicine", "csec", "cape", "usa"],
     highlights: [
       "UG College of Medical Sciences Dean's List",
       "A CSEC 2021 Top Performer",
@@ -290,7 +291,7 @@ window.MENTORS = [
     school: "Guyana School of Agriculture/ University of the West Indies",
     field: "Animal Health & Veterinary Public Health",
     help: ["ug", "abroad", "youth"],
-    area: ["medicine"],
+    area: ["medicine", "caribbean"],
     highlights: [
       "Best Overall Student, Animal Health and Veterinary Public Health (GSA)",
       "Gold Medal Prize, GSA",
@@ -305,7 +306,7 @@ window.MENTORS = [
     school: "Purdue University, USA",
     field: "Biomedical Engineering",
     help: ["subjects", "abroad"],
-    area: ["engineering", "csec", "cape"],
+    area: ["engineering", "csec", "cape", "usa"],
     highlights: [
       "Valedictorian of The Bishops' High School 2022",
       "Best final-year CAPE student in Biology 2024",
@@ -336,7 +337,7 @@ window.MENTORS = [
     school: "University of Guyana / Hugh Wooding Law School / University of Edinburgh",
     field: "Attorney-at-Law",
     help: ["ug", "abroad", "career", "jobs"],
-    area: ["law"],
+    area: ["law", "uk", "caribbean"],
     highlights: [
       "Attorney-at-Law",
       "Valedictorian of the Hugh Wooding Law School 2023",
@@ -446,7 +447,7 @@ window.MENTORS = [
     school: "Johns Hopkins University, USA",
     field: "",
     help: ["abroad", "jobs"],
-    area: ["medicine"],
+    area: ["medicine", "usa"],
     highlights: [],
     photo: "photos/shaniah-cantebury.jpg",
     email: "", instagram: "", linkedin: ""
@@ -456,9 +457,9 @@ window.MENTORS = [
 /* Topics: step 1 of "Ask a question" and the Mentors page filter.
    label = full name, short = how it shows on mentor cards. */
 window.MENTOR_TOPICS = [
-  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits", step2: "CSEC or CAPE?", areaWord: "Exam" },
+  { id: "subjects", label: "CSEC/CAPE subjects & exams", short: "CSEC & CAPE", desc: "Choosing subjects, study tips, dealing with results and resits", step2: "CSEC or CAPE?", areaWord: "Exam", splitFilter: true },
   { id: "ug", label: "University in Guyana", short: "UG & local", desc: "Entry requirements for UG and other local institutions" },
-  { id: "abroad", label: "Studying abroad & scholarships", short: "Study abroad", desc: "Applying to universities abroad and paying for it" },
+  { id: "abroad", label: "Studying abroad & scholarships", short: "Study abroad", desc: "Applying to universities abroad and paying for it", step2: "Where do you want to study?", areaWord: "Studying in" },
   { id: "career", label: "Choosing a career", short: "Careers", desc: "What can I do with my subjects? What jobs suit me?" },
   { id: "jobs", label: "Jobs, CVs & internships", short: "Jobs & CVs", desc: "First jobs, interviews and work experience" },
   { id: "youth", label: "Youth programmes & leadership", short: "Youth programmes", desc: "Competitions, volunteering and programmes" }
@@ -475,5 +476,10 @@ window.MENTOR_AREAS = [
   { id: "trades", label: "Trades & TVET" },
   /* Only for the CSEC/CAPE topic: its step 2 asks which exam */
   { id: "csec", label: "CSEC (5th form)", topic: "subjects" },
-  { id: "cape", label: "CAPE (6th form)", topic: "subjects" }
+  { id: "cape", label: "CAPE (6th form)", topic: "subjects" },
+  /* Only for the study abroad topic: its step 2 asks where */
+  { id: "usa", label: "USA", topic: "abroad" },
+  { id: "canada", label: "Canada", topic: "abroad" },
+  { id: "uk", label: "UK", topic: "abroad" },
+  { id: "caribbean", label: "Caribbean (UWI & more)", topic: "abroad" }
 ];
