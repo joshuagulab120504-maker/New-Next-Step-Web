@@ -150,7 +150,7 @@
 
 <div id="site-footer"></div>
 
-<script src="data/mentors.js?v=20261231h"></script>
+<script src="data/mentors.js?v=20270102a"></script>
 <script src="data/sessions.js?v=20261215a"></script>
 <script src="data/opportunities.js?v=20261216e"></script>
 <script src="js/site.js?v=20270101a"></script>
@@ -174,7 +174,7 @@
     ? up.map(function (s) { return NS.sessionHTML(s, false); }).join("")
     : '<div class="empty-state"><div><h3>The next event is being planned</h3>' +
       "<p>We announce each topic, date and joining link on our WhatsApp channel first.</p></div>" +
-      '<a class="btn btn-line" href="#whatsapp">Get notified</a></div>';
+      '<a class="btn btn-line" href="' + SITE.whatsapp + '" target="_blank" rel="noopener">Get notified</a></div>';
 })();
 </script>
 </body>
